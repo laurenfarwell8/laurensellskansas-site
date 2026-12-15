@@ -67,7 +67,7 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 
 **Also confirm**
 
-- [ ] Avi made the film and supplied the stills. The condo's owner is fine with them, including Lauren's portrait, being used on her own website.
+- [x] The film stills, including Lauren's portrait, can be used on her website (approved by Avi, 2026-12-15, as the film's maker and the owner of LATITUDE THIRTY NINE° / Lux Group).
 - [ ] Lauren is fine with K-State buildings on the K-State page. The stadium photo is cropped to the towers, which leaves out the large Powercat and the university's name; the stadium's own name sign, with two tiny Powercats, can still be seen up close. Nothing says K-State endorses her.
 
 - [ ] The photographers (mini sessions, and the new family, ranch and portrait photos) allow them on a business website.
