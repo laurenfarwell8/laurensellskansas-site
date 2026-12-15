@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Film from '../components/Film.astro';
 import PageHero from '../components/PageHero.astro';
-import Pull from '../components/Pull.astro';
+import Featured from '../components/Featured.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { films } from '../data/site';
 import { reviews } from '../data/reviews';
@@ -14,6 +14,7 @@ import herd from '../assets/photos/ranch-herd.jpg';
 import sitting from '../assets/photos/session-sitting.jpg';
 import redDress from '../assets/photos/session-red-dress.jpg';
 import prairie from '../assets/photos/lauren-prairie.jpg';
+import film from '../assets/photos/lauren-film.jpg';
 import kendall from '../assets/photos/kendall-heifer.jpg';
 ---
 <Base title="About Lauren Farwell, REALTOR® | KW One Legacy Partners, Manhattan, KS" description="Manhattan native, K-State grad and former Fort Riley kindergarten teacher. 11 years and 500+ homes across the Flint Hills.">
@@ -29,9 +30,12 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
         <p>I didn’t pick the Flint Hills out of a business plan. I grew up here.</p>
       </div>
       <figure class="shot rv-in"><Photo src={closeup} alt="Lauren and Eric with their three kids in a prairie field at sunset" sizes="(max-width:1000px) 110vw, 1250px" widths={[640, 900, 1200, 1600, 2200]} /></figure>
-      <div class="cols2 prose rv-in">
+      <div class="story">
+      <figure class="shot rv-in"><Photo src={film} alt="Lauren Farwell in a black blazer in front of a limestone wall" widths={[400, 640, 960]} sizes="(max-width:1000px) 100vw, 520px" /></figure>
+      <div class="prose rv-in">
         <p>I was raised in Manhattan, graduated from Kansas State University with a degree in elementary education, and earned a Master of Education from Baker University. For five years I taught kindergarten at Jefferson Elementary on Fort Riley. Teaching military kids showed me what PCS orders do to a household, and it taught me to stay calm, communicate clearly, and keep a lot of moving pieces running without making the people depending on me feel the stress.</p>
         <p>In 2015 I brought that same approach into real estate with Keller Williams One Legacy Partners, LLC. Since then I’ve helped clients buy and sell 500+ homes across Manhattan, Junction City, Fort Riley, Wamego, Ogden, St. George, and the surrounding Flint Hills—from starter homes to new construction. I ranked #5 of 466 agents by sales volume in the 2026 FHAR MLS, I’m rated 5.0 across 87 Zillow reviews (every one of them five stars), and I was named to the 2025 “20 Under 40” class by the Manhattan, Junction City, and Wamego chambers of commerce.</p>
+      </div>
       </div>
     </div>
   </section>
@@ -64,10 +68,10 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
       <figure class="shot rv-in"><Photo src={herd} alt="Black Angus cow with a red L&F ear tag, standing in prairie grass" sizes="(max-width:1000px) 100vw, 900px" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
     </div>
   </section>
-  <figure class="road"><Photo src={road} alt="Lauren, Eric and their three kids holding hands on a gravel road at sunset" sizes="(max-width:1000px) 140vw, 100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
+  <figure class="band"><Photo src={road} alt="Lauren, Eric and their three kids holding hands on a gravel road at sunset" sizes="(max-width:1000px) 140vw, 100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
 
   <section class="s said">
-    <div class="wrap rv-in"><Pull r={reviews.josh} big /></div>
+    <div class="wrap rv-in"><Featured list={[reviews.josh]} cut={2} center /></div>
   </section>
   <ClosingCta />
 </Base>
@@ -75,10 +79,9 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
 .say{text-align:center;display:grid;justify-items:center;gap:26px;margin-bottom:72px}
 .say h2{font-size:clamp(38px,5.4vw,76px);max-width:15em}
 .say p{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.1vw,30px);line-height:1.35;color:var(--rust-text)}
-.roots figure :global(img){width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
-.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 80px;max-width:none;margin-top:72px}
-.cols2 p{max-width:35em}
-.cols2 p+p{margin-top:0}
+.roots .wrap>figure :global(img){width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
+.story{display:grid;grid-template-columns:.8fr 1.1fr;gap:88px;align-items:center;margin-top:88px}
+.story :global(img){width:100%}
 .since .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:88px;align-items:center}
 .pics{display:grid;grid-template-columns:repeat(6,1fr);row-gap:28px}
 .pics figure{grid-column:1/-1}
@@ -97,14 +100,10 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
 .ranch :global(img){width:100%;height:100%;object-fit:cover}
 .ranch figure{display:flex;flex-direction:column}
 .ranch :global(picture){display:block;flex:1;min-height:0}
-.road :global(img){width:100%;height:min(62vw,96vh);object-fit:cover;object-position:50% 46%}
-.said{text-align:center}
-.said :global(blockquote){max-width:27em;margin:0 auto}
 @media (max-width:1000px){
   .say{text-align:left;justify-items:start;margin-bottom:44px;gap:20px}
-  .roots figure :global(img){aspect-ratio:4/3;object-position:46% 40%}
-  .cols2{grid-template-columns:1fr;margin-top:44px}
-  .cols2 p+p{margin-top:1.15em}
+  .roots .wrap>figure :global(img){aspect-ratio:4/3;object-position:46% 40%}
+  .story{grid-template-columns:1fr;gap:40px;margin-top:44px}
   .since .wrap{grid-template-columns:1fr;gap:48px}
   .pics{row-gap:20px}
   .acres{margin-top:84px}
@@ -114,7 +113,10 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
   /* Taller than its box, so the horizon and cattle sit below the words. */
   .land :global(img){inset:0 0 auto;height:132%}
   .ranch{grid-template-columns:1fr;gap:26px;padding-top:24px;padding-bottom:76px}
-  .road :global(img){height:86vw}
-  .said{text-align:left}
+}
+/* tablets: portrait beside the story, Kendall beside the cow, so neither fills the screen */
+@media (min-width:640px) and (max-width:1000px){
+  .story{grid-template-columns:.8fr 1.1fr;gap:40px;align-items:start}
+  .ranch{grid-template-columns:.8fr 1.1fr}
 }
 </style>

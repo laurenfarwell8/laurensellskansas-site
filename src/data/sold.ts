@@ -1,6 +1,7 @@
 import craftsman from '../assets/photos/sold-craftsman.jpg';
 import woodridge from '../assets/photos/woodridge-exterior.jpg';
 import blueGray from '../assets/photos/sold-blue-gray.jpg';
+import splitLevel from '../assets/photos/sold-split-level.jpg';
 import brickRanch from '../assets/photos/sold-brick-ranch.jpg';
 import dogs from '../assets/photos/closing-brick-dogs.jpg';
 import sign from '../assets/photos/closing-sold-sign.jpg';
@@ -11,9 +12,13 @@ import tan from '../assets/photos/closing-tan-house.jpg';
 export const homes = {
   craftsman: { src: craftsman, alt: 'Craftsman-style ranch home', cap: 'Sold' },
   woodridge: { src: woodridge, alt: 'Two-story stone and siding home with a curved walk', cap: 'Sold · Woodridge' },
+  splitLevel: { src: splitLevel, alt: 'Split-level home with stone accents and a covered entry', cap: 'Sold' },
   blueGray: { src: blueGray, alt: 'Blue-gray home on a large lot', cap: 'Sold' },
   brickRanch: { src: brickRanch, alt: 'Brick and siding ranch home with mature trees', cap: 'Sold' },
 };
+
+// "Recently sold": all dated 2026. Woodridge has no date on file, so it stays out and is used large on Home instead.
+export const recent = [homes.craftsman, homes.splitLevel, homes.blueGray, homes.brickRanch];
 
 // Client faces. Every photo here needs the sign-off listed in LAUNCH-CHECKLIST.md before launch.
 export const closings = {

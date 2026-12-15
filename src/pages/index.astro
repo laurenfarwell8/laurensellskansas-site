@@ -1,57 +1,45 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import HeroMedia from '../components/HeroMedia.astro';
+import Opening from '../components/Opening.astro';
 import Proof from '../components/Proof.astro';
 import Photo from '../components/Photo.astro';
-import Pull from '../components/Pull.astro';
 import Featured from '../components/Featured.astro';
 import HomeValueForm from '../components/HomeValueForm.astro';
 import TalkForm from '../components/TalkForm.astro';
 import { films, zillow } from '../data/site';
-import { closings, homes } from '../data/sold';
+import { closings, homes, recent } from '../data/sold';
 import { reviews } from '../data/reviews';
 import kitchen from '../assets/photos/lauren-kitchen.jpg';
 import prairie from '../assets/photos/lauren-prairie.jpg';
 import door from '../assets/photos/lauren-front-door.jpg';
 import family from '../assets/photos/family-sunflare.jpg';
 import herd from '../assets/photos/ranch-herd-tall.jpg';
-import balcony from '../assets/photos/balcony-flint-hills.jpg';
-import greatRoom from '../assets/photos/great-room-beams.jpg';
-import splitLevel from '../assets/photos/sold-split-level.jpg';
+import aerial from '../assets/photos/town-manhattan-aerial.jpg';
+import anderson from '../assets/photos/town-anderson-hall.jpg';
+import courthouse from '../assets/photos/town-courthouse-tower.jpg';
 import living from '../assets/photos/living-western-hills.jpg';
 const paths = [
-  { href: '/fort-riley/', src: balcony, alt: 'Wide balcony overlooking the Flint Hills at sunset', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
-  { href: '/k-state/', src: greatRoom, alt: 'Great room with exposed wood beams and a stone fireplace', h: 'K-State families', p: 'Compare buying near campus against four years of rent, with property management ready after graduation.', go: 'K-STATE' },
-  { href: '/first-time-buyers/', src: closings.tan.src, alt: closings.tan.alt, h: 'Your first home', p: 'Plain-English steps, real monthly numbers, and zero rushing—from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
+  { href: '/fort-riley/', src: aerial, alt: 'Manhattan, Kansas from the air, with trees, rooftops and the city park', cap: 'Manhattan from above', pos: '58% 50%', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
+  { href: '/k-state/', src: anderson, alt: 'Anderson Hall and its lawn at sunset', cap: 'Anderson Hall, K-State', pos: '54% 50%', h: 'K-State families', p: 'Compare buying near campus against four years of rent, with property management ready after graduation.', go: 'K-STATE' },
+  { href: '/first-time-buyers/', src: courthouse, alt: 'Limestone courthouse with a clock tower in downtown Manhattan', cap: 'Downtown Manhattan', pos: '52% 50%', h: 'Your first home', p: 'Plain-English steps, real monthly numbers, and zero rushing—from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
   { href: '/sell/', src: living, alt: 'Living room with tall windows looking out over the hills', h: 'Selling your home', p: 'Priced from real local sales, professionally photographed, and managed calmly from listing day to closing.', go: 'SELL' },
 ];
-// Woodridge has the big picture in the Selling section, so it isn't repeated in the album.
-const houses = [homes.craftsman, { src: splitLevel, alt: 'Split-level home with stone accents and a covered entry', cap: 'Sold' }, homes.blueGray, homes.brickRanch];
 const album = [closings.dogs, closings.sign, closings.covered, closings.long];
 ---
 <Base title="Lauren Farwell, REALTOR® | Manhattan, KS & Fort Riley" description="Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews." over>
-  <section class="opening dark">
-    <Image class="spill" src={kitchen} alt="" width={48} quality={50} loading="eager" />
-    <HeroMedia src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" clip={films.homeHero} sizes="(max-width:1000px) 100vw, 74vw" />
-    <div class="words">
+  <Opening src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" clip={films.homeHero}>
       <p class="eyebrow">Manhattan · Fort Riley · <span class="keep">Junction City ·</span> <span class="keep">Flint Hills, KS</span></p>
-      <h1><span>Manhattan native.</span> <span>Former Fort <span class="keep">Riley teacher.</span></span> <span><span class="keep">500+ homes</span> across <span class="keep">the Flint Hills.</span></span></h1>
+      <h1 class="lines"><span>Manhattan native.</span> <span>Former Fort <span class="keep">Riley teacher.</span></span> <span><span class="keep">500+ homes</span> across <span class="keep">the Flint Hills.</span></span></h1>
       <p class="lead">Whether you’re PCSing to Fort Riley, buying your first house, weighing a <span style="white-space:nowrap">K-State</span> property, or ready to sell—you get straight answers, calm execution, and a neighbor who actually knows these streets. Most of my business comes from past clients and the friends they send my way.</p>
       <div class="ctas"><a class="btn" href="#contact">Let’s talk</a><a class="btn ghost" href="#home-value">What’s my home worth?</a></div>
-    </div>
-  </section>
+  </Opening>
   <Proof />
 
-  <section class="hello">
-    <div class="wrap rv-in">
-      <p class="eyebrow">Meet Lauren</p>
-      <h2><span>I didn’t move here to sell real estate.</span> <span>I grew up here.</span></h2>
-    </div>
-  </section>
   <section class="meet dark">
     <Photo src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" sizes="(max-width:1000px) 100vw, 54vw" widths={[480, 640, 900, 1200, 1600]} />
     <div class="txt rv-in">
+      <p class="eyebrow">Meet Lauren</p>
+      <h2><span>I didn’t move here to sell real estate.</span> <span>I grew up here.</span></h2>
       <p>K-State grad, Master of Education from Baker University, and five years teaching kindergarten at Jefferson Elementary on Fort Riley. I’ve been licensed since 2015, and served four years as board president of Wonder Workshop Children’s Museum.</p>
       <p>Home is L&amp;F Angus Acres, our cattle ranch in northern Riley County, with my husband Eric, a 6th grade teacher, our kids Easton, Kendall, and Lucas, and our dogs, Raven and Bailey.</p>
       <a class="btn light" href="/about/">More about Lauren</a>
@@ -70,9 +58,9 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
         <p class="lead">Every move around here comes with its own clock and its own math. Pick the one that fits you, and I’ll show you how I handle it.</p>
       </div>
       <div class="moves" data-moves>
-        <div class="frame">{paths.map((x, i) => <div class:list={[{ on: i === 0 }]}><Photo src={x.src} alt={x.alt} sizes="(max-width:1000px) 1px, 48vw" widths={[480, 800, 1200]} /></div>)}</div>
+        <div class="frame">{paths.map((x, i) => <figure class:list={[{ on: i === 0 }]} style={x.pos && `--pos:${x.pos}`}><Photo src={x.src} alt={x.alt} sizes="(max-width:1000px) 1px, 90vw" widths={[480, 800, 1200, 1600]} />{x.cap && <figcaption>{x.cap}</figcaption>}</figure>)}</div>
         <div class="list">
-          {paths.map((x, i) => <a class:list={[{ on: i === 0 }]} href={x.href}><div class="own"><Photo src={x.src} alt="" sizes="(max-width:1000px) 100vw, 1px" widths={[480, 800, 1200]} /></div><h3>{x.h}</h3><p>{x.p}</p><span class="go">{x.go} <span aria-hidden="true">→</span></span></a>)}
+          {paths.map((x, i) => <a class:list={[{ on: i === 0 }]} href={x.href}><div class="own" style={x.pos && `--pos:${x.pos}`}><Photo src={x.src} alt="" sizes="(max-width:1000px) 115vw, 1px" widths={[480, 800, 1200]} /></div><h3>{x.h}</h3><p>{x.p}</p><span class="go">{x.go} <span aria-hidden="true">→</span></span></a>)}
         </div>
       </div>
     </div>
@@ -92,7 +80,7 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
         </div>
       </div>
       <ol class="steps rv-in"><li><b>01</b>Orders &amp; a clear timeline</li><li><b>02</b>Live video tours</li><li><b>03</b>Offer &amp; inspection</li><li><b>04</b>Keys at closing</li></ol>
-      <div class="said rv-in"><Pull r={reviews.ashley} big /></div>
+      <div class="said rv-in"><Featured list={[reviews.ashley]} cut={3} center /></div>
     </div>
   </section>
 
@@ -116,7 +104,7 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
     </div>
   </section>
 
-  <section class="s dark said-of">
+  <section class="s dark voices">
     <div class="wrap">
       <div class="rv-in side">
         <p class="eyebrow">Reviews</p>
@@ -139,7 +127,7 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
         {album.map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[400, 640, 900, 1200]} sizes="(max-width:1000px) 100vw, 700px" /><figcaption>{x.cap}</figcaption></figure>)}
       </div>
       <div class="strip">
-        {houses.map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[320, 480, 640]} sizes="(max-width:1000px) 50vw, 300px" /><figcaption>{x.cap}</figcaption></figure>)}
+        {recent.map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[320, 480, 640]} sizes="(max-width:1000px) 50vw, 300px" /><figcaption>{x.cap}</figcaption></figure>)}
       </div>
     </div>
   </section>
@@ -159,34 +147,26 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
   // The picture follows the link you point at. On small screens each link carries its own picture instead.
   const box = document.querySelector<HTMLElement>('[data-moves]')!;
   const links = [...box.querySelectorAll<HTMLElement>('.list a')];
-  const pics = [...box.querySelectorAll<HTMLElement>('.frame > div')];
+  const pics = [...box.querySelectorAll<HTMLElement>('.frame > figure')];
   const show = (i: number) => [links, pics].forEach((set) => set.forEach((el, n) => el.classList.toggle('on', n === i)));
   links.forEach((a, i) => { a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); }); a.addEventListener('focus', () => show(i)); });
 </script>
 <style>
 .keep{white-space:nowrap}
 
-/* opening: the video fills the screen. Its own picture, out of focus, carries on behind the words. */
-.opening{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;margin-top:calc(var(--nav)*-1);padding:calc(var(--nav) + 32px) 0 60px;min-height:max(640px,100vh);min-height:max(640px,100svh)}
-.spill{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;object-position:0 30%;filter:blur(36px);z-index:-2}
-.opening :global(.hero-media){position:absolute;z-index:-1;top:0;bottom:0;right:-5vw;width:74vw;height:auto;min-height:0;border-radius:0;background:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);--pos:50% 27%}
-.opening:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,18,16,.94),rgba(20,18,16,.9) 38%,rgba(20,18,16,.7) 51%,rgba(20,18,16,.1) 67%,rgba(20,18,16,.2)),linear-gradient(rgba(20,18,16,.7),transparent 20%,transparent 70%,var(--bg))}
-.words{padding:0 var(--edge);display:flex;flex-direction:column;gap:24px}
-.words .eyebrow{margin:0}
-.words h1{font-size:clamp(44px,4.5vw,72px);line-height:1.05;letter-spacing:-.026em;text-wrap:wrap}
-.words h1>span{display:block}
-.words h1>span:last-child{max-width:9.6em}
-.words .lead{max-width:31em}
+/* the headline breaks by sentence, and never leaves one short word on a line */
+.lines{text-wrap:wrap}
+.lines>span{display:block}
+.lines>span:last-child{max-width:9.6em}
 
-/* meet: her line on white, then the portrait out of the dark */
-.hello{padding:128px 0 120px}
-.hello h2{font-size:clamp(40px,6.3vw,100px);line-height:1.02;letter-spacing:-.028em}
-.hello h2 span{display:block}
+/* meet: the portrait comes out of the dark, with her line beside it */
 .meet{display:grid;grid-template-columns:54vw 1fr;align-items:center}
 .meet>:global(picture img){width:100%;height:min(66vw,1000px);object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(#000 82%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .meet .txt{padding:60px var(--edge) 60px 32px}
-.meet p{font-size:20px;line-height:1.62;max-width:29em}
-.meet p+p{margin-top:24px}
+.meet h2{font-size:clamp(38px,4.1vw,62px);line-height:1.05;letter-spacing:-.024em;margin-bottom:34px}
+.meet h2 span{display:block}
+.meet p:not(.eyebrow){font-size:20px;line-height:1.62;max-width:29em}
+.meet p:not(.eyebrow)+p{margin-top:24px}
 .meet .btn{margin-top:40px}
 
 /* family and herd */
@@ -201,9 +181,10 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
 .paths .intro .lead{margin-top:24px}
 .moves{display:grid;grid-template-columns:1.08fr 1fr;gap:80px;margin-top:72px;align-items:start}
 .frame{position:sticky;top:120px;aspect-ratio:4/5;max-height:calc(100vh - 160px);width:100%;overflow:hidden;border-radius:var(--r);background:var(--sand)}
-.frame>div{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
-.frame>div.on{opacity:1}
-.frame :global(img){width:100%;height:100%;object-fit:cover}
+.frame>figure{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.frame>figure.on{opacity:1}
+.frame :global(img){width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.frame figcaption{position:absolute;inset:auto 0 0;padding:70px 24px 20px;background:linear-gradient(transparent,rgba(20,18,16,.78));color:#F4EFE6;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.35}
 .frame :global(picture){display:block;height:100%}
 .own{display:none}
 .list a{display:block;text-decoration:none;padding:34px 0 36px;border-top:1px solid var(--line)}
@@ -220,8 +201,7 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
 .post .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px}
 .post .steps li{font-size:19px;font-weight:600;padding-right:20px}
 .post .steps b{font-size:clamp(44px,5vw,72px);font-weight:400;line-height:1.1;margin-bottom:8px;color:var(--rust)}
-.said{margin-top:110px;text-align:center}
-.said :global(blockquote){max-width:27em;margin:0 auto}
+.said{margin-top:110px}
 
 /* selling */
 .selling h2{font-size:clamp(38px,5.6vw,84px);max-width:14em;letter-spacing:-.024em}
@@ -234,11 +214,6 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
 .house{margin-top:64px}
 .house :global(img){width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 45%}
 
-/* reviews */
-.said-of .wrap{display:grid;grid-template-columns:.8fr 1.4fr;gap:88px;align-items:start}
-.said-of h2{font-size:clamp(34px,3.7vw,54px)}
-.said-of .soft{margin:24px 0}
-
 /* sold: people large, homes small */
 .say{max-width:900px}
 .say .lead{margin-top:22px}
@@ -249,27 +224,12 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
 .people :global(img){width:100%;aspect-ratio:4/3;object-fit:cover}
 .sold .strip{margin-top:64px}
 
-/* contact: the photo runs off the right edge */
-.talk{display:grid;grid-template-columns:1fr 46vw;align-items:stretch;border-top:1px solid var(--line)}
-.talk>:global(picture){order:2;position:relative}
-.talk>:global(picture img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.talk .txt{padding:112px 72px 112px var(--edge)}
-
-@media (min-width:1001px) and (max-width:1300px){.words .eyebrow{font-size:18px}.words .lead{font-size:18px;max-width:43vw}}
 @media (max-width:1000px){
-  .opening{display:block;min-height:0;padding:0 0 44px}
-  .spill{display:none}
-  .opening :global(.hero-media){position:relative;right:auto;width:100%;height:72vh;height:72svh;-webkit-mask-image:linear-gradient(#000 40%,rgba(0,0,0,.24) 69%,transparent 96%);mask-image:linear-gradient(#000 40%,rgba(0,0,0,.24) 69%,transparent 96%);--pos:50% 30%}
-  .opening:after{background:linear-gradient(rgba(20,18,16,.84),transparent 170px)}
-  .words .eyebrow{text-shadow:0 0 14px rgba(20,18,16,.9)}
-  .words{margin-top:-21vh;margin-top:-21svh}
-  .words h1{font-size:clamp(34px,10vw,72px)}
-  .hello{padding:80px 0 64px}
-  .hello h2{font-size:clamp(38px,10.6vw,84px)}
   .meet{display:block}
   .meet>:global(picture img){height:120vw;max-height:900px;object-position:50% 46%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
   .meet .txt{padding:20px var(--pad) 76px}
-  .meet p{font-size:18px}
+  .meet h2{font-size:clamp(36px,9.6vw,72px);margin-bottom:26px}
+  .meet p:not(.eyebrow){font-size:18px}
   .acres{margin-bottom:24px}
   .acres .big :global(img){height:86vw;object-position:44% 46%}
   .acres .inset{position:relative;right:auto;bottom:auto;width:46vw;margin:-22vw var(--pad) 0 auto}
@@ -277,15 +237,15 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
   .moves{display:block;margin-top:44px}
   .frame{display:none}
   .own{display:block;margin-bottom:22px}
-  .own :global(img){width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
+  .own :global(img){width:100%;aspect-ratio:3/2;object-fit:cover;object-position:var(--pos,50% 50%);border-radius:var(--r)}
   .list a,.list a:last-child{border:0;padding:0 0 44px}
   .list a:last-child{padding-bottom:0}
   .list a.on h3{color:inherit}
-  .lead-in,.under,.said-of .wrap{grid-template-columns:1fr;gap:44px}
+  .lead-in,.under{grid-template-columns:1fr;gap:44px}
   .lead-in{gap:28px}
   .lead-in>:last-child{padding-top:0}
   .post .steps{grid-template-columns:1fr 1fr;gap:32px 20px;margin-top:56px}
-  .said{margin-top:72px;text-align:left}
+  .said{margin-top:72px}
   .house{margin-top:40px}
   .house :global(img){aspect-ratio:4/3;object-position:44% 45%}
   .under{margin-top:44px}
@@ -294,9 +254,6 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
   .people figure:nth-child(2){grid-column:4/-1}
   .people figure:nth-child(3){grid-column:1/10}
   .sold .strip{margin-top:44px}
-  .talk{display:block;border:0}
-  .talk>:global(picture img){position:static;height:112vw;max-height:820px;object-position:50% 12%}
-  .talk .txt{padding:52px var(--pad) 88px}
 }
-@media (prefers-reduced-motion:reduce){.frame>div{transition:none}}
+@media (prefers-reduced-motion:reduce){.frame>figure{transition:none}}
 </style>
