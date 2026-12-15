@@ -1,0 +1,39 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Staging is noindex by default. At launch, set SITE_ENV=production in the Netlify
+# site settings (see LAUNCH-CHECKLIST.md).
+
+# Addresses from the old Wix site, so existing links and Google results keep working.
+[[redirects]]
+  from = "/testimonials"
+  to = "/reviews/"
+  status = 301
+[[redirects]]
+  from = "/community-impact"
+  to = "/community/"
+  status = 301
+[[redirects]]
+  from = "/buy"
+  to = "/first-time-buyers/"
+  status = 301
+[[redirects]]
+  from = "/book-online"
+  to = "/contact/"
+  status = 301
+[[redirects]]
+  from = "/resources"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/general-6"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
