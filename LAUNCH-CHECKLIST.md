@@ -17,7 +17,7 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 | `closing-sold-sign.jpg` | `closing_stucco_sold_sign.jpg` | Two clients | Home, Reviews | [ ] |
 | `closing-covered-porch.jpg` | `closing_200_covered_porch.jpg` | Two clients | Home, First-time buyers | [ ] |
 | `closing-long-porch.jpg` | `closing_2105_porch.jpg` | Two clients | Home, Reviews | [ ] |
-| `closing-tan-house.jpg` | `closing_2508_tan_house.jpg` | Two clients | Reviews | [ ] |
+| `closing-tan-house.jpg` | `closing_2508_tan_house.jpg` | Two clients | Home (four moves), Reviews | [ ] |
 
 **Client events**
 
@@ -99,7 +99,7 @@ Also worth a look, found while building:
 - Full reviews, word for word from `LF-SITE-COPY-revised.md`. The only change is a space added where two sentences ran together (Dakota M., Monique E., Linnea R.).
 
 **Facts**
-- "Recently sold": three of the four photos are dated March to August 2026. The Woodridge home's date isn't on file (its photo file is from 2024 or earlier). Confirm it counts as recent, or swap it.
+- "Recently sold": all four house photos are dated March to August 2026. The Woodridge home, whose date isn't on file, is now the large photo in Home's Selling section, captioned "Sold · Woodridge".
 - "#5 of 466, 2026" and "87 reviews" will go out of date, on the site and in the PDF guide. Set a reminder to update them.
 - Old-site address redirects are in `netlify.toml`. `/buy` goes to First-time buyers, and the old blog and resources pages go to the homepage. Old blog posts and property pages are not redirected one by one.
 
@@ -139,6 +139,7 @@ These are the only words on the site that aren't in that file:
 | Homepage cards: links | PCS moves · K-State · First-time buyers · Sell | [ ] |
 | Photo captions | Sold · Sold · Woodridge · #SoldWithLauren | [ ] |
 | Long reviews, on phones | Read more · Read less | [ ] |
+| Home reviews: button | Read the full review · Read less | [ ] |
 | Form hints and menu choices | Examples inside form boxes, and the options in each drop-down | [ ] |
 
 ### Google titles and descriptions
