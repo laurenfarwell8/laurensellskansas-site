@@ -48,7 +48,7 @@ Nothing here blocks staging. Everything here needs a yes before laurensellskansa
 - Long bio: the "proudest of" and "love handing keys" lines, as already noted in LF-COPY.md
 
 **Facts**
-- "Recently sold": the four photos came from the sold folders, but the sale dates aren't on file. Confirm they're recent, or change the heading.
+- "Recently sold": three of the four photos are dated March to August 2026. The Woodridge home's date isn't on file (its photo file is from 2024 or earlier). Confirm it counts as recent, or swap it.
 - "#5 of 466, 2026", "87 reviews" and "11 years" will go out of date. Set a reminder to update them.
 - Old-site address redirects are in `netlify.toml`. `/buy` goes to First-time buyers, and the old blog and resources pages go to the homepage. Old blog posts and property pages are not redirected one by one.
 
