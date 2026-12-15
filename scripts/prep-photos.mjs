@@ -10,6 +10,7 @@ const PHOTOS = path.join(LF, 'Site Photos');
 const NEW = 'New Construction Homes - Desktop Pics';
 const USED = 'Non New Constrction Houses Sold - Desktop';
 const PRO = 'From Lauren/Pro';
+const FILM = 'Manhattan Frames/From Film';
 const OUT = path.resolve(import.meta.dirname, '../src/assets/photos');
 
 // Lauren's professional photos (Pro, the LaurenF portraits, Kendall's) are used exactly as delivered: resized and
@@ -72,6 +73,21 @@ const selects = [
   { out: 'ranch-herd', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, crop: [0.33, 0.27, 0.54, 0.54] },
   { out: 'ranch-herd-tall', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, crop: [0.345, 0.26, 0.31, 0.58] },
   { out: 'ranch-prairie', src: `${PRO}/pro_older_feeding_cattle_prairie.jpg` },
+
+  // Stills from the LATITUDE THIRTY NINE film. Already graded: never add a grade or tone here.
+  { out: 'town-aggieville-arch', src: `${FILM}/aggieville_arch.jpg` },
+  { out: 'town-anderson-hall', src: `${FILM}/anderson_hall_sunset.jpg` },
+  { out: 'town-city-park-pool', src: `${FILM}/city_park_pool_aerial.jpg` },
+  { out: 'town-courthouse', src: `${FILM}/downtown_courthouse_aerial.jpg` },
+  { out: 'town-courthouse-tower', src: `${FILM}/downtown_historic_building.jpg` },
+  { out: 'town-ks-hill', src: `${FILM}/ks_hill_river_aerial.jpg` },
+  { out: 'town-manhattan-sign', src: `${FILM}/manhattan_hillside_sign_b.jpg` },
+  { out: 'town-manhattan-aerial', src: `${FILM}/manhattan_town_aerial.jpg` },
+  { out: 'town-poyntz', src: `${FILM}/poyntz_downtown_aerial.jpg` },
+  // Cropped to the towers: the university wordmark and the large Powercat on the ends of the building could read as an endorsement.
+  { out: 'town-stadium', src: `${FILM}/kstate_stadium_west.jpg`, crop: [0.2865, 0.165, 0.4233, 0.344] },
+  // Cropped in so the street number on the plaque behind her is out of the frame.
+  { out: 'lauren-film', src: `${FILM}/lauren_film_entry_b.jpg`, crop: [0.395, 0.168, 0.25, 0.5556] },
 ];
 
 await mkdir(OUT, { recursive: true });
