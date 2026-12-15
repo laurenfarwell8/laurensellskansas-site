@@ -1,9 +1,9 @@
 ---
 // Keller Williams rule: the One Legacy Partners logo always sits beside Lauren's name,
 // and her name is never more than twice its size. Keep the two together.
-interface Props { dark?: boolean }
-const { dark = false } = Astro.props;
+interface Props { logo?: 'white' | 'on-dark' }
+const { logo = 'on-dark' } = Astro.props;
 ---
 <span class="wordmark">Lauren Farwell<small>REALTOR®</small></span>
 <span class="rule"></span>
-<img src={`/logo/kw-one-legacy-partners-${dark ? 'on-dark' : 'color'}.svg`} width="176" height="56" alt="Keller Williams One Legacy Partners, LLC" />
+<img src={`/logo/kw-one-legacy-partners-${logo}.svg`} width="176" height="56" alt="Keller Williams One Legacy Partners, LLC" />

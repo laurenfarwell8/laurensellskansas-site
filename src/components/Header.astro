@@ -6,7 +6,7 @@ const cur = (href: string) => (path === href ? 'page' : undefined);
 ---
 <header class="site-head">
   <div class="wrap nav">
-    <a class="brand" href="/"><Brand /></a>
+    <a class="brand" href="/"><Brand logo="white" /></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="menu">
@@ -31,6 +31,10 @@ const cur = (href: string) => (path === href ? 'page' : undefined);
   </div>
 </header>
 <script>
+  const head = document.querySelector<HTMLElement>('.site-head')!;
+  const solid = () => head.classList.toggle('solid', scrollY > 24);
+  addEventListener('scroll', solid, { passive: true });
+  solid();
   const burger = document.querySelector<HTMLButtonElement>('.burger')!;
   const nav = document.getElementById('site-nav')!;
   const subs = [...document.querySelectorAll<HTMLElement>('.has-sub')];
