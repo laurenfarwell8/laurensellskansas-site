@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import PageHero from '../components/PageHero.astro';
-import ReviewCard from '../components/ReviewCard.astro';
+import Featured from '../components/Featured.astro';
 import ConsultForm from '../components/ConsultForm.astro';
 import { contact } from '../data/site';
 import { reviews } from '../data/reviews';
@@ -45,14 +45,14 @@ const words = [
     </div>
   </section>
 
-  <section class="s">
+  <section class="s dark voices">
     <div class="wrap">
-      <div class="head rv-in"><div><p class="eyebrow">From first-time buyers</p><h2>What it felt like.</h2></div></div>
-      <div class="rv two"><ReviewCard r={reviews.dakota} /><ReviewCard r={reviews.chelsey} /></div>
+      <div class="rv-in"><p class="eyebrow">From first-time buyers</p><h2>What it felt like.</h2></div>
+      <div class="rv-in"><Featured list={[reviews.dakota, reviews.chelsey]} /></div>
     </div>
   </section>
 
-  <section class="s tight-top">
+  <section class="s">
     <div class="wrap split top">
       <div class="rv-in stack">
         <p class="eyebrow" style="margin-bottom:-10px">Your turn</p>

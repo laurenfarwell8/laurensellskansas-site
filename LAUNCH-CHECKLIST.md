@@ -38,6 +38,7 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 | --- | --- | --- | --- |
 | `lauren-prairie.jpg` | Lauren | About (main photo), Home (Meet Lauren) | [ ] Lauren |
 | `lauren-front-door.jpg` | Lauren | Sell (main photo), Home and Contact (by the form) | [ ] Lauren |
+| `lauren-film.jpg` (from `Manhattan Frames/From Film/lauren_film_entry_b.jpg`) | Lauren, a still from the LATITUDE THIRTY NINE° film | About | [ ] Lauren |
 | `home-hero.mp4` (from `lauren-hero-higgsfield.mp4`) | Lauren. An AI-made moving version of her kitchen portrait. Plays once, slowed down, and holds on a smiling frame | Home (main video) | [ ] Lauren |
 | `family-sunflare.jpg` | Lauren, Eric, Easton, Kendall, Lucas (children's faces) | Home | [ ] Lauren |
 | `family-closeup.jpg` | The same five (children's faces, close up) | About | [ ] Lauren |
@@ -49,7 +50,25 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 
 Not used: the two older family photos with the herd (`pro_older_family_with_herd.jpg`, `pro_older_family_swing_herd.jpg`), because every page with ranch photos already has recent family photos. Taken off the site: the dog photos, the old cow snapshot, both trivia photos, and the earlier seated family portrait.
 
+**Manhattan photos** (stills from Avi's LATITUDE THIRTY NINE° film; no one is recognizable)
+
+| Image | Film still | Where | Caption |
+| --- | --- | --- | --- |
+| `town-manhattan-aerial.jpg` | `manhattan_town_aerial.jpg` | Home (Fort Riley move) | Manhattan from above |
+| `town-anderson-hall.jpg` | `anderson_hall_sunset.jpg` | K-State (main photo), Home (K-State move) | Anderson Hall, K-State |
+| `town-courthouse-tower.jpg` | `downtown_historic_building.jpg` | Home (first home move) | Downtown Manhattan |
+| `town-stadium.jpg` | `kstate_stadium_west.jpg` | K-State | None |
+| `town-manhattan-sign.jpg` | `manhattan_hillside_sign_b.jpg` | Community (main photo) | None |
+| `town-poyntz.jpg` | `poyntz_downtown_aerial.jpg` | Community | None |
+| `town-aggieville-arch.jpg` | `aggieville_arch.jpg` | Community | Aggieville |
+| `town-courthouse.jpg` | `downtown_courthouse_aerial.jpg` | Community | Downtown Manhattan |
+| `town-city-park-pool.jpg` | `city_park_pool_aerial.jpg` | Community | City Park |
+| `town-ks-hill.jpg` | `ks_hill_river_aerial.jpg` | Fort Riley (above the drive times) | Manhattan from above |
+
 **Also confirm**
+
+- [ ] Avi made the film and supplied the stills. The condo's owner is fine with them, including Lauren's portrait, being used on her own website.
+- [ ] Lauren is fine with K-State buildings on the K-State page. The stadium photo is cropped to the towers, which leaves out the large Powercat and the university's name; the stadium's own name sign, with two tiny Powercats, can still be seen up close. Nothing says K-State endorses her.
 
 - [ ] The photographers (mini sessions, and the new family, ranch and portrait photos) allow them on a business website.
 - [ ] Lauren is fine with the closing photos sitting near reviews. The people pictured aren't presented as the reviewers, and nothing says the couple on the First-time buyers page are first-time buyers.
@@ -59,6 +78,7 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 - House numbers: covered on `closing-covered-porch` and `closing-long-porch` (filled with matching siding or blurred). On `closing-tan-house` they are covered and then cropped out of the picture.
 - `closing-covered-porch` is also cropped to remove a street sign that was readable, in mirror image, in a window reflection.
 - Lauren's professional photos (`Pro/`, her portraits and Kendall's) have no color changes: they are only resized and compressed. The herd photos are cropped.
+- The film stills have no color changes either. Two are cropped: the stadium (above), and Lauren's film portrait, to leave out the building's street number.
 - Of the listing photos, only `sold-front-porch`, `sold-long-ranch` and `sold-blue-gray` are toned down, picked side by side. The closing photos and client mini sessions still have a light grade.
 
 ## 2. Accounts and forms
@@ -99,14 +119,13 @@ Also worth a look, found while building:
 - Full reviews, word for word from `LF-SITE-COPY-revised.md`. The only change is a space added where two sentences ran together (Dakota M., Monique E., Linnea R.).
 
 **Facts**
-- "Recently sold": three of the four photos are dated March to August 2026. The Woodridge home's date isn't on file (its photo file is from 2024 or earlier). Confirm it counts as recent, or swap it.
+- "Recently sold": all four house photos are dated March to August 2026. The Woodridge home, whose date isn't on file, is now only the large photo in Home's Selling section, captioned "Sold · Woodridge". It was taken out of "Recently sold" on Sell.
 - "#5 of 466, 2026" and "87 reviews" will go out of date, on the site and in the PDF guide. Set a reminder to update them.
 - Old-site address redirects are in `netlify.toml`. `/buy` goes to First-time buyers, and the old blog and resources pages go to the homepage. Old blog posts and property pages are not redirected one by one.
 
 **Design choices**
-- Small brass, blush and grey text uses slightly darker shades than the palette so it's readable on cream. The palette colors are used everywhere else.
+- The site uses the design Avi approved on 2026-12-15: light pages with dark bands, rust on light and gold on dark. It replaces the mockup's cream, blush and brass.
 - Phones get a hamburger menu and a fixed Call / Text bar, in place of the mockup's Call button.
-- The slow zoom on the main photo runs on desktop only, because it made phones score as slow.
 - The browser-tab icon is a prairie sunrise with no name or initials, so the KW rule doesn't apply to it.
 - "REALTORS" in the association's name has the ® added.
 
@@ -137,8 +156,9 @@ These are the only words on the site that aren't in that file:
 | Thank-you page | Got it. Thank you. I reply quickly, usually the same day. If it can’t wait, call or text. | [ ] |
 | Page not found | This page moved without leaving a forwarding address. Try the menu above, or tell me what you were looking for. | [ ] |
 | Homepage cards: links | PCS moves · K-State · First-time buyers · Sell | [ ] |
-| Photo captions | Sold · Sold · Woodridge · #SoldWithLauren | [ ] |
+| Photo captions | Sold · Sold · Woodridge · #SoldWithLauren · Aggieville · Downtown Manhattan · City Park · Anderson Hall, K-State · Manhattan from above | [ ] |
 | Long reviews, on phones | Read more · Read less | [ ] |
+| Large reviews (Home, Fort Riley, First-time buyers, About): button | Read the full review · Read less | [ ] |
 | Form hints and menu choices | Examples inside form boxes, and the options in each drop-down | [ ] |
 
 ### Google titles and descriptions

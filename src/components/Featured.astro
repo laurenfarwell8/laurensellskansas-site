@@ -1,0 +1,78 @@
+---
+// One large review at a time, with arrows to the next. The first lines show, and a button opens the rest.
+// All of them are in the page in full; without JavaScript they stack, open.
+// cut: show this many whole sentences first, instead of the first five lines. center: for a single quote on its own.
+import Star from './Star.astro';
+import type { Review } from '../data/reviews';
+interface Props { list: Review[]; cut?: number; center?: boolean }
+const { list, cut, center = false } = Astro.props;
+const split = (q: string) => {
+  const at = cut ? [...q.matchAll(/[.!?](?= )/g)][cut - 1]?.index : undefined;
+  return at === undefined ? [q, ''] : [q.slice(0, at + 1), q.slice(at + 1)];
+};
+---
+<div class:list={['feat', { center, cut }]} data-feat>
+  <div class="stage" aria-live="polite">
+    {list.map((r, i) => <figure class:list={[{ on: i === 0 }]}>
+      <div class="stars" role="img" aria-label="Five stars">{[1, 2, 3, 4, 5].map(() => <Star />)}</div>
+      <blockquote><p>“{split(r.quote)[0]}<span class="rest">{split(r.quote)[1]}”</span></p></blockquote>
+      <button class="open" type="button" aria-expanded="false" aria-label={`Read the full review from ${r.who}`}>Read the full review</button>
+      <figcaption><b>{r.who}</b><span class="sr"> · </span>Verified review on Zillow</figcaption>
+    </figure>)}
+  </div>
+  {list.length > 1 && <div class="feat-nav">
+    <button type="button" data-step="-1" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" /></svg></button>
+    <button type="button" data-step="1" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></button>
+  </div>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-feat]').forEach((box) => {
+    const all = [...box.querySelectorAll('figure')];
+    let at = 0;
+    const set = (fig: HTMLElement, open: boolean) => {
+      const b = fig.querySelector<HTMLButtonElement>('.open')!;
+      fig.classList.toggle('full', open);
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Read less' : 'Read the full review';
+      b.setAttribute('aria-label', b.getAttribute('aria-label')!.replace(/^Read (less of the|the full)/, open ? 'Read less of the' : 'Read the full'));
+    };
+    all.forEach((fig) => fig.querySelector('.open')!.addEventListener('click', () => {
+      const open = !fig.classList.contains('full');
+      set(fig, open);
+      if (!open && box.getBoundingClientRect().top < 100) box.scrollIntoView({ block: 'start' });
+    }));
+    box.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
+      all[at].classList.remove('on');
+      set(all[at], false);
+      at = (at + Number(b.dataset.step) + all.length) % all.length;
+      all[at].classList.add('on');
+    }));
+  });
+</script>
+<style>
+.feat{scroll-margin-top:130px}
+.feat figure+figure{margin-top:72px}
+.feat blockquote{font-family:var(--serif);font-weight:430;font-size:clamp(24px,2.75vw,42px);line-height:1.32;letter-spacing:-.014em;margin:26px 0 0}
+.feat figcaption{color:var(--note);font-size:16px;margin-top:34px}
+.feat figcaption b{display:block;color:var(--ink);font-size:20px}
+.open{display:none;margin-top:22px;background:none;border:0;border-bottom:2px solid var(--rust);color:var(--ink);font:700 17px/1.6 var(--sans);padding:8px 0 2px;cursor:pointer}
+.open:hover{color:var(--rust-text)}
+.feat-nav{display:none;gap:12px;margin-top:34px}
+.feat-nav button{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:none;border:1px solid var(--field);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.feat-nav button:hover{background:var(--rust);border-color:var(--rust);color:var(--bg)}
+.feat-nav svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:global(.js) .stage figure{display:none;margin:0}
+:global(.js) .stage figure.on{display:block;animation:in .5s ease}
+:global(.js) .feat:not(.cut) figure:not(.full) blockquote p{--lines:5;max-height:calc(var(--lines)*1lh);overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.5lh),rgba(0,0,0,.12));mask-image:linear-gradient(#000 calc(100% - 1.5lh),rgba(0,0,0,.12))}
+:global(.js) .cut figure:not(.full) .rest{display:none}
+:global(.js) .cut figure:not(.full) blockquote p:after{content:" …”"}
+:global(.js) .open{display:inline-block}
+.center{text-align:center}
+.center .stars{justify-content:center}
+.center blockquote{max-width:27em;margin-inline:auto}
+@media (max-width:1000px){.center{text-align:left}.center blockquote{margin-inline:0}.center .stars{justify-content:flex-start}}
+:global(.js) .feat-nav{display:flex}
+@keyframes in{from{opacity:0}}
+@media (max-width:640px){.feat blockquote{font-size:23px;line-height:1.38}:global(.js) .feat:not(.cut) figure:not(.full) blockquote p{--lines:6}}
+@media (prefers-reduced-motion:reduce){:global(.js) .stage figure.on{animation:none}}
+</style>

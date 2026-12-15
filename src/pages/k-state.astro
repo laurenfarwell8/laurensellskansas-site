@@ -1,15 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import Opening from '../components/Opening.astro';
+import Photo from '../components/Photo.astro';
 import ConsultForm from '../components/ConsultForm.astro';
 import { contact, luxGroup } from '../data/site';
-import porch from '../assets/photos/sold-front-porch.jpg';
+import anderson from '../assets/photos/town-anderson-hall.jpg';
+import stadium from '../assets/photos/town-stadium.jpg';
 ---
-<Base title="Buying Near K-State | Lauren Farwell, KW One Legacy Partners" description="Buying a house for a K-State student instead of paying four years of rent? Honest local numbers, and property management ready after graduation.">
-  <PageHero eyebrow="K-State families" title="Four years of college rent adds up. Let’s check the other option." src={porch} alt="Two-story home with a covered front porch" pos="38% 50%">
+<Base title="Buying Near K-State | Lauren Farwell, KW One Legacy Partners" description="Buying a house for a K-State student instead of paying four years of rent? Honest local numbers, and property management ready after graduation." over>
+  <Opening src={anderson} alt="Anderson Hall and its lawn at sunset, seen from the air" pos="54% 50%" phonePos="52% 50%" sizes="(max-width:1000px) 72vh, max(74vw, 160vh)" widths={[640, 960, 1280, 1600, 2200]} cap="Anderson Hall, K-State">
+    <p class="eyebrow">K-State families</p>
+    <h1>Four years of college rent adds up. Let’s check the other option.</h1>
     <p class="lead">Buying a home for a K-State student can make real financial sense—if the purchase price, upkeep, and exit plan actually pencil out. I help parents do this often, and I’ll walk you through honest local numbers without pushing you either way. Because I also own Lux Group Property Management, you won’t be forced to sell on graduation weekend if keeping it as a rental makes more sense.</p>
     <div class="ctas"><a class="btn" href="#ask">Run the numbers with me</a><a class="btn ghost" href={contact.sms}>Text me</a></div>
-  </PageHero>
+  </Opening>
 
   <section class="s">
     <div class="wrap">
@@ -25,11 +29,14 @@ import porch from '../assets/photos/sold-front-porch.jpg';
   <section class="s sand">
     <div class="wrap">
       <div class="head rv-in"><div><p class="eyebrow">After graduation</p><h2>Two clean exits after graduation.</h2></div></div>
-      <dl class="rows rv-in">
+      <div class="exits">
+      <figure class="shot rv-in"><Photo src={stadium} alt="The limestone towers of the football stadium at dusk" sizes="(max-width:1000px) 130vw, 56vw" /></figure>
+      <dl class="rows one rv-in">
         <div><dt>Rent it out</dt><dd>My company, <a class="link" href={luxGroup}>Lux Group Property Management</a>, handles tenant placement, rent collection, repairs, marketing, and leasing across the Flint Hills, so you can own it from another city.</dd></div>
         <div><dt>Sell it</dt><dd>When you’re ready, I’ll price it from real local sales and have it professionally photographed. <a class="link" href="/sell/">Here’s how I sell a home.</a></dd></div>
         <div><dt>Joining the faculty or staff?</dt><dd>Same straight numbers, different timeline. If you’re moving from out of town, we can tour on live video first.</dd></div>
       </dl>
+      </div>
     </div>
   </section>
 
@@ -45,3 +52,9 @@ import porch from '../assets/photos/sold-front-porch.jpg';
     </div>
   </section>
 </Base>
+<style>
+.exits{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:stretch}
+.exits :global(picture){display:block;height:100%}
+.exits :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+@media (max-width:1000px){.exits{grid-template-columns:1fr;gap:36px}.exits :global(img){aspect-ratio:4/3}}
+</style>

@@ -12,8 +12,8 @@ const groups = [
   { h: 'Sellers, and people who’ve done both', list: [r.josh, r.jacob, r.linnea] },
 ];
 ---
-<Base title="87 Five-Star Reviews | Lauren Farwell, KW One Legacy Partners" description="87 Zillow reviews, every one five stars. Read what first-time buyers, sellers and Fort Riley military families say about working with Lauren.">
-  <section class="s" style="padding-bottom:80px">
+<Base title="87 Five-Star Reviews | Lauren Farwell, KW One Legacy Partners" description="87 Zillow reviews, every one five stars. Read what first-time buyers, sellers and Fort Riley military families say about working with Lauren." over>
+  <section class="s dark first top">
     <div class="wrap split" style="align-items:end">
       <div><p class="eyebrow">Reviews</p><h1 class="page-title">87 Zillow reviews. Every single one is five stars.</h1></div>
       <div class="stack">
@@ -24,7 +24,7 @@ const groups = [
     </div>
   </section>
 
-  <div class="wrap" style="padding-bottom:80px"><Closings show={['tan', 'dogs', 'long', 'sign']} /></div>
+  <div class="wrap faces"><Closings show={['tan', 'dogs', 'long', 'sign']} /></div>
 
   <section class="s ruled">
     <div class="wrap">
@@ -34,4 +34,9 @@ const groups = [
 
   <ClosingCta />
 </Base>
-<style>.stars.big{gap:8px}.stars.big :global(svg){width:30px;height:30px}</style>
+<style>
+/* the closing photos step up into the dark */
+.top{padding-bottom:230px}
+.faces{margin-top:-130px;position:relative;padding-bottom:20px}
+@media (max-width:1000px){.top{padding-bottom:140px}.faces{margin-top:-76px}}
+.stars.big{gap:8px}.stars.big :global(svg){width:30px;height:30px}</style>

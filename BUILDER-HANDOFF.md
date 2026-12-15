@@ -1,12 +1,12 @@
 # Builder handoff
 
-Updated 2026-12-15, in the afternoon, for a builder starting with no context.
+Updated 2026-12-15, in the evening, for a builder starting with no context.
 
 ## The project in brief
 
 This is the new website for **Lauren Farwell**, REALTOR®, Keller Williams One Legacy Partners, LLC, Manhattan, Kansas. It replaces her Wix site at laurensellskansas.com. **Avi Cohen** (her brother, he/him) is the client contact and the person you'll be talking to. A separate **coach** thread plans the work and writes the copy; Avi pastes its instructions to you. You build, check, push and report back.
 
-**Where it stands:** all nine pages have the approved copy, the PCS guide PDF is done, and Lauren's professional photos and homepage video are in. Everything is pushed to `main`. Nothing is online yet. Avi finds the current look **faded and templated**, and has asked for a **design round: two directions on separate branches**. That round was stopped before any code was written. **Its full brief is under "Design round" below, and it's the next piece of work, but start it only when Avi says so.** Netlify is still waiting on Lauren.
+**Where it stands:** the design round is finished. Avi approved a **mix** of the two directions, and it's merged to `main` on every page, with real Manhattan photos from Avi's LATITUDE THIRTY NINE° film. All nine pages have the approved copy, and the PCS guide PDF is done. **Nothing is online yet:** Netlify is still waiting on Lauren.
 
 ## Read these
 
@@ -17,7 +17,7 @@ This is the new website for **Lauren Farwell**, REALTOR®, Keller Williams One L
 | `.../LF/LF-SITE-COPY-revised.md` | **Current approved copy for all nine pages.** It replaces `LF-COPY.md`, `LF-SITE-COPY-current.md`, and the copy in the mockup |
 | `.../LF/Fort-Riley-PCS-Guide.md` | Source text of the PDF guide |
 | `.../LF/LF-BUILDER-PROMPT.md` | The original builder brief |
-| `.../LF/Mockups/Lauren Farwell homepage mockup v2.html` | Approved homepage design (v1 is old). Use it for design only |
+| `.../LF/Mockups/Lauren Farwell homepage mockup v2.html` | The first homepage design. **Replaced by the mix**; kept for reference |
 
 `.../LF/` is `/Users/avicohen/Desktop/Claude Projects/LF/`, the folder above this repo. It isn't in git, so those files exist only on this Mac.
 
@@ -41,13 +41,14 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 | Path | Contents |
 | --- | --- |
 | `src/pages/` | The nine pages, `404.astro`, and `thanks/` (general, and the PCS guide download page) |
-| `src/components/` | Shared pieces. `Brand.astro` keeps the KW logo beside Lauren's name; `ClosingCta.astro` is the one closing call to action; `NetlifyForm.astro` wraps every form; `Quote.astro` folds long reviews on phones |
+| `src/components/` | Shared pieces. `Opening.astro` is the full-screen dark opening (K-State, Community, Home); `PageHero.astro` is the light split one; `Featured.astro` shows one large review with "Read the full review" (`cut={3}` shows three whole sentences first, `center` is for a single quote); `HeroMedia.astro` is the photo or video behind an opening. `Brand.astro` keeps the KW logo beside Lauren's name; `ClosingCta.astro` is the one closing call to action; `NetlifyForm.astro` wraps every form; `Quote.astro` folds long reviews on phones |
 | `src/data/site.ts` | Phone, email, links, film slots, guide path |
+| `src/data/sold.ts` | Sold homes and closing photos. `recent` is the "Recently sold" list; Woodridge has no date on file, so it stays out of it |
 | `src/data/reviews.ts` | The 11 full Zillow reviews, word for word |
-| `src/styles/global.css` | All shared styles and the palette |
+| `src/styles/global.css` | All shared styles and the palette. `.dark` turns any section into a dark band |
 | `src/assets/photos/` | Prepared photos. Astro makes the AVIF and WebP sizes at build time |
 | `scripts/prep-photos.mjs` | Crops, grades and covers house numbers. **Reads the originals in `.../LF/Site Photos/` and never changes them** |
-| `public/films/` | Holds `home-loop.mp4`, the homepage video. Add `about-film.mp4` or `latitude-thirty-nine.mp4`, rebuild, and that slot switches on |
+| `public/films/` | Holds `home-hero.mp4`, the homepage video. Add `about-film.mp4` or `latitude-thirty-nine.mp4`, rebuild, and that slot switches on |
 | `guide/` | HTML, CSS and fonts for the PDF |
 | `public/guides/Fort-Riley-PCS-Home-Buying-Guide.pdf` | The finished PDF. It's committed, because Netlify doesn't rebuild it |
 | `scripts/social-card.html`, `public/social-card.jpg` | Share card. There's no build script: open the HTML at 1200×630 in headless Chrome and save a JPEG. It carries the homepage headline, so update them together |
@@ -59,7 +60,8 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 **Brand**
 - The KW One Legacy Partners name or logo sits beside or below Lauren's name **everywhere** her name or logo appears: pages, share card, PDF. Her name is never more than **2x** the size of the KW name or logo.
 - Her old logo is retired. Don't use it or take ideas from it.
-- Palette on `main`: cream #F7F2EA, sand #EDE3D4, blush #B07C6E, ink #1F1B17, brass #A4834A. The design round gives each direction its own palette.
+- Design: Fraunces headlines, Manrope body. Light sections are warm white #FBF8F3 and sand #F1EAE0, near-black text #1F1B17, rust #A85F45. Dark bands are #141210 with off-white text #F4EFE6 and gold #C89B5A.
+- Avi doesn't like: beige or faded color, white bands holding only a headline, walls of review text, single-word headline lines, empty text tiles, and rows of look-alike garage photos.
 
 **Claims**
 - Approved stats only: 500+ homes sold; #5 of 466 agents by sales volume (FHAR MLS, 2026); 5.0 across 87 Zillow reviews; licensed since 2015; 2025 "20 Under 40".
@@ -75,6 +77,12 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 - Client faces are fine on staging. Every one is listed in checklist section 1 and needs a sign-off before launch. Add any new one to the list.
 - Keep house numbers and street signs out of client photos.
 - Lauren's professional photos are in `.../LF/Site Photos/From Lauren/Pro/`. Use at most one of the two older family photos there (the kids are much younger), never beside the recent ones; none is used now. No dog photos. For Kendall use `kendall_heifer_bokeh.jpg`, not the `_original` or `_clean` versions. Don't use anything in `_to_delete`.
+
+**Photos**
+- **Never add a color grade** to Lauren's professional photos or to the film stills. They're only cropped, resized and compressed.
+- Film stills come from `.../LF/Site Photos/Manhattan Frames/From Film/`. Skip every `*_unused.jpg` and everything in `AI guide frames - do not use`.
+- **Don't use `kstate_stadium_golden`,** because K-State logos could read as an official endorsement. `kstate_stadium_west` also shows a large Powercat and the university's name, so the site uses a crop of the towers. Don't widen it.
+- Captions on town photos are plain place names. Never caption the Manhattan photo on the Fort Riley page as Fort Riley.
 
 **Copy**
 - Use the approved copy exactly. Change words only when Avi or the coach says so.
@@ -95,102 +103,51 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 
 ## What's on the pages now
 
-| Page | Main photo or video | Other photos |
-| --- | --- | --- |
-| Home | `home-loop.mp4` over the still `lauren-kitchen` | Four house thumbnails on the path cards; `deck-hot-tub` in Fort Riley moves; `fire-table` in Selling; four sold homes and four closing photos; `lauren-prairie` in Meet Lauren; `family-sunflare` beside `ranch-herd-tall`; `lauren-phone` by the form |
-| Sell | `lauren-front-door` | Three interiors, four sold homes |
-| Fort Riley | `lauren-kitchen` | `deck-hot-tub` |
-| K-State | `sold-front-porch` | |
-| First-time buyers | `sold-split-level` | `closing-covered-porch` |
-| About | `lauren-prairie` | `family-closeup` by the family paragraph; two mini-session photos; `ranch-prairie` behind "Home is L&F Angus Acres"; `family-sunset-road`; `kendall-heifer`; `ranch-herd` |
-| Community | `family-walking`, wide | Six mini-session photos |
-| Reviews | | Four closing photos |
-| Contact | `lauren-phone` | |
+| Page | Opens with | Manhattan photos | Other photos |
+| --- | --- | --- | --- |
+| Home | `home-hero.mp4` over the still `lauren-kitchen` | Four moves: `town-manhattan-aerial` (Fort Riley), `town-anderson-hall` (K-State), `town-courthouse-tower` (first home) | `lauren-prairie` in Meet Lauren; `family-sunflare` with `ranch-herd-tall`; `living-western-hills` (Sell move); `woodridge-exterior`; four closing photos, four sold homes; `lauren-front-door` by the form |
+| Sell | `lauren-front-door` | | Three interiors, four sold homes |
+| Fort Riley | `balcony-flint-hills` | `town-ks-hill`, above the drive times | |
+| K-State | `town-anderson-hall`, full screen | `town-stadium` | |
+| First-time buyers | `sold-split-level` | | `closing-covered-porch` |
+| About | `lauren-prairie` | | `family-closeup`; **`lauren-film`**, her film portrait; two mini-session photos; `ranch-prairie`, `kendall-heifer`, `ranch-herd`; `family-sunset-road` |
+| Community | `town-manhattan-sign`, full screen | `town-poyntz`, `town-aggieville-arch`, `town-courthouse`, `town-city-park-pool` | Six mini-session photos; `family-walking` |
+| Reviews | Dark, words only | | Four closing photos |
+| Contact | `lauren-front-door`, beside the form | | |
 
 - **Ear tags:** the herd photos are cropped in on the one cow whose tag reads "L&F AA". At full frame it's too small to read.
-- **Taken off this session:** both dog photos, the old cow snapshot, both trivia photos, the seated family portrait, and the Woodridge kitchen and view. The captions *Raven*, *Bailey* and *Client trivia* went too. The dogs' names stay in the bio text. The originals are untouched in `Site Photos/`.
-- **Homepage video:** the source, `.../LF/Site Photos/From Lauren/lauren-hero-higgsfield.mp4`, is an AI-made push-in on Lauren's kitchen portrait (720×1072, 24 fps, 10 seconds). The site's copy plays it forward, then backward, for 20 seconds (1.3 MB). It loads after the page, and is skipped for visitors who ask for reduced motion or data saving. **Avi doesn't want the backward part; see the design round.**
+- **Film portrait:** `lauren_film_entry_b` was picked because it's the only one of the four where her mouth is fully closed. It's cropped so the building's street number is out.
+- **Homepage video:** `home-hero.mp4` comes from `.../LF/Site Photos/From Lauren/lauren-hero-higgsfield.mp4`, an AI-made push-in on her kitchen portrait. It plays **once**, with no reverse, and holds on a smiling frame. It's skipped for visitors who ask for reduced motion or data saving.
+- Prepared but not used now: `bedroom-western-hills`, `fire-table` (Avi didn't like it), `sold-front-porch`, `sold-long-ranch`, `white-two-story`.
 
-## Design round: asked for, not started
+## The design round, closed
 
-Avi sent this brief on 2026-12-15, then stopped the round. **No branches, worktrees or code exist for it**, and the "fix on main first" items aren't done either. The brief was only in chat, so this is all of it.
-
-**Goal:** two design directions on separate git branches, so Avi can compare them side by side. Don't touch `main` except for the fixes below. Avi picks a direction, or a mix, before anything merges to `main`.
-
-### Fix on main first, then branch both directions from it
-
-1. Remove **all** color grading from Lauren's professional photos (everything from `From Lauren/Pro/`, plus `kendall_heifer_bokeh`). Use them as delivered, only resized and compressed: they came out brown and muddy. Listing photos keep their treatment only where it looks better than ungraded. Check side by side and pick per photo.
-2. Remove the hot tub photo (`deck-hot-tub`) from the whole site. The Fort Riley section on Home, and anywhere else it was used, becomes type-led: no photo, with the section's review as a large pull quote.
-3. Hero video: play **once**, no reverse, then hold on the last good frame where she's smiling. The poster must also be a smiling, eyes-open frame. Pick the frames by looking at them.
-4. Don't reuse the kitchen photo. It's the hero; use a different photo in the Contact section.
-
-### Direction A, "Night Prairie" (branch `design-a`): moody
-
-- Backgrounds near-black (#141210 / #1C1916), text off-white (#F4EFE6), secondary text at 4.5:1 contrast or better. One accent: warm gold from the golden-hour photos (around #C89B5A). Light sections only for forms, if needed.
-- Headlines in a clean sans-serif ("straight lines"), self-hosted, semibold, tight tracking, large (hero 64–88px desktop). Body stays Manrope. No serif anywhere.
-- Hero: full-bleed video filling the viewport, with the headline and buttons over it on a soft dark gradient.
-- Photos full-bleed or near it; the golden-hour photos should glow against the black. Use the white or on-dark KW logo files.
-- Feel: cinematic, like a film title sequence. Restrained motion: slow fade and rise on scroll, nothing bouncy.
-
-### Direction B, "Homestead" (branch `design-b`): homey and light
-
-- Warm white background (#FBF8F3), not beige; one secondary surface (#F1EAE0), used sparingly; near-black text (#1F1B17) for headlines **and** body, no light-grey body text; one accent, soft rust (#A85F45). One dark band allowed: the stats strip.
-- Keep Fraunces headlines, but bigger and darker (hero 60–80px desktop). Body Manrope.
-- Hero: video large (at least 60% of the width, or full-bleed with the headline in a solid warm-white panel). No half-empty void.
-- Photos big, with generous white space; slightly rounded corners (6–8px) are fine. Feel: a beautifully made family photo album, warm, open, friendly.
-
-### Both directions
-
-- Kill the repetition. Not every section can be eyebrow + headline left + paragraph right + grid. Use full-bleed photo bands, a giant single pull quote, an asymmetric split, dark/light alternation. No more than two sections in a row with the same layout.
-- Homepage order: hero video → stats strip → Meet Lauren (prairie portrait) → Fort Riley / K-State / first-time / sell paths → featured review → recently sold → contact. People and place before houses.
-- Paths: replace the four small house thumbnails with something stronger, such as large text links with one image that changes on hover, or two big tiles and two text tiles. No four look-alike garage photos.
-- Reviews: **one** large featured review (full text, big type), plus a simple "next" control or 2–3 short secondary quotes. No three tall text slabs.
-- Header: lighter and less crowded, with more breathing room, and the KW logo still beside or below her name under the 2x rule. Consider a slimmer KW lockup from the logo folder.
-- Body text at least 17px on desktop and 16px on phones, lines of 70 characters at most, real contrast everywhere.
-- Copy stays exactly as on `main`. This round is design only.
-- All the rules above still apply (KW 2x, fair housing, noindex and so on). Mobile must be as good as desktop.
-- **Scope:** Home and About in each direction. Other pages just take on the new colors and type, so nothing looks broken.
-
-### Deliver, then stop
-
-- Run all three side by side and leave them running: `main` on :4321, `design-a` on :4322, `design-b` on :4323 (separate worktrees or builds).
-- Full-page screenshots of each direction's Home and About at 1440 and 390, saved to `/Users/avicohen/Desktop/Claude Projects/LF/Design Round/` as `A-home-1440.png` and so on. That folder doesn't exist yet.
-- Mobile Lighthouse for both homepages, 90+.
-- A 5-line note per direction: what you did, and what you'd push further.
-
-### Found before it stopped
-
-- **What's graded now:** in `scripts/prep-photos.mjs`, the four `family-*` photos use the `family` tone and the three `ranch-*` photos use the `ranch` tone. The `lauren-*` portraits and `kendall-heifer` already have no grading. Removing those two tones and running `npm run photos -- family- ranch-` does the professional-photo part of fix 1.
-- **Listing photos:** I made one graded/ungraded comparison of all 15, but no per-photo picks.
-- **Hot tub photo:** used on Home and on Fort Riley.
-- **Kitchen photos:** `lauren-kitchen` is the still on Home and the main photo on Fort Riley. `lauren-phone`, by the form on Home and on the Contact page, is a different pose in the same kitchen, so it's probably the repeat Avi means.
-- **Video frames** (from one look at every 12th frame, so check closely before choosing): her open smile runs from the start to about 2.5 seconds and is gone by 3. Her eyes are closed around 5.5 seconds. From about 7 seconds to the end it's a soft, closed-mouth smile with her head tilted.
-- **KW logos:** `.../LF/Logo/KW-One-Legacy-Partners-logo/` has color, color-on-dark, white and black versions. I didn't see a separate slimmer lockup by file name.
+Two directions were built, `design-a` (Night Prairie, dark) and `design-b` (Homestead, light). Avi chose a mix, built on `design-mix` and merged to `main` on 2026-12-15. **Keep the `design-a` and `design-b` branches.** Their worktrees, `.../LF/laurensellskansas-site-design-a` and `-b`, are still on this Mac with no preview running. Screenshots are in `.../LF/Design Round/`; the `FINAL-*` files show what's on `main`.
 
 ## Done
 
-- All nine pages, the 404 page and both thank-you pages, with a line-by-line check against the approved copy. Only the three photo captions named above are missing, on purpose.
-- Photos prepared and placed (see "What's on the pages now"), house numbers covered, every client face listed. The photo grading is about to be undone in the design round.
+- All nine pages, the 404 page and both thank-you pages, with the approved copy. The design round changed no approved wording: it only added photo captions and the "Read the full review" button.
+- Photos prepared and placed (see "What's on the pages now"), house numbers covered, every client face listed.
 - PCS guide: two-page PDF, request form (`pcs-guide`), automatic download at `/thanks/pcs-guide/`, and a direct link under the form.
 - Six forms coded for Netlify, each with a hidden spam trap: `home-value`, `lets-talk`, `contact`, `pcs-guide`, `k-state`, `first-time-buyer`.
-- Layout clean at 390, 768 and 1440. The hero video, the guide's automatic download and the review "Read more" button were tested in Chrome. Mobile Lighthouse on a local production build: Home, Sell, Fort Riley, About and Reviews 100 for Performance, Community 99, and 100 for everything else.
+- Every page checked at 390, 768 and 1440: no sideways scrolling, readable contrast (measured on the photos too), text sizes, the 2x KW rule, noindex. The video, menus, hover photos and review buttons were tested in Chrome.
+- Mobile Lighthouse on a local production build: Home 100, K-State 100, Community 99, About 99 for Performance, and 100 for everything else.
 
 ## Open
 
-1. **The design round** (above), when Avi says to start.
-2. **Netlify setup with Lauren** (below). Avi was asked whether she's ready and hasn't answered yet.
-3. **After staging is live**, check:
+1. **Netlify setup with Lauren** (below). Avi was asked whether she's ready and hasn't answered yet.
+2. **After staging is live**, check:
    - noindex on pages **and on the PDF** (`curl -I`; the header can't be tested locally)
    - the redirects in `netlify.toml`
    - Lighthouse on the staging URL (SEO will score lower because of noindex)
    - one test form; ask Avi to confirm it reached laurenfarwell8@gmail.com
    - then report the URL, scores, checklist and assumptions, and stop. No form has ever been submitted for real.
-4. **Lauren's and her broker's confirmations:** checklist section 4. The main ones are the PDF drive times, the new promises, "family friendly community" in Lindsey B.'s review, and the "Verified review on Zillow" captions.
-5. **Photo sign-offs:** checklist section 1, plus the photographers' permission. Lauren doesn't need a credit and is fine showing client faces. That's her own OK: each client's yes is still open.
-6. **Films:** the homepage video is in and is due to change in the design round. Lauren hasn't approved it yet. The About and LATITUDE THIRTY NINE° films don't exist yet.
-7. **Official KW logo files, and Lauren's new logo.** The site uses rebuilt KW SVGs and a typeset name. The coach said to leave the typeset name for staging.
-8. **Domain and launch:** checklist section 5. Not before Avi says so.
-9. **A suggestion without an answer:** smoother wording for the Fort Riley Google description. The coach's exact wording is in place, so leave it unless Avi raises it.
+3. **Lauren's and her broker's confirmations:** checklist section 4. The main ones are the PDF drive times, the new promises, "family friendly community" in Lindsey B.'s review, and the "Verified review on Zillow" captions.
+4. **Photo sign-offs:** checklist section 1, plus the photographers' permission and the condo owner's OK for the film stills. Lauren doesn't need a credit and is fine showing client faces. That's her own OK: each client's yes is still open.
+5. **Films:** the homepage video is in. Lauren hasn't approved it yet. The About film doesn't exist yet. The site has stills from Avi's LATITUDE THIRTY NINE° film, but not the film itself: ask him for the file.
+6. **Official KW logo files, and Lauren's new logo.** The site uses rebuilt KW SVGs and a typeset name. The coach said to leave the typeset name for staging.
+7. **Domain and launch:** checklist section 5. Not before Avi says so.
+8. **A suggestion without an answer:** smoother wording for the Fort Riley Google description. The coach's exact wording is in place, so leave it unless Avi raises it.
 
 ## Netlify status
 
@@ -205,7 +162,7 @@ Avi says Lauren has **signed up**. The **repo isn't connected yet**, so there's 
 
 ## Local preview
 
-It was running at **http://localhost:4321** when this was written, in the background, for Avi to look at. **Leave it on until he says he's done.** Run these from the repo folder:
+`main` runs at **http://localhost:4321**, in the background, for Avi to look at. **Leave it on until he says he's done.** Run these from the repo folder:
 
 ```bash
 npx astro preview status
@@ -214,7 +171,7 @@ npx astro preview --port 4321 --background
 ```
 
 - It serves `dist/`, so run `npm run build` and refresh the browser to see a change.
-- Only one preview runs at a time from this folder. If a new one exits straight away, check `status` for an old one. The design round's three previews need separate worktrees or another way of serving each build.
+- Only one preview runs at a time from this folder. If a new one exits straight away, check `status` for an old one.
 - Submitting a form locally shows "Page not found". That's expected: forms only work on Netlify.
 
 ## Odd things about this Mac (Cohen Studio)
