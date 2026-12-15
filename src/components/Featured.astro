@@ -1,0 +1,47 @@
+---
+// One large review at a time, in full, with arrows to the next. All of them are in the page; without JavaScript they stack.
+import Star from './Star.astro';
+import type { Review } from '../data/reviews';
+interface Props { list: Review[] }
+const { list } = Astro.props;
+---
+<div class="feat" data-feat aria-live="polite">
+  {list.map((r, i) => <figure class:list={[{ on: i === 0 }]}>
+    <div class="stars" role="img" aria-label="Five stars">{[1, 2, 3, 4, 5].map(() => <Star />)}</div>
+    <blockquote><p>“{r.quote}”</p></blockquote>
+    <figcaption><b>{r.who}</b><span class="sr"> · </span>Verified review on Zillow</figcaption>
+  </figure>)}
+  <div class="feat-nav">
+    <button type="button" data-step="-1" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" /></svg></button>
+    <button type="button" data-step="1" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg></button>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-feat]').forEach((box) => {
+    const all = [...box.querySelectorAll('figure')];
+    let at = 0;
+    box.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
+      all[at].classList.remove('on');
+      at = (at + Number(b.dataset.step) + all.length) % all.length;
+      all[at].classList.add('on');
+    }));
+  });
+</script>
+<style>
+.feat{max-width:1000px;margin:0 auto}
+.feat figure+figure{margin-top:72px}
+.feat blockquote{font-family:var(--serif);font-weight:430;font-size:clamp(23px,2.25vw,32px);line-height:1.46;letter-spacing:-.01em;margin:26px 0 30px}
+.feat figcaption{color:var(--note);font-size:16px}
+.feat figcaption b{display:block;color:var(--ink);font-size:20px}
+.feat-nav{display:none;gap:12px;margin-top:-58px;justify-self:end;align-self:end}
+.feat-nav button{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--field);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.feat-nav button:hover{background:var(--rust);border-color:var(--rust);color:#fff}
+.feat-nav svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Stacked in one grid cell, so the page doesn't jump when a shorter review comes up. */
+:global(.js) .feat{display:grid}
+:global(.js) .feat figure{grid-area:1/1;margin:0;visibility:hidden;opacity:0;transition:opacity .5s ease}
+:global(.js) .feat figure.on{visibility:visible;opacity:1}
+:global(.js) .feat-nav{display:flex}
+@media (max-width:640px){.feat blockquote{font-size:20px;line-height:1.5}.feat-nav{margin-top:26px;justify-self:start}}
+@media (prefers-reduced-motion:reduce){:global(.js) .feat figure{transition:none}}
+</style>

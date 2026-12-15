@@ -4,123 +4,264 @@ import HeroMedia from '../components/HeroMedia.astro';
 import Proof from '../components/Proof.astro';
 import Photo from '../components/Photo.astro';
 import Pull from '../components/Pull.astro';
+import Featured from '../components/Featured.astro';
 import HomeValueForm from '../components/HomeValueForm.astro';
-import Closings from '../components/Closings.astro';
-import SoldStrip from '../components/SoldStrip.astro';
-import ReviewCard from '../components/ReviewCard.astro';
-import Ranch from '../components/Ranch.astro';
 import TalkForm from '../components/TalkForm.astro';
 import { films, zillow } from '../data/site';
+import { closings, homes } from '../data/sold';
 import { reviews } from '../data/reviews';
 import kitchen from '../assets/photos/lauren-kitchen.jpg';
 import prairie from '../assets/photos/lauren-prairie.jpg';
 import door from '../assets/photos/lauren-front-door.jpg';
-import twoStory from '../assets/photos/white-two-story.jpg';
-import porch from '../assets/photos/sold-front-porch.jpg';
-import split from '../assets/photos/sold-split-level.jpg';
+import family from '../assets/photos/family-sunflare.jpg';
+import herd from '../assets/photos/ranch-herd-tall.jpg';
 import balcony from '../assets/photos/balcony-flint-hills.jpg';
+import living from '../assets/photos/living-western-hills.jpg';
 import fire from '../assets/photos/fire-table.jpg';
+// Two picture tiles, two word tiles.
 const paths = [
-  { href: '/fort-riley/', src: twoStory, alt: 'Two-story new-construction home against green hills', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
-  { href: '/k-state/', src: porch, alt: 'Two-story home with a covered front porch', h: 'K-State families', p: 'Compare buying near campus against four years of rent, with property management ready after graduation.', go: 'K-STATE' },
-  { href: '/first-time-buyers/', src: split, alt: 'Split-level home with a two-car garage', h: 'Your first home', p: 'Plain-English steps, real monthly numbers, and zero rushing—from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
-  { href: '/sell/', src: balcony, alt: 'Wide balcony overlooking the Flint Hills at sunset', h: 'Selling your home', p: 'Priced from real local sales, professionally photographed, and managed calmly from listing day to closing.', go: 'SELL' },
+  { href: '/fort-riley/', src: balcony, alt: 'Wide balcony overlooking the Flint Hills at sunset', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
+  { href: '/k-state/', h: 'K-State families', p: 'Compare buying near campus against four years of rent, with property management ready after graduation.', go: 'K-STATE' },
+  { href: '/first-time-buyers/', h: 'Your first home', p: 'Plain-English steps, real monthly numbers, and zero rushing—from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
+  { href: '/sell/', src: living, alt: 'Living room with tall windows looking out over the hills', h: 'Selling your home', p: 'Priced from real local sales, professionally photographed, and managed calmly from listing day to closing.', go: 'SELL' },
 ];
+const album = [closings.dogs, closings.sign, closings.covered, closings.long];
 ---
 <Base title="Lauren Farwell, REALTOR® | Manhattan, KS & Fort Riley" description="Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews.">
-  <section class="hero">
-    <div class="hero-copy">
+  <section class="opening">
+    <HeroMedia src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" clip={films.homeHero} sizes="(max-width:1000px) 100vw, 66vw" />
+    <div class="panel">
       <p class="eyebrow">Manhattan · Fort Riley · Junction City · Flint Hills, KS</p>
-      <h1><span>Manhattan native.</span> <span>Former Fort Riley teacher.</span> <span>500+&nbsp;homes across the Flint&nbsp;Hills.</span></h1>
+      <h1><span>Manhattan native.</span> <span>Former Fort&nbsp;Riley teacher.</span> <span>500+&nbsp;homes across the Flint&nbsp;Hills.</span></h1>
       <p class="lead">Whether you’re PCSing to Fort Riley, buying your first house, weighing a <span style="white-space:nowrap">K-State</span> property, or ready to sell—you get straight answers, calm execution, and a neighbor who actually knows these streets. Most of my business comes from past clients and the friends they send my way.</p>
       <div class="ctas"><a class="btn" href="#contact">Let’s talk</a><a class="btn ghost" href="#home-value">What’s my home worth?</a></div>
     </div>
-    <HeroMedia src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" clip={films.homeHero} />
   </section>
   <Proof />
 
-  <section class="s">
+  <section class="s meet">
     <div class="wrap">
-      <div class="head rv-in">
-        <div><p class="eyebrow">Start where you are</p><h2>Four common moves. One straight plan.</h2></div>
-        <p>Every move around here comes with its own clock and its own math. Pick the one that fits you, and I’ll show you how I handle it.</p>
-      </div>
-      <div class="paths">
-        {paths.map((x) => <a class="path rv-in" href={x.href}><div class="ph"><Photo src={x.src} alt={x.alt} widths={[400, 640, 900]} sizes="(max-width:640px) 125vw, (max-width:1000px) 70vw, 430px" /></div><h3>{x.h}</h3><p>{x.p}</p><span class="go">{x.go} <span aria-hidden="true">→</span></span></a>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="s sand">
-    <div class="wrap">
-      <div class="split top">
-      <div class="rv-in">
-        <p class="eyebrow">Fort Riley moves</p>
-        <h2>I taught kindergarten on post for five years. I know what a PCS asks of a family.</h2>
-        <p style="margin-top:32px"><a class="btn" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
-      </div>
-      <div class="rv-in">
-        <p class="lead">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives. That only works when the person holding the camera tells you the truth about the street, the basement, and the drive to your gate. When you can’t be in Kansas yet, I’ll attend the inspection in person if you’d like, and walk you through what turns up.</p>
-        <ol class="steps"><li><b>01</b>Orders &amp; a clear timeline</li><li><b>02</b>Live video tours</li><li><b>03</b>Offer &amp; inspection</li><li><b>04</b>Keys at closing</li></ol>
-        <p class="soft">Reassigned in a few years? You don’t have to rush a sale. I also own Lux Group Property Management, so we can lease and care for your home while you’re stationed elsewhere.</p>
-      </div>
-      </div>
-      <div class="rv-in" style="margin-top:64px"><Pull r={reviews.ashley} big /></div>
-    </div>
-  </section>
-
-  <section class="s">
-    <div class="wrap split top">
-      <div class="rv-in">
-        <p class="eyebrow">Selling</p>
-        <h2>Priced from real sales. Shown like it matters. Handled without the drama.</h2>
-        <ul class="dash">
-          <li>Pricing built from your street, not an online estimate</li>
-          <li>Professional photography on every listing, and video when it helps your home</li>
-          <li>Staging and repair advice before you list</li>
-          <li>Problems handled behind the scenes, so you get solutions, not stress</li>
-          <li>Updates by text or call at every step</li>
-        </ul>
-        <div class="media" style="margin-top:36px"><Photo src={fire} alt="Outdoor fire table beside a stone wall and water feature" /></div>
-      </div>
-      <HomeValueForm />
-    </div>
-  </section>
-
-  <SoldStrip><Closings show={['dogs', 'sign', 'covered', 'long']} /></SoldStrip>
-
-  <section class="s ruled">
-    <div class="wrap">
-      <div class="head rv-in"><div><p class="eyebrow">Reviews</p><h2>87 Zillow reviews. Every single one is five stars.</h2></div><p>First-time buyers, sellers, and military families—some of whom didn’t step inside their house until after closing.</p></div>
-      <div class="rv"><ReviewCard r={reviews.dakota} /><ReviewCard r={reviews.lindsey} /><ReviewCard r={reviews.josh} /></div>
-      <p class="zline"><a class="link" href={zillow}>Read all 87 on Zillow</a></p>
-    </div>
-  </section>
-
-  <section class="about">
-    <div class="grid">
-      <Photo src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" sizes="(max-width:1000px) 100vw, 44vw" />
       <div class="txt rv-in">
-        <p class="eyebrow" style="margin-top:0">Meet Lauren</p>
+        <p class="eyebrow">Meet Lauren</p>
         <h2>I didn’t move here to sell real estate. I grew up here.</h2>
         <p>K-State grad, Master of Education from Baker University, and five years teaching kindergarten at Jefferson Elementary on Fort Riley. I’ve been licensed since 2015, and served four years as board president of Wonder Workshop Children’s Museum.</p>
         <p>Home is L&amp;F Angus Acres, our cattle ranch in northern Riley County, with my husband Eric, a 6th grade teacher, our kids Easton, Kendall, and Lucas, and our dogs, Raven and Bailey.</p>
         <a class="btn light" href="/about/">More about Lauren</a>
       </div>
+      <figure class="shot rv-in"><Photo src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" sizes="(max-width:1000px) 100vw, 620px" /></figure>
     </div>
   </section>
-  <Ranch />
+  <section class="wrap spread" aria-label="Life at L&F Angus Acres">
+    <figure class="shot rv-in"><Photo src={family} alt="Lauren, Eric and their three kids holding hands in a field as the sun sets behind them" sizes="(max-width:1000px) 100vw, 840px" /></figure>
+    <figure class="shot rv-in"><Photo src={herd} alt="Black Angus cow with a red L&F ear tag, standing in prairie grass" widths={[400, 640, 900]} sizes="(max-width:1000px) 70vw, 380px" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
+  </section>
 
-  <section class="s" id="contact">
-    <div class="wrap contact-grid">
-      <div class="media rv-in"><Photo src={door} alt="Lauren Farwell holding open the front door of a home" sizes="(max-width:1000px) 100vw, 442px" /></div>
+  <section class="s">
+    <div class="wrap">
+      <div class="center rv-in">
+        <p class="eyebrow">Start where you are</p>
+        <h2>Four common moves. One straight plan.</h2>
+        <p class="lead">Every move around here comes with its own clock and its own math. Pick the one that fits you, and I’ll show you how I handle it.</p>
+      </div>
+      <div class="tiles">
+        {paths.map((x) => <a class:list={['rv-in', x.src ? 'pic' : 'word']} href={x.href}>
+          {x.src && <div class="ph"><Photo src={x.src} alt={x.alt!} sizes="(max-width:1000px) 100vw, 720px" /></div>}
+          <div class="t"><h3>{x.h}</h3><p>{x.p}</p><span class="go">{x.go} <span aria-hidden="true">→</span></span></div>
+        </a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="post">
+    <div class="wrap">
+      <div class="lead-in">
+        <div class="rv-in">
+          <p class="eyebrow">Fort Riley moves</p>
+          <h2>I taught kindergarten on post for five years. I know what a PCS asks of a family.</h2>
+        </div>
+        <div class="rv-in stack">
+          <p class="lead">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives. That only works when the person holding the camera tells you the truth about the street, the basement, and the drive to your gate. When you can’t be in Kansas yet, I’ll attend the inspection in person if you’d like, and walk you through what turns up.</p>
+          <p class="soft">Reassigned in a few years? You don’t have to rush a sale. I also own Lux Group Property Management, so we can lease and care for your home while you’re stationed elsewhere.</p>
+          <p style="margin-top:32px"><a class="btn" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
+        </div>
+      </div>
+      <ol class="steps rv-in"><li><b>01</b>Orders &amp; a clear timeline</li><li><b>02</b>Live video tours</li><li><b>03</b>Offer &amp; inspection</li><li><b>04</b>Keys at closing</li></ol>
+      <div class="said rv-in"><Pull r={reviews.ashley} big /></div>
+    </div>
+  </section>
+
+  <section class="s selling">
+    <div class="wrap">
+      <figure class="shot rv-in"><Photo src={fire} alt="Outdoor fire table beside a stone wall and water feature" sizes="(max-width:1000px) 100vw, 1000px" /></figure>
+      <div class="rv-in">
+        <p class="eyebrow">Selling</p>
+        <h2>Priced from real sales. Shown like it matters. Handled without the drama.</h2>
+        <ul class="dash">
+        <li>Pricing built from your street, not an online estimate</li>
+        <li>Professional photography on every listing, and video when it helps your home</li>
+        <li>Staging and repair advice before you list</li>
+        <li>Problems handled behind the scenes, so you get solutions, not stress</li>
+        <li>Updates by text or call at every step</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap wide-form"><HomeValueForm /></div>
+  </section>
+
+  <section class="s sand">
+    <div class="wrap">
+      <div class="center rv-in">
+        <p class="eyebrow">Reviews</p>
+        <h2>87 Zillow reviews. Every single one is five stars.</h2>
+        <p class="lead">First-time buyers, sellers, and military families—some of whom didn’t step inside their house until after closing.</p>
+      </div>
+      <div class="rv-in" style="margin-top:72px"><Featured list={[reviews.dakota, reviews.lindsey, reviews.josh]} /></div>
+      <p class="zline"><a class="link" href={zillow}>Read all 87 on Zillow</a></p>
+    </div>
+  </section>
+
+  <section class="s sold">
+    <div class="wrap">
+      <div class="rv-in say">
+        <p class="eyebrow">Recently sold</p>
+        <h2>500+ homes across the Flint Hills. Here are a few recent ones.</h2>
+        <p class="lead">Starter homes, family resales, and new builds from Manhattan to Junction City.</p>
+      </div>
+      <div class="people">
+        {album.map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[400, 640, 900, 1200]} sizes="(max-width:1000px) 100vw, 700px" /><figcaption>{x.cap}</figcaption></figure>)}
+      </div>
+      <div class="strip">
+        {Object.values(homes).map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[320, 480, 640]} sizes="(max-width:1000px) 50vw, 300px" /><figcaption>{x.cap}</figcaption></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="talk" id="contact">
+    <div class="wrap">
+      <figure class="shot rv-in"><Photo src={door} alt="Lauren Farwell holding open the front door of a home" sizes="(max-width:1000px) 100vw, 560px" /></figure>
       <div class="rv-in">
         <TalkForm>
           <p class="eyebrow">Let’s talk</p>
-          <h2 style="margin-bottom:10px">Six days out or six months out, let’s talk.</h2>
-          <p class="soft">Send a quick note and tell me whether you’d like a text or a call. I reply quickly—usually the same day.</p>
+          <h2>Six days out or six months out, let’s talk.</h2>
+          <p class="soft" style="margin-top:20px">Send a quick note and tell me whether you’d like a text or a call. I reply quickly—usually the same day.</p>
         </TalkForm>
       </div>
     </div>
   </section>
 </Base>
+<style>
+/* opening: the video runs off the right edge, and the words sit on a warm-white page laid over it */
+.opening{position:relative;height:clamp(740px,calc(100vh - var(--nav)),860px)}
+.opening :global(.hero-media){position:absolute;top:0;bottom:0;right:0;width:66vw;height:auto;min-height:0;--pos:50% 26%}
+.panel{position:absolute;left:0;bottom:0;width:calc(var(--edge) + min(45vw,660px));padding:44px 40px 44px var(--edge);background:var(--bg);border-radius:0 var(--r) 0 0;display:flex;flex-direction:column;gap:22px}
+.panel .eyebrow{margin:0}
+.panel h1{font-size:clamp(60px,4.45vw,68px);line-height:1.02;letter-spacing:-.026em}
+.panel h1 span{display:block}
+.panel .lead{font-size:19px;line-height:1.55;max-width:30em}
+
+.center{text-align:center;display:grid;justify-items:center}
+.center .lead{margin-top:22px}
+
+/* meet */
+.meet{padding-bottom:100px}
+.meet .wrap{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.meet h2{font-size:clamp(38px,5vw,72px)}
+.meet .txt p:not(.eyebrow){margin-top:24px;max-width:34em}
+.meet .btn{margin-top:36px}
+.meet figure :global(img){width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 62%}
+.spread{display:grid;grid-template-columns:2.1fr 1fr;gap:28px;align-items:end}
+.spread{margin-bottom:72px}
+.spread figure:last-child{margin-bottom:-72px}
+.spread :global(img){width:100%}
+
+/* four moves */
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;margin-top:72px}
+.tiles a{text-decoration:none;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden}
+.tiles .pic{grid-column:span 7}
+.tiles .word{grid-column:span 5;background:var(--sand);padding:44px}
+.tiles .word .t{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.tiles .word h3{margin-bottom:auto}
+.tiles .ph{overflow:hidden;border-radius:var(--r)}
+.tiles .ph :global(img){width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tiles a:hover .ph :global(img){transform:scale(1.03)}
+.tiles h3{font-size:clamp(30px,3vw,42px);line-height:1.08}
+.tiles .pic .t{padding:24px 0 12px}
+.tiles .word h3{font-size:clamp(34px,4vw,56px)}
+.tiles p{margin:12px 0 14px;max-width:32em}
+.tiles .go{font-weight:700;font-size:16px;color:var(--rust-text);border-bottom:2px solid transparent;transition:border-color .25s}
+.tiles a:hover .go{border-color:var(--rust)}
+
+/* Fort Riley: words only */
+.post .wrap>*{max-width:100%}
+.lead-in{display:grid;grid-template-columns:1.15fr 1fr;gap:88px;align-items:start}
+.post h2{font-size:clamp(36px,4.6vw,66px)}
+.lead-in>:last-child{padding-top:44px}
+.post .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px}
+.post .steps li{font-size:19px;font-weight:600;padding-right:20px}
+.post .steps b{font-size:clamp(44px,5vw,72px);font-weight:400;line-height:1.1;margin-bottom:8px;color:var(--rust)}
+.said{margin-top:110px;text-align:center}
+.said :global(blockquote){max-width:27em;margin:0 auto}
+
+/* selling */
+.selling .wrap:first-child{display:grid;grid-template-columns:.85fr 1fr;gap:88px;align-items:center}
+.selling figure :global(img){width:100%;aspect-ratio:4/5;object-fit:cover;object-position:42% 50%}
+.selling .dash{margin-top:34px}
+.wide-form{margin-top:72px}
+.wide-form :global(.card){display:grid;grid-template-columns:.8fr 1fr;column-gap:88px;padding:56px;align-content:start;grid-template-rows:auto auto auto auto auto auto 1fr}
+.wide-form :global(.card>*){grid-column:2}
+.wide-form :global(.card>h3){grid-column:1;grid-row:1/span 3;font-size:clamp(30px,3.2vw,46px);line-height:1.08}
+.wide-form :global(.card>.small){grid-column:1;grid-row:4/span 4;margin:8px 0 0}
+.wide-form :global(.card>label:first-of-type){margin-top:0}
+
+.zline{text-align:center;margin-top:56px}
+
+/* sold: people large, homes small */
+.say{max-width:900px}
+.say .lead{margin-top:22px}
+.people{display:grid;grid-template-columns:repeat(12,1fr);gap:44px 28px;margin-top:64px;align-items:end}
+.people figure{grid-column:span 7}
+.people figure:nth-child(2),.people figure:nth-child(3){grid-column:span 5}
+.people figure:nth-child(n+3){align-self:start}
+.people :global(img){width:100%;aspect-ratio:4/3;object-fit:cover}
+.sold .strip{margin-top:64px}
+
+/* contact */
+.talk{padding-bottom:132px}
+.talk .wrap{display:grid;grid-template-columns:.9fr 1fr;gap:88px;align-items:center}
+.talk figure :global(img){width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
+
+@media (max-width:1000px){
+  .opening{height:auto}
+  .opening :global(.hero-media){position:relative;width:100%;height:60vh;height:60svh;border-radius:0;--pos:50% 30%}
+  .panel{position:relative;width:calc(100% - var(--pad));margin-top:-56px;padding:30px 12px 48px var(--pad);gap:18px}
+  .panel h1{font-size:clamp(38px,9.6vw,68px)}
+  .panel .lead{font-size:18px}
+  .center{text-align:left;justify-items:start}
+  .zline{text-align:left}
+  .spread{margin-bottom:0}
+  .meet{padding-bottom:56px}
+  .meet .wrap,.lead-in,.selling .wrap:first-child,.talk .wrap{grid-template-columns:1fr;gap:48px}
+  .meet figure{order:-1}
+  .spread{grid-template-columns:1fr;gap:20px}
+  .spread figure:last-child{margin:0 0 0 auto;width:68%}
+  .tiles{grid-template-columns:1fr;gap:32px;margin-top:44px}
+  .tiles .pic,.tiles .word{grid-column:auto}
+  .tiles .word{padding:32px 28px;min-height:270px}
+  .tiles .ph :global(img){aspect-ratio:4/3}
+  .lead-in{gap:28px}
+  .lead-in>:last-child{padding-top:0}
+  .post .steps{grid-template-columns:1fr 1fr;gap:32px 20px;margin-top:56px}
+  .said{margin-top:72px;text-align:left}
+  .selling figure{order:2}
+  .selling figure :global(img){aspect-ratio:4/3}
+  .wide-form :global(.card){display:block;padding:32px 22px}
+  .wide-form :global(.card>.small){margin:8px 0 26px}
+  .people{gap:28px 16px;margin-top:44px}
+  .people figure,.people figure:nth-child(2),.people figure:nth-child(3){grid-column:1/-1}
+  .people figure:nth-child(2){grid-column:4/-1}
+  .people figure:nth-child(3){grid-column:1/10}
+  .sold .strip{margin-top:44px}
+  .talk{padding-bottom:84px}
+  .talk figure :global(img){aspect-ratio:4/5}
+}
+</style>
