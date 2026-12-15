@@ -147,5 +147,4 @@ npx astro preview --port 4321 --background
 - **GitHub:** the `gh` command is signed in as **TopCrane**, not Lauren (`laurenfarwell8`) or Avi (`MrAviCohen`). It has push access to this private repo but not admin, and pushing works. Don't switch accounts or sign anyone out. Commits here are set to Avi's name in this repo's own git settings.
 - **Lighthouse:** Chrome looks for a network proxy (`http://wpad/wpad.dat`) before its first request, which added about 4.5 to 8.5 seconds and once dragged Home down to 88. The site isn't the cause. Test with the proxy off: `--chrome-flags="--headless=new --no-proxy-server"`. The scores above came from a production build on a small local server with gzip.
 - **PDF tools:** `pdfinfo` and the rest of poppler aren't installed. `npm run guide` checks the page count and fit itself and won't save a PDF that isn't exactly two pages. After any edit, look at both pages too.
-- **`sed`:** this is the GNU version, so use `sed -i`, not the usual Mac `sed -i ''`.
 - The earlier builder's test scripts were temporary and aren't in the repo.
