@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Opening from '../components/Opening.astro';
 import Photo from '../components/Photo.astro';
 import PhotoRow from '../components/PhotoRow.astro';
 import ClosingCta from '../components/ClosingCta.astro';
@@ -9,28 +10,40 @@ import walking from '../assets/photos/session-walking.jpg';
 import sunlight from '../assets/photos/session-sunlight.jpg';
 import boy from '../assets/photos/session-parents-boy.jpg';
 import toddler from '../assets/photos/session-parents-toddler.jpg';
+import sign from '../assets/photos/town-manhattan-sign.jpg';
+import poyntz from '../assets/photos/town-poyntz.jpg';
+import arch from '../assets/photos/town-aggieville-arch.jpg';
+import courthouse from '../assets/photos/town-courthouse.jpg';
+import pool from '../assets/photos/town-city-park-pool.jpg';
 import walk from '../assets/photos/family-walking.jpg';
 ---
-<Base title="Community | Lauren Farwell, KW One Legacy Partners, Manhattan, KS" description="The boards, committees and client get-togethers Lauren gives her time to around Manhattan, Fort Riley and the Flint Hills.">
-  <section class="s" style="padding-bottom:72px">
-    <div class="wrap split" style="align-items:end">
-      <div><p class="eyebrow">Community</p><h1 class="page-title">This isn’t a sales territory to&nbsp;me. It’s&nbsp;home.</h1></div>
-      <p class="lead">From Manhattan and Ogden to Junction City, Wamego, and St. George, these are the places where I grew up, taught school, serve on local boards, and raise my own kids. Manhattan’s best feature has always been its sense of community.</p>
-    </div>
-  </section>
-  <div class="wide-photo"><Photo src={walk} alt="Lauren, Eric and their three kids walking hand in hand down a gravel road at dusk" sizes="100vw" widths={[480, 800, 1200, 1600, 2000]} eager /></div>
+<Base title="Community | Lauren Farwell, KW One Legacy Partners, Manhattan, KS" description="The boards, committees and client get-togethers Lauren gives her time to around Manhattan, Fort Riley and the Flint Hills." over>
+  <Opening src={sign} alt="The white Manhattan letters on a wooded hillside, with the water tower above them" pos="36% 40%" phonePos="50% 30%" sizes="(max-width:1000px) 72vh, max(74vw, 160vh)" widths={[640, 960, 1280, 1600, 2200]} dusk>
+    <p class="eyebrow">Community</p>
+    <h1>This isn’t a sales territory to&nbsp;me. It’s&nbsp;home.</h1>
+    <p class="lead">From Manhattan and Ogden to Junction City, Wamego, and St. George, these are the places where I grew up, taught school, serve on local boards, and raise my own kids. Manhattan’s best feature has always been its sense of community.</p>
+  </Opening>
 
   <section class="s">
     <div class="wrap split top">
       <div class="rv-in stack">
         <p class="eyebrow" style="margin-bottom:-10px">Where I serve</p>
-        <h2>Manhattan, Fort Riley, and the Flint Hills: lived in, not just listed.</h2>
+        <h2>Manhattan, Fort Riley, and the Flint Hills: lived&nbsp;in, not just listed.</h2>
       </div>
-      <dl class="rows rv-in one">
+      <dl class="rows one rv-in">
         <div><dt>Wonder Workshop Children’s Museum</dt><dd>Four years as board president.</dd></div>
         <div><dt>Flint Hills Association of REALTORS®</dt><dd>Member, Community Outreach Committee.</dd></div>
         <div><dt>Riley County Grade School PTO</dt><dd>Member. My husband Eric teaches 6th grade there.</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="town dark" aria-label="Around Manhattan">
+    <figure class="street shot"><Photo src={poyntz} alt="Poyntz Avenue running through downtown Manhattan, seen from the air" sizes="(max-width:1000px) 150vw, 100vw" widths={[800, 1200, 1600, 2200]} /></figure>
+    <div class="wrap places">
+      <figure class="shot rv-in"><Photo src={arch} alt="The Aggieville arch over the street at dusk" sizes="(max-width:1000px) 120vw, 1000px" /><figcaption>Aggieville</figcaption></figure>
+      <figure class="shot rv-in"><Photo src={courthouse} alt="Limestone courthouse with a clock tower among trees and brick walks" sizes="(max-width:1000px) 100vw, 560px" /><figcaption>Downtown Manhattan</figcaption></figure>
+      <figure class="shot rv-in"><Photo src={pool} alt="Swimming pool and water slides in the city park, seen from the air" sizes="(max-width:1000px) 100vw, 560px" /><figcaption>City Park</figcaption></figure>
     </div>
   </section>
 
@@ -56,6 +69,23 @@ import walk from '../assets/photos/family-walking.jpg';
       ]} />
     </div>
   </section>
+  <figure class="band"><Photo src={walk} alt="Lauren, Eric and their three kids walking hand in hand down a gravel road at dusk" sizes="(max-width:1000px) 140vw, 100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
   <ClosingCta />
 </Base>
-<style>.events-photos{margin-top:72px;display:grid;gap:14px}@media (max-width:640px){.events-photos{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.events-photos :global(.prow){display:contents}.events-photos :global(.tall){grid-column:auto;aspect-ratio:3/4}}.wide-photo :global(img){width:100%;height:min(62vh,620px);object-fit:cover;object-position:50% 62%}.one>div{grid-template-columns:1fr;gap:6px}.events{list-style:none;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.2}.events li{padding:22px 0;border-top:1px solid rgba(31,27,23,.28)}.events li:last-child{border-bottom:1px solid rgba(31,27,23,.28)}</style>
+<style>
+/* town: the main street fades into the dark, then three places */
+.street :global(img){width:100%;height:min(56vw,92vh);object-fit:cover;object-position:50% 70%;border-radius:0;-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}
+.places{display:grid;grid-template-columns:2.05fr 1fr;gap:28px;padding-top:28px;padding-bottom:110px}
+.places figure:first-child{grid-row:span 2}
+.places figure{display:flex;flex-direction:column}
+.places :global(picture){display:block;flex:1;min-height:0}
+.places :global(img){width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.places figure:first-child :global(img){aspect-ratio:auto;object-position:50% 50%}
+@media (max-width:1000px){
+  .street :global(img){height:92vw}
+  .places{grid-template-columns:1fr;gap:26px;padding-top:8px;padding-bottom:76px}
+  .places figure:first-child :global(img){aspect-ratio:4/3}
+}
+.events-photos{margin-top:72px;display:grid;gap:14px}@media (max-width:640px){.events-photos{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.events-photos :global(.prow){display:contents}.events-photos :global(.tall){grid-column:auto;aspect-ratio:3/4}}
+.band{--pos:50% 62%}
+.events{list-style:none;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.2}.events li{padding:22px 0;border-top:1px solid rgba(31,27,23,.28)}.events li:last-child{border-bottom:1px solid rgba(31,27,23,.28)}</style>

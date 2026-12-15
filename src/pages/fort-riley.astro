@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Pull from '../components/Pull.astro';
+import Featured from '../components/Featured.astro';
+import Photo from '../components/Photo.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import NetlifyForm from '../components/NetlifyForm.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { contact, luxGroup, pcsGuide, zillow } from '../data/site';
 import { reviews } from '../data/reviews';
+import hill from '../assets/photos/town-ks-hill.jpg';
 import balcony from '../assets/photos/balcony-flint-hills.jpg';
 ---
 <Base title="Fort Riley PCS Home Buying | Lauren Farwell, KW One Legacy Partners" description="PCSing to Fort Riley? Tour on live video, get honest eyes on every house, and many close before their moving truck arrives, with a former Fort Riley teacher.">
@@ -29,8 +31,14 @@ import balcony from '../assets/photos/balcony-flint-hills.jpg';
 
   <section class="s sand">
     <div class="wrap">
-      <div class="rv-in"><Pull r={reviews.ashley} big /></div>
-      <dl class="rows rv-in" style="margin-top:72px">
+      <div class="rv-in"><Featured list={[reviews.ashley]} cut={3} center /></div>
+    </div>
+  </section>
+
+  <section class="ground dark">
+    <figure><Photo src={hill} alt="The river, a highway bridge and the white KS letters on a green hillside in Manhattan, seen from the air" sizes="(max-width:1000px) 160vw, 100vw" widths={[800, 1200, 1600, 2200]} /><figcaption class="wrap">Manhattan from above</figcaption></figure>
+    <div class="wrap">
+      <dl class="rows rv-in">
         <div><dt>Drive times</dt><dd>Ask me for real drive times to the gates from Manhattan, Junction City, Ogden, and Wamego. You’ll get the facts, and you decide where home is.</dd></div>
         <div><dt>VA loans</dt><dd>VA loans are an everyday part of my business here—including the appraisal standards and local lenders who close them smoothly. Ask me for recommendations.</dd></div>
         <div><dt>New orders</dt><dd>Reassigned in a few years? You don’t have to rush a sale. I also own <a class="link" href={luxGroup}>Lux Group Property Management</a>, so we can lease and care for your home while you’re stationed elsewhere.</dd></div>
@@ -63,3 +71,11 @@ import balcony from '../assets/photos/balcony-flint-hills.jpg';
   </section>
   <ClosingCta />
 </Base>
+<style>
+/* the view fades into the dark, then the facts */
+.ground figure{position:relative}
+.ground figure :global(img){width:100%;height:min(54vw,88vh);object-fit:cover;object-position:50% 50%;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.ground figcaption{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.35;margin-top:-34px;position:relative}
+.ground>.wrap{padding-top:56px;padding-bottom:120px}
+@media (max-width:1000px){.ground figure :global(img){height:92vw;object-position:46% 50%}.ground figcaption{margin-top:-20px}.ground>.wrap{padding-top:36px;padding-bottom:80px}}
+</style>
