@@ -47,7 +47,7 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 | `src/styles/global.css` | All shared styles and the palette |
 | `src/assets/photos/` | Prepared photos. Astro makes the AVIF and WebP sizes at build time |
 | `scripts/prep-photos.mjs` | Crops, grades and covers house numbers. **Reads the originals in `.../LF/Site Photos/` and never changes them** |
-| `public/films/` | Empty for now. Add `home-loop.mp4`, `about-film.mp4` or `latitude-thirty-nine.mp4`, rebuild, and that slot switches on |
+| `public/films/` | Holds `home-loop.mp4`, the homepage video. Add `about-film.mp4` or `latitude-thirty-nine.mp4`, rebuild, and that slot switches on |
 | `guide/` | HTML, CSS and fonts for the PDF |
 | `public/guides/Fort-Riley-PCS-Home-Buying-Guide.pdf` | The finished PDF. It's committed, because Netlify doesn't rebuild it |
 | `scripts/social-card.html`, `public/social-card.jpg` | Share card. There's no build script: open the HTML at 1200×630 in headless Chrome and save a JPEG. It carries the homepage headline, so update them together |
@@ -74,7 +74,7 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 - Don't name the charities she supports, or any lender.
 - Client faces are fine on staging. Every one is listed in checklist section 1 and needs a sign-off before launch. Add any new one to the list.
 - Keep house numbers and street signs out of client photos.
-- Of the ranch photos, use `kendall_heifer_bokeh.jpg`, not the `_original` or `_clean` versions. Don't use `ranch_raven_in_ranger.jpg` (there's a beer can in it) or anything in `_to_delete`.
+- Lauren's professional photos are in `.../LF/Site Photos/From Lauren/Pro/`. Use at most one of the two older family photos there (the kids are much younger), never beside the recent ones; none is used now. No dog photos. For Kendall use `kendall_heifer_bokeh.jpg`, not the `_original` or `_clean` versions. Don't use anything in `_to_delete`.
 
 **Copy**
 - Use the approved copy exactly. Change words only when Avi or the coach says so.
@@ -99,7 +99,7 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 - Photos prepared, house numbers covered, every client face listed.
 - PCS guide: two-page PDF, request form (`pcs-guide`), automatic download at `/thanks/pcs-guide/`, and a direct link under the form.
 - Six forms coded for Netlify, each with a hidden spam trap: `home-value`, `lets-talk`, `contact`, `pcs-guide`, `k-state`, `first-time-buyer`.
-- Layout clean at 390, 768 and 1440. Mobile Lighthouse on a local production build: Home 99, Fort Riley 100, Reviews 100 for Performance, and 100 for everything else.
+- Layout clean at 390, 768 and 1440. Mobile Lighthouse on a local production build: Home, Sell, Fort Riley, About and Reviews 100 for Performance, Community 99, and 100 for everything else.
 
 ## Open
 
@@ -111,8 +111,8 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
    - one test form; ask Avi to confirm it reached laurenfarwell8@gmail.com
    - then report the URL, scores, checklist and assumptions, and stop. No form has ever been submitted for real.
 3. **Lauren's and her broker's confirmations:** checklist section 4. The main ones are the PDF drive times, the new promises, "family friendly community" in Lindsey B.'s review, and the "Verified review on Zillow" captions.
-4. **Photo sign-offs:** checklist section 1, plus the mini-session photographer's permission and credit.
-5. **Films:** none are in place. `.../LF/Site Photos/From Lauren/lauren-hero-higgsfield.mp4` has appeared in the folder. It hasn't been reviewed or used, so ask Avi whether it's meant to be the homepage loop.
+4. **Photo sign-offs:** checklist section 1, plus the photographers' permission. Lauren doesn't need a credit and is fine showing client faces.
+5. **Films:** the homepage loop is in, made from `.../LF/Site Photos/From Lauren/lauren-hero-higgsfield.mp4` by playing it forward then backward so it doesn't jump. Its still is the matching kitchen portrait, so change the two together. The About and LATITUDE THIRTY NINE° films don't exist yet.
 6. **Official KW logo files, and Lauren's new logo.** The site uses rebuilt KW SVGs and a typeset name. The coach said to leave the typeset name for staging.
 7. **Domain and launch:** checklist section 5. Not before Avi says so.
 8. **A suggestion without an answer:** smoother wording for the Fort Riley Google description. The coach's exact wording is in place, so leave it unless Avi raises it.

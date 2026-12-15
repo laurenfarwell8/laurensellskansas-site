@@ -4,7 +4,10 @@ Nothing here blocks staging. Everything here needs a yes before laurensellskansa
 
 ## 1. Photo sign-offs
 
-Client faces are on the staging site. **Each photo below needs a yes from everyone in it (a parent, for children) before launch.** File names are in `src/assets/photos/`; the originals in `Site Photos/From Lauren/` are unchanged.
+- [x] Lauren is comfortable showing client faces on the site (confirmed 2026-12-15).
+- [x] Lauren doesn't need a photo credit (confirmed 2026-12-15).
+
+That is Lauren's own OK. **Each client photo below still needs a yes from everyone in it (a parent, for children) before launch.** File names are in `src/assets/photos/`; the originals in `Site Photos/From Lauren/` are unchanged.
 
 **Closing photos**
 
@@ -20,8 +23,6 @@ Client faces are on the staging site. **Each photo below needs a yes from everyo
 
 | Image | Original | Who is in it | Where | OK'd |
 | --- | --- | --- | --- | --- |
-| `event-trivia-table.jpg` | `event_trivia_group_2.jpg` | Lauren and four clients | Community, About | [ ] |
-| `event-trivia-three.jpg` | `event_trivia_selfie_1.jpg` | Lauren and two clients (other guests in the background) | Community | [ ] |
 | `session-blue.jpg` | `minisession_family_blue.jpg` | Two adults, **two children** | Community | [ ] |
 | `session-girl-lab.jpg` | `minisession_girl_with_lab.jpg` | **One child**, alone with a dog | Community | [ ] |
 | `session-walking.jpg` | `minisession_family_walking.jpg` | Two adults, **three children** | Community | [ ] |
@@ -31,28 +32,38 @@ Client faces are on the staging site. **Each photo below needs a yes from everyo
 | `session-sitting.jpg` | `minisession_family_sitting.jpg` | Two adults, **four children** | About | [ ] |
 | `session-red-dress.jpg` | `minisession_couple_red_dress.jpg` | Two adults | About | [ ] |
 
-**Lauren's family**
+**Lauren and her family** (professional photos, from `From Lauren/Pro/` unless noted)
 
 | Image | Who is in it | Where | OK'd |
 | --- | --- | --- | --- |
-| `lauren-family.jpg` | Lauren, Eric, Easton, Kendall, Lucas (children's faces) | Home, About | [ ] Lauren |
-| `kendall-heifer.jpg` | Kendall (child's face) | About | [ ] Lauren |
+| `lauren-prairie.jpg` | Lauren | About (main photo), Home (Meet Lauren) | [ ] Lauren |
+| `lauren-front-door.jpg` | Lauren | Sell (main photo) | [ ] Lauren |
+| `home-loop.mp4` (from `lauren-hero-higgsfield.mp4`) | Lauren. An AI-made moving version of her kitchen portrait, played forward then backward so it loops | Home (main video) | [ ] Lauren |
+| `family-sunflare.jpg` | Lauren, Eric, Easton, Kendall, Lucas (children's faces) | Home | [ ] Lauren |
+| `family-closeup.jpg` | The same five (children's faces, close up) | About | [ ] Lauren |
+| `family-sunset-road.jpg` | The same five (children's faces) | About | [ ] Lauren |
+| `family-walking.jpg` | The same five (children's faces) | Community | [ ] Lauren |
+| `kendall-heifer.jpg` (from `kendall_heifer_bokeh.jpg`) | Kendall (child's face) | About | [ ] Lauren |
+| `ranch-prairie.jpg` | Eric, from behind, with two cattle | About | [ ] Lauren |
+| `ranch-herd.jpg`, `ranch-herd-tall.jpg` | Cattle only. The ear tag reads "L&F AA" | About, Home | [ ] Lauren |
+
+Not used: the two older family photos with the herd (`pro_older_family_with_herd.jpg`, `pro_older_family_swing_herd.jpg`), because every page with ranch photos already has recent family photos. Taken off the site: the dog photos, the old cow snapshot, both trivia photos, and the earlier seated family portrait.
 
 **Also confirm**
 
-- [ ] The photographer who shot the mini sessions allows them on a business website, and whether they want a credit.
+- [ ] The photographers (mini sessions, and the new family, ranch and portrait photos) allow them on a business website.
 - [ ] Lauren is fine with the closing photos sitting near reviews. The people pictured aren't presented as the reviewers, and nothing says the couple on the First-time buyers page are first-time buyers.
-- [x] Drinks on the table, and a bar in the background, in the trivia photos: approved by the coach, as cropped. Lauren still signs off on the people in them (table above).
 
 **What was edited**
 
 - House numbers: covered on `closing-covered-porch` and `closing-long-porch` (filled with matching siding or blurred). On `closing-tan-house` they are covered and then cropped out of the picture.
 - `closing-covered-porch` is also cropped to remove a street sign that was readable, in mirror image, in a window reflection.
-- `ranch_raven.jpg` is the same shot as `ranch_raven_in_ranger.jpg` and has the beer can in it too. The site uses it cropped, with no can. `ranch_raven_in_ranger.jpg` isn't used.
+- The professional photos are graded slightly softer and warmer to match the site. The older ranch photos are cropped or warmed more.
 
 ## 2. Accounts and forms
 
-- [ ] Netlify site created under Lauren's account
+- [x] Lauren has signed up for Netlify (confirmed 2026-12-15)
+- [ ] Repo connected to Netlify under Lauren's account
 - [ ] Form detection turned on, and email notifications for every form sent to laurenfarwell8@gmail.com
 - [ ] Test submission received by Lauren for each form: `home-value`, `lets-talk`, `contact`, `pcs-guide`, `k-state`, `first-time-buyer`
 - [ ] Netlify's form limits checked against her plan
@@ -62,8 +73,7 @@ Client faces are on the staging site. **Each photo below needs a yes from everyo
 
 - [ ] KW's official One Legacy Partners logo files (from KWConnect or the office). The site uses the rebuilt SVGs.
 - [ ] Lauren's new logo. The site uses the mockup's typeset wordmark; she needs to approve it or have one designed.
-- [ ] Films: homepage loop, About film, LATITUDE THIRTY NINE° film. The slots are built and stay quiet until the files exist: About shows the family photo, and Sell shows a plain LATITUDE THIRTY NINE° title panel.
-- [ ] Final photo selects, then Kling push-ins
+- [ ] Films: the homepage loop is in. The About film and LATITUDE THIRTY NINE° film are not. Their slots are built and switch on when the files exist: About shows nothing extra until then, and Sell shows a plain LATITUDE THIRTY NINE° title panel.
 
 ## 4. Things to confirm (assumed or written by the builder)
 
@@ -115,7 +125,7 @@ Also worth a look, found while building:
 
 ## 6. Where the copy comes from
 
-All nine pages use `LF-SITE-COPY-revised.md` (2026-12-15), and the PDF uses `Fort-Riley-PCS-Guide.md`. A line-by-line check found every line present, in order. The copy before that, with its own line list, is in git history.
+All nine pages use `LF-SITE-COPY-revised.md` (2026-12-15), and the PDF uses `Fort-Riley-PCS-Guide.md`. A line-by-line check found every line present. The only lines in that file that are no longer on the site are three photo captions, *Raven*, *Bailey* and *Client trivia*, which went when their photos did. The copy before that, with its own line list, is in git history.
 
 These are the only words on the site that aren't in that file:
 
