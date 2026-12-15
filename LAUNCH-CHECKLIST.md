@@ -37,8 +37,8 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 | Image | Who is in it | Where | OK'd |
 | --- | --- | --- | --- |
 | `lauren-prairie.jpg` | Lauren | About (main photo), Home (Meet Lauren) | [ ] Lauren |
-| `lauren-front-door.jpg` | Lauren | Sell (main photo) | [ ] Lauren |
-| `home-loop.mp4` (from `lauren-hero-higgsfield.mp4`) | Lauren. An AI-made moving version of her kitchen portrait, played forward then backward so it loops | Home (main video) | [ ] Lauren |
+| `lauren-front-door.jpg` | Lauren | Sell (main photo), Home and Contact (by the form) | [ ] Lauren |
+| `home-hero.mp4` (from `lauren-hero-higgsfield.mp4`) | Lauren. An AI-made moving version of her kitchen portrait. Plays once, slowed down, and holds on a smiling frame | Home (main video) | [ ] Lauren |
 | `family-sunflare.jpg` | Lauren, Eric, Easton, Kendall, Lucas (children's faces) | Home | [ ] Lauren |
 | `family-closeup.jpg` | The same five (children's faces, close up) | About | [ ] Lauren |
 | `family-sunset-road.jpg` | The same five (children's faces) | About | [ ] Lauren |
@@ -58,7 +58,8 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 
 - House numbers: covered on `closing-covered-porch` and `closing-long-porch` (filled with matching siding or blurred). On `closing-tan-house` they are covered and then cropped out of the picture.
 - `closing-covered-porch` is also cropped to remove a street sign that was readable, in mirror image, in a window reflection.
-- The professional photos are graded slightly softer and warmer to match the site. The older ranch photos are cropped or warmed more.
+- Lauren's professional photos (`Pro/`, her portraits and Kendall's) have no color changes: they are only resized and compressed. The herd photos are cropped.
+- Of the listing photos, only `sold-front-porch`, `sold-long-ranch` and `sold-blue-gray` are toned down, picked side by side. The closing photos and client mini sessions still have a light grade.
 
 ## 2. Accounts and forms
 
@@ -73,7 +74,7 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 
 - [ ] KW's official One Legacy Partners logo files (from KWConnect or the office). The site uses the rebuilt SVGs.
 - [ ] Lauren's new logo. The site uses the mockup's typeset wordmark; she needs to approve it or have one designed.
-- [ ] Films: the homepage loop is in. The About film and LATITUDE THIRTY NINE° film are not. Their slots are built and switch on when the files exist: About shows nothing extra until then, and Sell shows a plain LATITUDE THIRTY NINE° title panel.
+- [ ] Films: the homepage video is in. The About film and LATITUDE THIRTY NINE° film are not. Their slots are built and switch on when the files exist: About shows nothing extra until then, and Sell shows a plain LATITUDE THIRTY NINE° title panel.
 
 ## 4. Things to confirm (assumed or written by the builder)
 
