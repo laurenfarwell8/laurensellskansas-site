@@ -50,24 +50,24 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
     </div>
   </section>
 
-  <section class="land">
-    <Photo src={land} alt="Eric walking two Angus cattle across open prairie under a wide evening sky" sizes="(max-width:1000px) 150vw, 100vw" widths={[800, 1200, 1600, 2200]} />
-    <div class="note rv-in">
-      <p class="eyebrow">Off the clock</p>
-      <h2>Home is L&amp;F Angus Acres.</h2>
-      <p class="lead">It’s our family’s cattle ranch in northern Riley County, and it’s where you’ll find Eric, the kids, Raven, Bailey, and me when I’m not showing houses.</p>
+  <section class="acres dark">
+    <div class="land">
+      <Photo src={land} alt="Eric walking two Angus cattle across open prairie under a wide evening sky" sizes="(max-width:1000px) 260vw, 100vw" widths={[800, 1200, 1600, 2200]} />
+      <div class="wrap rv-in">
+        <p class="eyebrow">Off the clock</p>
+        <h2>Home is L&amp;F Angus Acres.</h2>
+        <p class="lead">It’s our family’s cattle ranch in northern Riley County, and it’s where you’ll find Eric, the kids, Raven, Bailey, and me when I’m not showing houses.</p>
+      </div>
+    </div>
+    <div class="wrap ranch">
+      <figure class="shot rv-in"><Photo src={kendall} alt="Kendall, in a teal shirt, smiling beside a black heifer" sizes="(max-width:1000px) 100vw, 480px" /><figcaption>Kendall and a heifer</figcaption></figure>
+      <figure class="shot rv-in"><Photo src={herd} alt="Black Angus cow with a red L&F ear tag, standing in prairie grass" sizes="(max-width:1000px) 100vw, 900px" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
     </div>
   </section>
-  <section class="wrap ranch">
-    <figure class="shot rv-in"><Photo src={herd} alt="Black Angus cow with a red L&F ear tag, standing in prairie grass" sizes="(max-width:1000px) 100vw, 780px" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
-    <figure class="shot rv-in"><Photo src={kendall} alt="Kendall, in a teal shirt, smiling beside a black heifer" sizes="(max-width:1000px) 76vw, 440px" /><figcaption>Kendall and a heifer</figcaption></figure>
-  </section>
+  <figure class="road"><Photo src={road} alt="Lauren, Eric and their three kids holding hands on a gravel road at sunset" sizes="(max-width:1000px) 140vw, 100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
 
-  <section class="s road">
-    <div class="wrap">
-      <figure class="shot rv-in"><Photo src={road} alt="Lauren, Eric and their three kids holding hands on a gravel road at sunset" sizes="(max-width:1000px) 110vw, 1250px" widths={[640, 900, 1200, 1600, 2200]} /></figure>
-      <div class="said rv-in"><Pull r={reviews.josh} big /></div>
-    </div>
+  <section class="s said">
+    <div class="wrap rv-in"><Pull r={reviews.josh} big /></div>
   </section>
   <ClosingCta />
 </Base>
@@ -75,7 +75,7 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
 .say{text-align:center;display:grid;justify-items:center;gap:26px;margin-bottom:72px}
 .say h2{font-size:clamp(38px,5.4vw,76px);max-width:15em}
 .say p{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.1vw,30px);line-height:1.35;color:var(--rust-text)}
-.roots figure :global(img),.road figure.shot :global(img){width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
+.roots figure :global(img){width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 80px;max-width:none;margin-top:72px}
 .cols2 p{max-width:35em}
 .cols2 p+p{margin-top:0}
@@ -85,27 +85,36 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
 .pics figure:first-child{grid-column:1/5}
 .pics :global(img){width:100%}
 .more-link{padding-top:6px}
-.land{position:relative;margin-top:150px}
-.land :global(picture img){width:100%;height:min(58vw,86vh);object-fit:cover;object-position:50% 46%}
-.note{position:relative;width:min(88vw,640px);margin:-170px 0 0 var(--edge);background:var(--bg);border-radius:var(--r) var(--r) 0 0;padding:52px 56px 0;margin-left:calc(var(--edge) - 56px)}
-.note .lead{margin-top:20px}
-.ranch{display:grid;grid-template-columns:1.72fr 1fr;gap:28px;align-items:start;margin-top:72px}
-.ranch figure:last-child{margin-top:-190px;position:relative}
-.ranch :global(img){width:100%}
-.said{margin-top:88px;text-align:center}
+/* the ranch: one dark band, then the family on the road, edge to edge */
+.acres{margin-top:140px}
+.land{position:relative;overflow:hidden;height:min(64vw,96vh)}
+.land :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.land:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,18,16,.82),rgba(20,18,16,.66) 38%,rgba(20,18,16,.04) 62%,rgba(20,18,16,.45) 86%,var(--bg))}
+.land .wrap{position:relative;z-index:1;padding-top:88px}
+.land h2{font-size:clamp(40px,6.3vw,100px);line-height:1.02;letter-spacing:-.028em}
+.land .lead{margin-top:24px;color:var(--ink)}
+.ranch{display:grid;grid-template-columns:.76fr 1.5fr;gap:28px;padding-top:28px;padding-bottom:110px}
+.ranch :global(img){width:100%;height:100%;object-fit:cover}
+.ranch figure{display:flex;flex-direction:column}
+.ranch :global(picture){display:block;flex:1;min-height:0}
+.road :global(img){width:100%;height:min(62vw,96vh);object-fit:cover;object-position:50% 46%}
+.said{text-align:center}
 .said :global(blockquote){max-width:27em;margin:0 auto}
 @media (max-width:1000px){
   .say{text-align:left;justify-items:start;margin-bottom:44px;gap:20px}
-  .roots figure :global(img),.road figure.shot :global(img){aspect-ratio:4/3;object-position:46% 40%}
+  .roots figure :global(img){aspect-ratio:4/3;object-position:46% 40%}
   .cols2{grid-template-columns:1fr;margin-top:44px}
   .cols2 p+p{margin-top:1.15em}
   .since .wrap{grid-template-columns:1fr;gap:48px}
   .pics{row-gap:20px}
-  .land{margin-top:84px}
-  .land :global(picture img){height:80vw;max-height:560px}
-  .note{width:calc(100% - var(--pad));margin:-52px 0 0;border-radius:0 var(--r) 0 0;padding:32px 16px 0 var(--pad)}
-  .ranch{grid-template-columns:1fr;gap:24px;margin-top:40px}
-  .ranch figure:last-child{margin:0 0 0 auto;width:74%}
-  .said{margin-top:52px;text-align:left}
+  .acres{margin-top:84px}
+  .land{height:clamp(620px,90vw,820px)}
+  .land .wrap{padding-top:60px}
+  .land:after{background:linear-gradient(rgba(20,18,16,.84),rgba(20,18,16,.72) 48%,rgba(20,18,16,.04) 66%,rgba(20,18,16,.45) 86%,var(--bg))}
+  /* Taller than its box, so the horizon and cattle sit below the words. */
+  .land :global(img){inset:0 0 auto;height:132%}
+  .ranch{grid-template-columns:1fr;gap:26px;padding-top:24px;padding-bottom:76px}
+  .road :global(img){height:86vw}
+  .said{text-align:left}
 }
 </style>
