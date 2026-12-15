@@ -17,7 +17,7 @@ const { src, alt, pos, loop } = Astro.props;
       const v = document.createElement('video');
       Object.assign(v, { src: box.dataset.loop, muted: true, loop: true, playsInline: true, autoplay: true });
       v.setAttribute('aria-hidden', 'true');
-      v.addEventListener('canplay', () => box.append(v), { once: true });
+      v.addEventListener('canplay', () => { box.append(v); v.play().catch(() => v.remove()); }, { once: true });
     }, 400));
   }
 </script>}
