@@ -42,7 +42,7 @@ Client faces are on the staging site. **Each photo below needs a yes from everyo
 
 - [ ] The photographer who shot the mini sessions allows them on a business website, and whether they want a credit.
 - [ ] Lauren is fine with the closing photos sitting near reviews. The people pictured aren't presented as the reviewers, and nothing says the couple on the First-time buyers page are first-time buyers.
-- [ ] Lauren is fine with drinks on the table, and a bar in the background, in the trivia photos. Both are cropped to show less of them.
+- [x] Drinks on the table, and a bar in the background, in the trivia photos: approved by the coach, as cropped. Lauren still signs off on the people in them (table above).
 
 **What was edited**
 
@@ -108,7 +108,7 @@ Client faces are on the staging site. **Each photo below needs a yes from everyo
 
 ## 6. Every line the builder wrote
 
-For the coach and Lauren to review. These are the lines on the built pages that are **not** in `LF-COPY.md` or the approved homepage mockup. Anything not listed was copied from one of those two, or is a quoted review. *(adapted)* means the idea is in the approved copy or mockup but the wording was changed. Nothing here will be changed until the review is back.
+**Coach review: done, approved with edits to G2, F12 and R4 (made below). Still pending: Lauren's read.** These are the lines on the built pages that are **not** in `LF-COPY.md` or the approved homepage mockup. Anything not listed was copied from one of those two, or is a quoted review. *(adapted)* means the idea is in the approved copy or mockup but the wording was changed. Nothing here will be changed until Lauren has read it.
 
 The homepage has no builder-written sentences. The only added words there are the "#SoldWithLauren" and "Sold" captions on the closing photos.
 
@@ -147,7 +147,7 @@ Not listed: photo descriptions for screen readers, "Film coming soon", and plain
 | F9 | VA loans | I work with VA loans all the time. *(adapted)* |
 | F10 | Reviews: label | Military families and long-distance buyers |
 | F11 | Reviews: headline | They bought from far away, too. |
-| F12 | Reviews | Every one of these comes from a verified review. |
+| F12 | Reviews | Every one of these comes from a Zillow review. |
 | F13 | PCS guide: label | Free guide · Coming soon |
 | F14 | PCS guide form: heading | Be first to get it |
 | F15 | PCS guide form | I’m still putting the guide together. Leave your email and I’ll send it as soon as it’s ready. |
@@ -231,7 +231,7 @@ Not listed: photo descriptions for screen readers, "Film coming soon", and plain
 | R1 | Group headings | Fort Riley families and buyers from far away · Sellers, and people who’ve done both |
 | R2 | Under the reviews | “…” marks where a review has been shortened. The full text of each one is on my Zillow profile. |
 | R3 | Summaries: label and headline | The situations behind the stars · Moves that didn’t start in Kansas. |
-| R4 | Summaries | Summaries in my words, each from a verified review on Zillow. |
+| R4 | Summaries | Summaries in my words, each from a Zillow review. |
 | R5 | Michael G., July 2025 | Bought in Junction City while his wife, an Army captain, was PCSing to Fort Riley. |
 | R6 | Zac S., October 2023 | An Army officer and first-time buyer moving from Georgia. The review mentions FaceTimes, photos, and help on evenings and weekends. |
 | R7 | Dan S., September 2016 | Started house-hunting while deployed, with walk-throughs over Skype. |
@@ -253,7 +253,7 @@ Not listed: photo descriptions for screen readers, "Film coming soon", and plain
 | # | Section | Line |
 | --- | --- | --- |
 | G1 | Sell | Sell Your Home in Manhattan, KS<br>Selling around Manhattan, KS? Pricing from real local sales, professional photography on every listing, and straight updates by text or call. |
-| G2 | Fort Riley | Fort Riley PCS Home Buying<br>PCSing to Fort Riley? Tour on live video, get honest eyes on every house, and close before your truck arrives, with a former Fort Riley teacher. |
+| G2 | Fort Riley | Fort Riley PCS Home Buying<br>PCSing to Fort Riley? Tour on live video, get honest eyes on every house, and many close before their moving truck arrives, with a former Fort Riley teacher. |
 | G3 | K-State | Buying Near K-State<br>Buying a house for a K-State student instead of paying four years of rent? Honest local numbers, and property management ready after graduation. |
 | G4 | First-time buyers | First-Time Home Buyers in Manhattan, KS<br>Buying your first home around Manhattan, KS? Straight answers on down payments, closing costs and inspections from a former kindergarten teacher. |
 | G5 | About | About Lauren Farwell, REALTOR®<br>Manhattan native, K-State grad and former Fort Riley kindergarten teacher. 11 years and 500+ homes across the Flint Hills. |
