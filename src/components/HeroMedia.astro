@@ -1,21 +1,21 @@
 ---
-// Still photo first. If a loop is supplied it loads after the page is done, muted, and
-// never for visitors who asked for reduced motion or data saving.
+// Still photo first. If a clip is supplied it loads after the page is done, muted, plays once and holds on its
+// last frame. It never loads for visitors who asked for reduced motion or data saving.
 import type { ImageMetadata } from 'astro';
 import Photo from './Photo.astro';
-interface Props { src: ImageMetadata; alt: string; pos?: string; loop?: string | null }
-const { src, alt, pos, loop } = Astro.props;
+interface Props { src: ImageMetadata; alt: string; pos?: string; clip?: string | null }
+const { src, alt, pos, clip } = Astro.props;
 ---
-<div class="hero-media" style={pos && `--pos:${pos}`} data-loop={loop ?? undefined}>
+<div class="hero-media" style={pos && `--pos:${pos}`} data-clip={clip ?? undefined}>
   <Photo src={src} alt={alt} eager widths={[480, 640, 760, 960, 1280]} sizes="(max-width:1000px) 100vw, 48vw" quality={52} />
 </div>
-{loop && <script>
-  const box = document.querySelector<HTMLElement>('[data-loop]');
+{clip && <script>
+  const box = document.querySelector<HTMLElement>('[data-clip]');
   const saver = (navigator as any).connection?.saveData;
   if (box && !saver && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     addEventListener('load', () => setTimeout(() => {
       const v = document.createElement('video');
-      Object.assign(v, { src: box.dataset.loop, muted: true, loop: true, playsInline: true, autoplay: true });
+      Object.assign(v, { src: box.dataset.clip, muted: true, playsInline: true, autoplay: true });
       v.setAttribute('aria-hidden', 'true');
       v.addEventListener('canplay', () => { box.append(v); v.play().catch(() => v.remove()); }, { once: true });
     }, 400));
