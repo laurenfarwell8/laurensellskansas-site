@@ -110,9 +110,19 @@ Client faces are on the staging site. **Each photo below needs a yes from everyo
 
 **Coach review: done, approved with edits to G2, F12 and R4 (made below). Still pending: Lauren's read.** These are the lines on the built pages that are **not** in `LF-COPY.md` or the approved homepage mockup. Anything not listed was copied from one of those two, or is a quoted review. *(adapted)* means the idea is in the approved copy or mockup but the wording was changed. Nothing here will be changed until Lauren has read it.
 
-The homepage has no builder-written sentences. The only added words there are the "#SoldWithLauren" and "Sold" captions on the closing photos.
+The homepage has no builder-written sentences. Apart from the headline change just below, the only added words there are the "#SoldWithLauren" and "Sold" captions on the closing photos.
 
 Not listed: photo descriptions for screen readers, "Film coming soon", and plain form labels such as Name and Email.
+
+### Headline change (2026-12-14)
+
+Approved by Avi, Lauren to confirm. These replace the headlines in `LF-COPY.md` and the mockup.
+
+| # | Where | Line | Lauren |
+| --- | --- | --- | --- |
+| H1 | Homepage headline, and the social share card | Eleven years. 500+ homes. Every one of them personal. | [ ] |
+| H2 | Homepage, under the headline | I grew up in Manhattan and taught kindergarten at Fort Riley before I sold my first house. Most of my business now comes from past clients and the friends they send my way, and those relationships are what I’m proudest of. | [ ] |
+| H3 | About page headline | From a Fort Riley classroom to 500+ homes across the Flint Hills. | [ ] |
 
 ### Sell
 
