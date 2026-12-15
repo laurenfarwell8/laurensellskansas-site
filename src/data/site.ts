@@ -17,6 +17,8 @@ export const brokerage = 'Keller Williams One Legacy Partners, LLC';
 export const zillow = 'https://www.zillow.com/profile/Lauren%20Farwell';
 export const searchHomes = 'https://laurensellskansas.kw.com/';
 export const luxGroup = 'https://www.luxgrouppm.com';
+// Built by `npm run guide` from guide/pcs-guide.html.
+export const pcsGuide = '/guides/Fort-Riley-PCS-Home-Buying-Guide.pdf';
 
 // Drop a finished film into public/films/ with one of these names and rebuild.
 // Until the file exists, its slot shows the poster image only.

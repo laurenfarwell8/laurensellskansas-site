@@ -4,24 +4,24 @@ import Photo from '../components/Photo.astro';
 import PageHero from '../components/PageHero.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import ConsultForm from '../components/ConsultForm.astro';
-import ClosingCta from '../components/ClosingCta.astro';
-import { contact, searchHomes } from '../data/site';
+import { contact } from '../data/site';
 import { reviews } from '../data/reviews';
 import covered from '../assets/photos/closing-covered-porch.jpg';
 import split from '../assets/photos/sold-split-level.jpg';
 const words = [
   ['Pre-approval', 'A lender’s letter saying how much they expect to lend you. It’s the first step, because sellers want to see it with your offer.'],
   ['Down payment', 'The part of the price you pay up front. How much depends on your loan.'],
-  ['Earnest money', 'A deposit you make when your offer is accepted, to show you mean it. It normally counts toward what you owe at closing.'],
+  ['Earnest money', 'A deposit you make when your offer is accepted, to show you mean it. At closing, it goes toward your down payment or closing costs.'],
   ['Inspection', 'A professional goes through the house and writes up what they find, so you know what you’re buying.'],
-  ['Appraisal', 'The lender’s check that the house is worth what you’re paying.'],
-  ['Closing costs', 'Fees for the loan, title and paperwork, separate from your down payment. Your lender gives you an estimate early on.'],
+  ['Appraisal', 'An independent check ordered by your lender to confirm the home’s value. If it comes in low, we have options to renegotiate.'],
+  ['Closing costs', 'Fees for the loan, title, and paperwork, separate from your down payment. Your lender gives you an estimate early on.'],
   ['Escrow', 'An account, usually run by your lender, that sets aside part of each payment for property taxes and insurance.'],
+  ['Specials (special assessments)', 'In Manhattan and nearby towns, newer neighborhoods often carry city infrastructure assessments on the property tax bill. We check these upfront so there are no surprises in your monthly payment.'],
 ];
 ---
 <Base title="First-Time Home Buyers in Manhattan, KS | Lauren Farwell, KW One Legacy Partners" description="Buying your first home around Manhattan, KS? Straight answers on down payments, closing costs and inspections from a former kindergarten teacher.">
   <PageHero eyebrow="First-time buyers" title="Your first home shouldn’t require a translator." src={split} alt="Split-level home with a two-car garage" pos="52% 50%">
-    <p class="lead">There are no dumb questions when you’re buying your first house, especially about down payments, closing costs, inspections and what a payment really looks like each month. Before real estate, I taught kindergarten for five years; turning big, unfamiliar steps into clear ones is how I work. We’ll move at your pace, and I’ll handle so much of the process that you won’t have to worry about what comes next.</p>
+    <p class="lead">There are no dumb questions when you’re buying your first house—especially about down payments, closing costs, inspections, and what a payment really looks like each month. Before real estate, I taught kindergarten for five years; turning big, unfamiliar steps into clear ones is how I work. We’ll move at your pace, and I’ll keep every deadline and detail on track so you always know what comes next.</p>
     <div class="ctas"><a class="btn" href="#ask">Ask me anything</a><a class="btn ghost" href={contact.sms}>Text me</a></div>
   </PageHero>
 
@@ -48,7 +48,7 @@ const words = [
   <section class="s">
     <div class="wrap">
       <div class="head rv-in"><div><p class="eyebrow">From first-time buyers</p><h2>What it felt like.</h2></div></div>
-      <div class="rv two"><ReviewCard r={reviews.decemberFull} /><ReviewCard r={reviews.firstPurchase} /></div>
+      <div class="rv two"><ReviewCard r={reviews.dakota} /><ReviewCard r={reviews.chelsey} /></div>
     </div>
   </section>
 
@@ -57,13 +57,11 @@ const words = [
       <div class="rv-in stack">
         <p class="eyebrow" style="margin-bottom:-10px">Your turn</p>
         <h2>Ask the question you think is too basic.</h2>
-        <p class="lead">It isn’t. Send it over and you’ll hear back the same day.</p>
-        <p><a class="link" href={searchHomes} target="_blank" rel="noopener">Search homes for sale now</a></p>
+        <p class="lead">It isn’t. You don’t need a lender, a budget, or a plan yet—send it over and I’ll reply, usually the same day.</p>
         <figure class="shot closings" style="margin-top:36px"><Photo src={covered} alt="Two clients holding a #SoldWithLauren key under a covered front porch" /><figcaption>#SoldWithLauren</figcaption></figure>
       </div>
-      <ConsultForm name="first-time-buyer" subject="Website: first-time buyer" heading="Start with a question" intro="You don’t need a lender, a budget or a plan yet." note="What you’re wondering about."
+      <ConsultForm name="first-time-buyer" subject="Website: first-time buyer" note="What you’re wondering about."
         whenLabel="When might you buy?" whenOptions={['Just curious', 'In the next 3 months', '3–6 months', '6–12 months', 'More than a year out']} />
     </div>
   </section>
-  <ClosingCta />
 </Base>

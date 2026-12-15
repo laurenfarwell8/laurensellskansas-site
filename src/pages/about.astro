@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Film from '../components/Film.astro';
-import Proof from '../components/Proof.astro';
 import Ranch from '../components/Ranch.astro';
 import PhotoRow from '../components/PhotoRow.astro';
 import Pull from '../components/Pull.astro';
@@ -20,13 +19,12 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
   <section class="s" style="padding-bottom:72px">
     <div class="wrap split intro">
       <div><p class="eyebrow">About Lauren</p><h1 class="page-title">From a Fort Riley classroom to 500+&nbsp;homes across&nbsp;the Flint&nbsp;Hills.</h1></div>
-      <p class="lead">I grew up in Manhattan, graduated from K-State, taught kindergarten at Fort Riley for five years, and have spent the last 11 years helping people buy and sell across the Flint Hills. The numbers (#5 of 466 agents by sales volume in the 2026 FHAR MLS and 5.0 stars across 87 Zillow reviews) matter only because they reflect how clients felt when the move was over.</p>
+      <p class="lead">The numbers—#5 of 466 agents by sales volume in the 2026 FHAR MLS and 5.0 stars across 87 Zillow reviews—matter only because they reflect how clients felt when the move was over.</p>
     </div>
   </section>
   <div class="wrap" style="padding-bottom:110px">
     <Film src={films.about} title="Lauren’s story" poster={family} posterAlt="Lauren Farwell with her husband and three kids in a prairie field at sunset" pos="50% 62%" eager />
   </div>
-  <Proof />
 
   <section class="s">
     <div class="wrap contact-grid" style="align-items:start">
@@ -35,10 +33,10 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
         <h2 style="margin-bottom:28px">Rooted in Manhattan. Built on plain talk and follow-through.</h2>
         <div class="prose">
           <p>I didn’t pick the Flint Hills out of a business plan. I grew up here.</p>
-          <p>I was raised in Manhattan, graduated from Kansas State University with a degree in elementary education, and earned a Master of Education from Baker University. For five years I taught kindergarten at Jefferson Elementary on Fort Riley. Teaching military kids showed me what PCS orders do to a household, and it taught me to stay calm, communicate clearly and keep a lot of moving pieces running without making the people depending on me feel the stress.</p>
-          <p>In 2015 I brought that same approach into real estate with Keller Williams One Legacy Partners, LLC. Since then I’ve helped clients buy and sell 500+ homes across Manhattan, Junction City, Fort Riley, Wamego, Ogden, St. George and the surrounding Flint Hills, from starter homes to new construction. I ranked #5 of 466 agents by sales volume in the 2026 FHAR MLS, I’m rated 5.0 across 87 Zillow reviews (every one of them five stars), and I was named to the 2025 “20 Under 40” class by the Manhattan, Junction City and Wamego chambers of commerce.</p>
-          <p>What I’m proudest of is the relationships. Most of my business comes from past clients and the friends they send my way, and I love handing keys to a first-time buyer who thought it would be overwhelming, or closing for a military family who chose their house on a video call. Because life here moves on orders and graduation dates, I also own Lux Group Property Management, so clients who relocate or finish at K-State have someone they already trust to look after their home.</p>
-          <p>Outside of real estate, I spent four years as board president of Wonder Workshop Children’s Museum, serve on the Community Outreach Committee of the Flint Hills Association of REALTORS® and the Riley County Grade School PTO, and support many local charities and organizations. Home is L&amp;F Angus Acres with my husband Eric, a 6th grade teacher, our kids Easton, Kendall and Lucas, and our dogs, Raven and Bailey. If you’re buying, selling, or just trying to figure out what makes sense next, I’d be glad to talk it through.</p>
+          <p>I was raised in Manhattan, graduated from Kansas State University with a degree in elementary education, and earned a Master of Education from Baker University. For five years I taught kindergarten at Jefferson Elementary on Fort Riley. Teaching military kids showed me what PCS orders do to a household, and it taught me to stay calm, communicate clearly, and keep a lot of moving pieces running without making the people depending on me feel the stress.</p>
+          <p>In 2015 I brought that same approach into real estate with Keller Williams One Legacy Partners, LLC. Since then I’ve helped clients buy and sell 500+ homes across Manhattan, Junction City, Fort Riley, Wamego, Ogden, St. George, and the surrounding Flint Hills—from starter homes to new construction. I ranked #5 of 466 agents by sales volume in the 2026 FHAR MLS, I’m rated 5.0 across 87 Zillow reviews (every one of them five stars), and I was named to the 2025 “20 Under 40” class by the Manhattan, Junction City, and Wamego chambers of commerce.</p>
+          <p>The best metric I have isn’t on the MLS—it’s how much of my business comes from past clients sending their friends my way. I still love handing keys to a first-time buyer who thought the process would be overwhelming, or closing for a military family who chose their house on a video call. Because life here moves on orders and graduation dates, I also own Lux Group Property Management, so clients who relocate or finish at K-State have someone they already trust to look after their home.</p>
+          <p>Outside of real estate, I spent four years as board president of Wonder Workshop Children’s Museum and serve on the Community Outreach Committee of the Flint Hills Association of REALTORS® and the Riley County Grade School PTO. Home is L&amp;F Angus Acres with my husband Eric, a 6th grade teacher, our kids Easton, Kendall, and Lucas, and our dogs, Raven and Bailey. If you’re buying, selling, or just trying to figure out what makes sense next, I’d be glad to talk it through.</p>
         </div>
         <p style="margin-top:30px"><a class="link" href="/community/">More about the community work <span aria-hidden="true">→</span></a></p>
       </div>
@@ -58,8 +56,8 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
       <div class="rv-in stack">
         <p class="eyebrow" style="margin-bottom:-10px">Off the clock</p>
         <h2>Home is L&amp;F Angus Acres.</h2>
-        <p class="lead">It’s our family’s cattle ranch in northern Riley County, and it’s where you’ll find Eric, the kids, Raven, Bailey and me when I’m not showing houses.</p>
-        <Pull r={reviews.courtney} />
+        <p class="lead">It’s our family’s cattle ranch in northern Riley County, and it’s where you’ll find Eric, the kids, Raven, Bailey, and me when I’m not showing houses.</p>
+        <Pull r={reviews.josh} />
       </div>
       <figure class="shot rv-in"><Photo src={kendall} alt="Kendall, in a teal shirt, smiling beside a black heifer" widths={[400, 640, 900, 1200]} /><figcaption>Kendall and a heifer</figcaption></figure>
     </div>

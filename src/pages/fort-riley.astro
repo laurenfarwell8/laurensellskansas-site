@@ -5,15 +5,15 @@ import Photo from '../components/Photo.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import NetlifyForm from '../components/NetlifyForm.astro';
 import ClosingCta from '../components/ClosingCta.astro';
-import { contact, luxGroup, zillow } from '../data/site';
+import { contact, luxGroup, pcsGuide, zillow } from '../data/site';
 import { reviews } from '../data/reviews';
 import kitchen from '../assets/photos/lauren-kitchen.jpg';
 import deck from '../assets/photos/deck-hot-tub.jpg';
 ---
 <Base title="Fort Riley PCS Home Buying | Lauren Farwell, KW One Legacy Partners" description="PCSing to Fort Riley? Tour on live video, get honest eyes on every house, and many close before their moving truck arrives, with a former Fort Riley teacher.">
   <PageHero eyebrow="Fort Riley moves" title="Buying around Fort Riley before you ever get to Kansas." src={kitchen} alt="Lauren Farwell standing in a new kitchen" pos="50% 34%">
-    <p class="lead">I taught kindergarten at Jefferson Elementary on Fort Riley for five years, so I know what a PCS timeline asks of a family. Nearly half my clients are military. Many tour with me on live video and close before their moving truck arrives, because I show you what listing photos leave out, I’ll be at the inspection if you want me there, and I can share real drive times to the gates from Manhattan, Junction City, Ogden and Wamego. If new orders come later, Lux Group Property Management can lease and care for your home.</p>
-    <div class="ctas"><a class="btn" href="#pcs-guide">Get the PCS guide</a><a class="btn ghost" href={contact.sms}>Text me</a><a class="btn ghost" href={contact.tel}>Call</a></div>
+    <p class="lead">I taught kindergarten at Jefferson Elementary on Fort Riley for five years, so I know what a PCS timeline asks of a family. Nearly half my clients are military. Many tour with me on live video and close before their moving truck arrives—because I show you what listing photos leave out, attend the inspection in person if you’d like me there, and share real drive times to the gates from Manhattan, Junction City, Ogden, and Wamego. If new orders come later, Lux Group Property Management can lease and care for your home.</p>
+    <div class="ctas"><a class="btn" href="/fort-riley/#pcs-guide">Get the PCS guide</a><a class="btn ghost" href={contact.sms}>Text me</a><a class="btn ghost" href={contact.tel}>Call</a></div>
   </PageHero>
 
   <section class="s">
@@ -21,9 +21,9 @@ import deck from '../assets/photos/deck-hot-tub.jpg';
       <div class="head rv-in"><div><p class="eyebrow">How it works from far away</p><h2>Orders move on their own clock. You need someone on the ground who tells you the truth.</h2></div></div>
       <ol class="steps big">
         <li class="rv-in"><b>01</b><h3>Orders &amp; a clear timeline</h3>Tell me your report date and we’ll work backward from it, so you know what has to happen and when.</li>
-        <li class="rv-in"><b>02</b><h3>Live video tours</h3>Usually over WhatsApp. You tell me where to point the camera, and I’ll show you the street and the basement along with the kitchen.</li>
-        <li class="rv-in"><b>03</b><h3>Offer &amp; inspection</h3>We write the offer together. I’ll be at the inspection if you’d like me there, and I’ll walk you through what it turns up.</li>
-        <li class="rv-in"><b>04</b><h3>Final walk-through and keys at closing</h3>I do the final walk-through, and the keys are handed over at closing.</li>
+        <li class="rv-in"><b>02</b><h3>Live video tours</h3>FaceTime, WhatsApp, or whatever works where you’re stationed. You tell me where to point the camera—and I’ll show you the street, the mechanicals, and the basement, not just the kitchen.</li>
+        <li class="rv-in"><b>03</b><h3>Offer &amp; inspection</h3>We write the offer together. When you’re buying from out of state, I’ll attend the inspection in person if you’d like, and walk you through what turns up.</li>
+        <li class="rv-in"><b>04</b><h3>Final walk-through and keys at closing</h3>I handle the final walk-through on camera so you see the house empty and ready, and coordinate key handoff for closing.</li>
       </ol>
     </div>
   </section>
@@ -32,8 +32,8 @@ import deck from '../assets/photos/deck-hot-tub.jpg';
     <div class="wrap split">
       <div class="media rv-in"><Photo src={deck} alt="Covered deck with a hot tub looking out over the Flint Hills" /></div>
       <dl class="rows rv-in">
-        <div><dt>Drive times</dt><dd>Ask me for real drive times to the gates from Manhattan, Junction City, Ogden and Wamego. You’ll get the facts, and you decide where home is.</dd></div>
-        <div><dt>VA loans</dt><dd>I work with VA loans all the time. Ask me for lender recommendations.</dd></div>
+        <div><dt>Drive times</dt><dd>Ask me for real drive times to the gates from Manhattan, Junction City, Ogden, and Wamego. You’ll get the facts, and you decide where home is.</dd></div>
+        <div><dt>VA loans</dt><dd>VA loans are an everyday part of my business here—including the appraisal standards and local lenders who close them smoothly. Ask me for recommendations.</dd></div>
         <div><dt>New orders</dt><dd>Reassigned in a few years? You don’t have to rush a sale. I also own <a class="link" href={luxGroup}>Lux Group Property Management</a>, so we can lease and care for your home while you’re stationed elsewhere.</dd></div>
       </dl>
     </div>
@@ -41,25 +41,24 @@ import deck from '../assets/photos/deck-hot-tub.jpg';
 
   <section class="s">
     <div class="wrap">
-      <div class="head rv-in"><div><p class="eyebrow">Military families and long-distance buyers</p><h2>They bought from far away, too.</h2></div><p>Every one of these comes from a Zillow review. Read all 87 on <a class="link" href={zillow}>Zillow</a>.</p></div>
-      <div class="rv"><ReviewCard r={reviews.anmol} /><ReviewCard r={reviews.lindsay} /><ReviewCard r={reviews.cheyenne} /></div>
+      <div class="head rv-in"><div><p class="eyebrow">Military families and long-distance buyers</p><h2>They bought from far away, too.</h2></div><p>Every one of these is a full, unedited Zillow review. Read all 87 on <a class="link" href={zillow}>Zillow</a>.</p></div>
+      <div class="rv"><ReviewCard r={reviews.zac} /><ReviewCard r={reviews.lindsey} /><ReviewCard r={reviews.ashley} /></div>
     </div>
   </section>
 
   <section class="s sand" id="pcs-guide">
     <div class="wrap split top">
       <div class="rv-in stack">
-        <p class="eyebrow" style="margin-bottom:-10px">Free guide · Coming soon</p>
+        <p class="eyebrow" style="margin-bottom:-10px">Free guide</p>
         <h2>The Fort Riley PCS Home-Buying Guide</h2>
-        <p class="lead">Everything I walk military buyers through before they ever pull into Kansas: drive times to the gates from Manhattan, Junction City, Ogden and Wamego, what to know about VA loans in our market, how live video tours and closing before you arrive actually work, and how to plan ahead if new orders come in a few years. Written by a former Fort Riley kindergarten teacher who has helped military families buy and sell here for 11 years.</p>
+        <p class="lead">Everything I walk military buyers through before they ever pull into Kansas: drive times to the gates from Manhattan, Junction City, Ogden, and Wamego, what to know about VA loans in our market, how live video tours and closing before you arrive actually work, and how to plan ahead if new orders come in a few years. Written by a former Fort Riley kindergarten teacher who has helped military families buy and sell here since 2015.</p>
       </div>
       <NetlifyForm name="pcs-guide" subject="Website: PCS guide request" action="/thanks/pcs-guide/" class="card rv-in" reach={false}>
-        <h3>Be first to get it</h3>
-        <p class="small">I’m still putting the guide together. Leave your email and I’ll send it as soon as it’s ready. Orders already in hand? Text me and we’ll start now.</p>
         <label for="g-name">Name</label><input id="g-name" name="name" autocomplete="name" />
         <label for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
         <label for="g-date">Report date, if you know it</label><input id="g-date" name="report-date" placeholder="Month and year" />
         <button class="btn" type="submit">Send me the guide</button>
+        <p class="form-note"><a href={pcsGuide} download>Or download the PDF directly</a></p>
       </NetlifyForm>
     </div>
   </section>

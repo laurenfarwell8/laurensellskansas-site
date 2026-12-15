@@ -8,7 +8,6 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="top">
       <div class="fbrand"><Brand dark /></div>
-      <a class="btn light" href="/sell/#home-value">What’s my home worth?</a>
     </div>
     <div class="cols">
       <div>
@@ -34,5 +33,5 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
-<nav class="phonebar" aria-label="Call or text"><a href={contact.tel}>Call</a><a href={contact.sms}>Text</a><a href="/contact/">Let’s talk</a></nav>
+<nav class="phonebar" aria-label="Call or text"><a href={contact.tel}>Call</a><a href={contact.sms}>Text</a></nav>
 <script>document.querySelectorAll('[data-year]').forEach((e) => (e.textContent = String(new Date().getFullYear())));</script>

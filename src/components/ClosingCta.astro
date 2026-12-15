@@ -1,5 +1,6 @@
 ---
-import { brokerage, contact } from '../data/site';
+// The single closing call to action. Pages that end with a form don't use it.
+import { brokerage } from '../data/site';
 ---
 <section class="s closing">
   <div class="wrap">
@@ -9,7 +10,6 @@ import { brokerage, contact } from '../data/site';
     </div>
     <div class="rv-in">
       <div class="ctas"><a class="btn" href="/contact/">Let’s talk</a><a class="btn ghost" href="/sell/#home-value">What’s my home worth?</a></div>
-      <div class="direct"><a class="link" href={contact.tel}>Call {contact.phone}</a><a class="link" href={contact.sms}>Text me</a></div>
       <p class="byline">Lauren Farwell, REALTOR® · {brokerage}</p>
     </div>
   </div>

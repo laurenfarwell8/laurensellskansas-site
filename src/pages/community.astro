@@ -2,9 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import PhotoRow from '../components/PhotoRow.astro';
-import Pull from '../components/Pull.astro';
 import ClosingCta from '../components/ClosingCta.astro';
-import { reviews } from '../data/reviews';
 import table from '../assets/photos/event-trivia-table.jpg';
 import three from '../assets/photos/event-trivia-three.jpg';
 import blue from '../assets/photos/session-blue.jpg';
@@ -18,8 +16,8 @@ import view from '../assets/photos/woodridge-view.jpg';
 <Base title="Community | Lauren Farwell, KW One Legacy Partners, Manhattan, KS" description="The boards, committees and client get-togethers Lauren gives her time to around Manhattan, Fort Riley and the Flint Hills.">
   <section class="s" style="padding-bottom:72px">
     <div class="wrap split" style="align-items:end">
-      <div><p class="eyebrow">Community</p><h1 class="page-title">This isn’t a sales territory to me. It’s home.</h1></div>
-      <p class="lead">From Manhattan and Ogden to Junction City, Wamego and St. George, these are the places where I grew up, taught school, serve on local boards and raise my own kids. Manhattan’s best feature has always been its sense of community.</p>
+      <div><p class="eyebrow">Community</p><h1 class="page-title">This isn’t a sales territory to&nbsp;me. It’s&nbsp;home.</h1></div>
+      <p class="lead">From Manhattan and Ogden to Junction City, Wamego, and St. George, these are the places where I grew up, taught school, serve on local boards, and raise my own kids. Manhattan’s best feature has always been its sense of community.</p>
     </div>
   </section>
   <div class="wide-photo"><Photo src={view} alt="Rooftops and the Flint Hills beyond, seen from a deck under a big cloudy sky" sizes="100vw" widths={[480, 800, 1200, 1600, 2000]} eager /></div>
@@ -28,9 +26,7 @@ import view from '../assets/photos/woodridge-view.jpg';
     <div class="wrap split top">
       <div class="rv-in stack">
         <p class="eyebrow" style="margin-bottom:-10px">Where I serve</p>
-        <h2>Manhattan, Fort Riley and the Flint Hills: lived in, not just listed.</h2>
-        <p class="lead">I support many local charities and organizations, with time as well as money.</p>
-        <Pull r={reviews.courtneyCommunity} />
+        <h2>Manhattan, Fort Riley, and the Flint Hills: lived in, not just listed.</h2>
       </div>
       <dl class="rows rv-in one">
         <div><dt>Wonder Workshop Children’s Museum</dt><dd>Four years as board president.</dd></div>
@@ -45,9 +41,9 @@ import view from '../assets/photos/woodridge-view.jpg';
       <div class="rv-in stack">
         <p class="eyebrow" style="margin-bottom:-10px">Client appreciation</p>
         <h2>Closing day isn’t the last time you’ll see me.</h2>
-        <p class="lead">I host get-togethers for the people I’ve worked with, because the relationships are what I’m proudest of.</p>
+        <p class="lead">A few times a year, I get past clients back together—no pitches, no sales talk, just a chance to catch up:</p>
       </div>
-      <ul class="events rv-in"><li>Trivia nights</li><li>Mini photo sessions</li><li>A pumpkin patch day</li></ul>
+      <ul class="events rv-in"><li>Trivia nights</li><li>Fall mini photo sessions</li><li>An annual pumpkin patch day</li></ul>
     </div>
     <div class="wrap events-photos">
       <PhotoRow photos={[

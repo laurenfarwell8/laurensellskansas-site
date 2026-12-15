@@ -1,11 +1,10 @@
 ---
 import NetlifyForm from './NetlifyForm.astro';
-interface Props { name: string; subject: string; heading: string; intro: string; note: string; whenLabel: string; whenOptions: string[] }
-const { name, subject, heading, intro, note, whenLabel, whenOptions } = Astro.props;
+import { brokerage } from '../data/site';
+interface Props { name: string; subject: string; note: string; whenLabel: string; whenOptions: string[] }
+const { name, subject, note, whenLabel, whenOptions } = Astro.props;
 ---
 <NetlifyForm name={name} subject={subject} class="card rv-in" id="ask">
-  <h2>{heading}</h2>
-  <p class="small">{intro}</p>
   <label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required />
   <div class="row2">
     <div><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" /></div>
@@ -17,4 +16,5 @@ const { name, subject, heading, intro, note, whenLabel, whenOptions } = Astro.pr
   </div>
   <label for="c-note">Anything I should know?</label><textarea id="c-note" name="message" rows="3" placeholder={note}></textarea>
   <button class="btn" type="submit">Send</button>
+  <p class="byline">Lauren Farwell, REALTOR® · {brokerage}</p>
 </NetlifyForm>

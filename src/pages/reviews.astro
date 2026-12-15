@@ -7,16 +7,9 @@ import ClosingCta from '../components/ClosingCta.astro';
 import { zillow } from '../data/site';
 import { reviews as r } from '../data/reviews';
 const groups = [
-  { h: 'Fort Riley families and buyers from far away', list: [r.anmol, r.lindsay, r.cheyenne, r.covid] },
-  { h: 'First-time buyers', list: [r.decemberFull, r.firstPurchase] },
-  { h: 'Sellers, and people who’ve done both', list: [r.linnea, r.courtney] },
-];
-// Summaries, not quotes: the full wording hasn't been pulled from Zillow yet.
-const stories = [
-  ['Michael G., July 2025', 'Bought in Junction City while his wife, an Army captain, was PCSing to Fort Riley.'],
-  ['Zac S., October 2023', 'An Army officer and first-time buyer moving from Georgia. The review mentions FaceTimes, photos, and help on evenings and weekends.'],
-  ['Dan S., September 2016', 'Started house-hunting while deployed, with walk-throughs over Skype.'],
-  ['Katie L., May 2016', 'Was leaving the military and bought from Florida without seeing the house in person.'],
+  { h: 'Fort Riley families and buyers from far away', list: [r.zac, r.lindsey, r.monique, r.ashley, r.kyle] },
+  { h: 'First-time buyers', list: [r.dakota, r.blake, r.chelsey] },
+  { h: 'Sellers, and people who’ve done both', list: [r.josh, r.jacob, r.linnea] },
 ];
 ---
 <Base title="87 Five-Star Reviews | Lauren Farwell, KW One Legacy Partners" description="87 Zillow reviews, every one five stars. Read what first-time buyers, sellers and Fort Riley military families say about working with Lauren.">
@@ -25,7 +18,7 @@ const stories = [
       <div><p class="eyebrow">Reviews</p><h1 class="page-title">87 Zillow reviews. Every single one is five stars.</h1></div>
       <div class="stack">
         <div class="stars big" role="img" aria-label="5.0 stars">{[1, 2, 3, 4, 5].map(() => <Star />)}</div>
-        <p class="lead">Anyone can promise strong communication and a calm process. Below are reviews from first-time buyers, sellers and Fort Riley military families I’ve worked with since 2015, including buyers who didn’t set foot in their home until after closing day.</p>
+        <p class="lead">Anyone can promise strong communication and a calm process. Below are full, unedited reviews from first-time buyers, sellers, and Fort Riley military families I’ve worked with since 2015—including buyers who didn’t set foot in their home until after closing day.</p>
         <a class="btn" href={zillow}>Read all 87 on Zillow</a>
       </div>
     </div>
@@ -35,17 +28,10 @@ const stories = [
 
   <section class="s ruled">
     <div class="wrap">
-      {groups.map((g) => <div class="group"><h2 class="rv-in">{g.h}</h2><div class="rv two">{g.list.map((x) => <ReviewCard r={x} />)}</div></div>)}
-      <p class="zline">“…” marks where a review has been shortened. The full text of each one is on <a class="link" href={zillow}>my Zillow profile</a>.</p>
+      {groups.map((g) => <div class="group"><h2 class="rv-in">{g.h}</h2><div class="rv flow">{g.list.map((x) => <ReviewCard r={x} />)}</div></div>)}
     </div>
   </section>
 
-  <section class="s sand">
-    <div class="wrap">
-      <div class="head rv-in"><div><p class="eyebrow">The situations behind the stars</p><h2>Moves that didn’t start in Kansas.</h2></div><p>Summaries in my words, each from a <a class="link" href={zillow}>Zillow review</a>.</p></div>
-      <dl class="rows rv-in">{stories.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-    </div>
-  </section>
   <ClosingCta />
 </Base>
 <style>.stars.big{gap:8px}.stars.big :global(svg){width:30px;height:30px}</style>

@@ -1,4 +1,5 @@
 ---
+import Quote from './Quote.astro';
 import Star from './Star.astro';
 import type { Review } from '../data/reviews';
 interface Props { r: Review }
@@ -6,6 +7,6 @@ const { r } = Astro.props;
 ---
 <figure class="rv-in">
   <div class="stars" role="img" aria-label="Five stars">{[1, 2, 3, 4, 5].map(() => <Star />)}</div>
-  <blockquote>“{r.quote}”</blockquote>
-  <figcaption><b>{r.who}</b>{r.date} · Verified review on Zillow</figcaption>
+  <Quote r={r} />
+  <figcaption><b>{r.who}</b><span class="sr"> · </span>Verified review on Zillow</figcaption>
 </figure>

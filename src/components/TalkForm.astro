@@ -1,6 +1,6 @@
 ---
 import NetlifyForm from './NetlifyForm.astro';
-import { brokerage, contact } from '../data/site';
+import { brokerage } from '../data/site';
 interface Props { timeline?: boolean }
 const { timeline = false } = Astro.props;
 ---
@@ -20,6 +20,5 @@ const { timeline = false } = Astro.props;
   <label for="t-note">Anything I should know?</label>
   <textarea id="t-note" name="message" rows="3" placeholder="Timeline, towns you’re looking at, PCS report date, or whatever’s on your mind."></textarea>
   <button class="btn" type="submit">Send</button>
-  <div class="direct"><a class="link" href={contact.tel}>Call {contact.phone}</a><a class="link" href={contact.sms}>Text me</a>{timeline && <a class="link" href={contact.mailto}>{contact.email}</a>}</div>
   <p class="byline">Lauren Farwell, REALTOR® · {brokerage}</p>
 </NetlifyForm>

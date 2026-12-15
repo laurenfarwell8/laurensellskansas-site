@@ -24,7 +24,7 @@ import fire from '../assets/photos/fire-table.jpg';
 const paths = [
   { href: '/fort-riley/', src: twoStory, alt: 'Two-story new-construction home against green hills', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
   { href: '/k-state/', src: porch, alt: 'Two-story home with a covered front porch', h: 'K-State families', p: 'Compare buying near campus against four years of rent, with property management ready after graduation.', go: 'K-STATE' },
-  { href: '/first-time-buyers/', src: split, alt: 'Split-level home with a two-car garage', h: 'Your first home', p: 'Plain-English steps, real monthly numbers and zero rushing, from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
+  { href: '/first-time-buyers/', src: split, alt: 'Split-level home with a two-car garage', h: 'Your first home', p: 'Plain-English steps, real monthly numbers, and zero rushing—from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
   { href: '/sell/', src: balcony, alt: 'Wide balcony overlooking the Flint Hills at sunset', h: 'Selling your home', p: 'Priced from real local sales, professionally photographed, and managed calmly from listing day to closing.', go: 'SELL' },
 ];
 ---
@@ -32,8 +32,8 @@ const paths = [
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow">Manhattan · Fort Riley · Junction City · Flint Hills, KS</p>
-      <h1>Eleven years. 500+&nbsp;homes. Every&nbsp;one of them <em>personal.</em></h1>
-      <p class="lead">I grew up in Manhattan and taught kindergarten at Fort Riley before I sold my first house. Most of my business now comes from past clients and the friends they send my way, and those relationships are what I’m proudest of.</p>
+      <h1><span>Manhattan native.</span> <span>Former Fort Riley teacher.</span> <span>500+&nbsp;homes across the Flint&nbsp;Hills.</span></h1>
+      <p class="lead">Whether you’re PCSing to Fort Riley, buying your first house, weighing a <span style="white-space:nowrap">K-State</span> property, or ready to sell—you get straight answers, calm execution, and a neighbor who actually knows these streets. Most of my business comes from past clients and the friends they send my way.</p>
       <div class="ctas"><a class="btn" href="#contact">Let’s talk</a><a class="btn ghost" href="#home-value">What’s my home worth?</a></div>
     </div>
     <HeroMedia src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" loop={films.homeLoop} />
@@ -57,10 +57,10 @@ const paths = [
       <div class="rv-in">
         <p class="eyebrow">Fort Riley moves</p>
         <h2>I taught kindergarten on post for five years. I know what a PCS asks of a family.</h2>
-        <p class="lead" style="margin-top:22px">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives. That only works when the person holding the camera tells you the truth about the street, the basement and the drive to your gate. I’ll be at the inspection if you want me there.</p>
+        <p class="lead" style="margin-top:22px">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives. That only works when the person holding the camera tells you the truth about the street, the basement, and the drive to your gate. When you can’t be in Kansas yet, I’ll attend the inspection in person if you’d like, and walk you through what turns up.</p>
         <ol class="steps"><li><b>01</b>Orders &amp; a clear timeline</li><li><b>02</b>Live video tours</li><li><b>03</b>Offer &amp; inspection</li><li><b>04</b>Keys at closing</li></ol>
-        <Pull r={reviews.anmol} />
-        <p style="margin-top:28px"><a class="link" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
+        <Pull r={reviews.ashley} />
+        <p style="margin-top:28px"><a class="btn" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
         <p class="soft" style="margin-top:14px;font-size:15px">Reassigned in a few years? You don’t have to rush a sale. I also own Lux Group Property Management, so we can lease and care for your home while you’re stationed elsewhere.</p>
       </div>
       <div class="media rv-in"><Photo src={deck} alt="Covered deck with a hot tub looking out over the Flint Hills" /></div>
@@ -79,7 +79,6 @@ const paths = [
           <li>Problems handled behind the scenes, so you get solutions, not stress</li>
           <li>Updates by text or call at every step</li>
         </ul>
-        <a class="link" href="/sell/#film">For a sense of what’s possible: the film for LATITUDE THIRTY NINE°, a Manhattan condo building I represent <span aria-hidden="true">→</span></a>
         <div class="media" style="margin-top:36px"><Photo src={fire} alt="Outdoor fire table beside a stone wall and water feature" /></div>
       </div>
       <HomeValueForm />
@@ -90,9 +89,9 @@ const paths = [
 
   <section class="s ruled">
     <div class="wrap">
-      <div class="head rv-in"><div><p class="eyebrow">Reviews</p><h2>87 Zillow reviews. Every single one is five stars.</h2></div><p>First-time buyers, sellers and military families, some of whom didn’t step inside their house until after closing.</p></div>
-      <div class="rv"><ReviewCard r={reviews.december} /><ReviewCard r={reviews.lindsay} /><ReviewCard r={reviews.courtney} /></div>
-      <p class="zline">Read all 87 on <a class="link" href={zillow}>Zillow</a></p>
+      <div class="head rv-in"><div><p class="eyebrow">Reviews</p><h2>87 Zillow reviews. Every single one is five stars.</h2></div><p>First-time buyers, sellers, and military families—some of whom didn’t step inside their house until after closing.</p></div>
+      <div class="rv"><ReviewCard r={reviews.dakota} /><ReviewCard r={reviews.lindsey} /><ReviewCard r={reviews.josh} /></div>
+      <p class="zline"><a class="link" href={zillow}>Read all 87 on Zillow</a></p>
     </div>
   </section>
 
@@ -102,8 +101,8 @@ const paths = [
       <div class="txt rv-in">
         <p class="eyebrow" style="margin-top:0">Meet Lauren</p>
         <h2>I didn’t move here to sell real estate. I grew up here.</h2>
-        <p>K-State grad, Master of Education from Baker University, and five years teaching kindergarten at Jefferson Elementary on Fort Riley. Licensed since 2015, and four years as board president of Wonder Workshop Children’s Museum.</p>
-        <p>Home is L&amp;F Angus Acres, our cattle ranch in northern Riley County, with my husband Eric, a 6th grade teacher, our kids Easton, Kendall and Lucas, and our dogs, Raven and Bailey.</p>
+        <p>K-State grad, Master of Education from Baker University, and five years teaching kindergarten at Jefferson Elementary on Fort Riley. I’ve been licensed since 2015, and served four years as board president of Wonder Workshop Children’s Museum.</p>
+        <p>Home is L&amp;F Angus Acres, our cattle ranch in northern Riley County, with my husband Eric, a 6th grade teacher, our kids Easton, Kendall, and Lucas, and our dogs, Raven and Bailey.</p>
         <a class="btn light" href="/about/">More about Lauren</a>
       </div>
     </div>
@@ -117,7 +116,7 @@ const paths = [
         <TalkForm>
           <p class="eyebrow">Let’s talk</p>
           <h2 style="margin-bottom:10px">Six days out or six months out, let’s talk.</h2>
-          <p class="soft">Send a quick note and tell me whether you’d like a text or a call. You’ll hear back from me the same day.</p>
+          <p class="soft">Send a quick note and tell me whether you’d like a text or a call. I reply quickly—usually the same day.</p>
         </TalkForm>
       </div>
     </div>
