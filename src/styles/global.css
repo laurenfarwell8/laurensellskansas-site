@@ -73,7 +73,7 @@ p{text-wrap:pretty}
 .hero-media{position:relative;overflow:hidden;background:var(--sand)}
 .hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%)}
 /* Slow push-in on desktop only: on phones it makes the page read as still loading. */
-@media (min-width:1001px){.hero-media img{animation:pushin 22s ease-out forwards}}
+@media (min-width:1001px){.hero-media:not([data-loop]) img{animation:pushin 22s ease-out forwards}}
 @keyframes pushin{from{transform:scale(1)}to{transform:scale(1.09)}}
 .hero.inner{min-height:min(calc(88vh - 84px),740px)}
 .hero.inner h1{font-size:clamp(38px,4.3vw,60px)}
@@ -188,18 +188,18 @@ figure.shot{position:relative;overflow:hidden}
 
 /* about */
 .about{background:var(--ink);color:var(--cream)}
-.about .grid{display:grid;grid-template-columns:1.35fr 1fr;align-items:stretch}
-.about .grid img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 40%}
+.about .grid{display:grid;grid-template-columns:.8fr 1fr;align-items:stretch}
+.about .grid img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:50% 42%}
 .about .txt{padding:72px 56px;display:flex;flex-direction:column;justify-content:center}
 .dark .eyebrow,.about .eyebrow{color:#E9CFA0}
 .dark,.about h2{color:#fff}
 .about p{margin-top:18px;color:rgba(247,242,234,.82)}
 .about p+p{margin-top:12px}
 .about .btn{margin-top:28px;align-self:flex-start}
-.ranch{background:var(--ink);padding:14px 0 90px}
-.rgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
-.rgrid img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
-.rgrid .wide img{aspect-ratio:auto;position:absolute;inset:0}
+.ranch{background:var(--ink);padding:14px 0}
+/* Both photos at one height, edge to edge: the widths follow their shapes (3:2 and 4:5). */
+.rgrid{display:grid;grid-template-columns:150fr 80fr;gap:14px;max-width:1900px;margin:0 auto}
+.rgrid img{width:100%;height:100%;object-fit:cover}
 .prose p+p{margin-top:1.15em}
 .prose{font-size:18px;color:var(--ink-2)}
 .prose p:first-child{font-family:var(--serif);font-size:26px;line-height:1.36;color:var(--ink)}
@@ -306,9 +306,7 @@ figure.shot{position:relative;overflow:hidden}
   .brand .rule{height:32px}
   .paths{grid-template-columns:1fr}
   .path .ph{aspect-ratio:5/4}
-  .rgrid{grid-template-columns:1fr 1fr}
-  .rgrid .wide{grid-column:1/-1}
-  .rgrid .wide img{position:static;aspect-ratio:3/2}
+  .rgrid{grid-template-columns:1fr}
   .prow{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense}
   .prow figure{grid-column:1/-1}
   .gallery{grid-template-columns:1fr 1fr}

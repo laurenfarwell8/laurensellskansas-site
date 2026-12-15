@@ -9,23 +9,25 @@ const LF = process.env.LF_DIR ?? path.resolve(import.meta.dirname, '../..');
 const PHOTOS = path.join(LF, 'Site Photos');
 const NEW = 'New Construction Homes - Desktop Pics';
 const USED = 'Non New Constrction Houses Sold - Desktop';
+const PRO = 'From Lauren/Pro';
 const OUT = path.resolve(import.meta.dirname, '../src/assets/photos');
 
 // grade: listing photos get less saturation, warmer whites and lifted blacks to sit
 // next to the golden-hour portraits. The portraits themselves are left as delivered.
 const px = (x, y, w, h) => [x / 1400, y / 1050, w / 1400, h / 1050];   // measured on a 1400x1050 preview
-const tall = (x, y, w, h) => [x / 1050, y / 1400, w / 1050, h / 1400]; // measured on a 1050x1400 preview
 
 // tone: phone snapshots need more calming than the mini-session portraits, which already match.
 const tones = {
   snap: { saturation: 0.82, mul: [0.99, 0.965, 0.915], add: [8, 7, 5] },
-  dusk: { saturation: 0.72, mul: [1.06, 0.99, 0.9], add: [8, 7, 5] },
   session: { saturation: 0.92, mul: [0.99, 0.98, 0.955], add: [5, 4, 3] },
+  // Professional family and ranch photos. The older ranch set has blue skies and green grass, so it gets warmed more.
+  family: { saturation: 0.9, mul: [0.99, 0.985, 0.96], add: [4, 3, 3] },
+  ranch: { saturation: 0.8, mul: [1.04, 1.0, 0.915], add: [8, 6, 5] },
 };
 
 const selects = [
-  { out: 'lauren-prairie', src: 'Lauren Pictures/LaurenF_4.jpg' },
-  { out: 'lauren-family', src: 'Lauren Pictures/LaurenF_2.jpg' },
+  { out: 'lauren-prairie', src: `${PRO}/pro_lauren_prairie_golden_portrait.jpg` },
+  { out: 'lauren-front-door', src: `${PRO}/pro_lauren_front_door_welcome.jpg` },
   { out: 'lauren-kitchen', src: 'Lauren Pictures/LaurenF_1.jpg' },
   { out: 'lauren-phone', src: 'Lauren Pictures/LaurenF_3.jpg' },
   { out: 'kendall-heifer', src: 'From Lauren/kendall_heifer_bokeh.jpg' },
@@ -38,8 +40,6 @@ const selects = [
   { out: 'bedroom-western-hills', src: `${NEW}/2. Western Hills/2. House7.jpg`, grade: true },
   { out: 'deck-hot-tub', src: `${NEW}/3. Travers/3. House2.jpg`, grade: true },
   { out: 'woodridge-exterior', src: `${NEW}/1. Woodwridge/1. House4.jpg`, grade: true },
-  { out: 'woodridge-kitchen', src: `${NEW}/1. Woodwridge/1. House19.jpg`, grade: true },
-  { out: 'woodridge-view', src: `${NEW}/1. Woodwridge/1. House6.jpeg`, grade: true },
   { out: 'great-room-beams', src: `${NEW}/7/7. House5.jpg`, grade: true },
 
   { out: 'sold-split-level', src: `${USED}/UsedInventoryHouses_1.jpg`, grade: true },
@@ -58,8 +58,6 @@ const selects = [
   { out: 'closing-brick-dogs', src: 'From Lauren/closing_brick_porch_dogs.jpg', tone: 'snap', crop: px(440, 280, 640, 480) },
   { out: 'closing-sold-sign', src: 'From Lauren/closing_stucco_sold_sign.jpg', tone: 'snap', crop: px(500, 380, 620, 465) },
 
-  { out: 'event-trivia-table', src: 'From Lauren/event_trivia_group_2.jpg', tone: 'snap', crop: px(0, 100, 1400, 700) },
-  { out: 'event-trivia-three', src: 'From Lauren/event_trivia_selfie_1.jpg', tone: 'snap', crop: tall(0, 250, 1050, 700) },
 
   { out: 'session-blue', src: 'From Lauren/minisession_family_blue.jpg', tone: 'session' },
   { out: 'session-girl-lab', src: 'From Lauren/minisession_girl_with_lab.jpg', tone: 'session', crop: [0, 0.145, 0.92, 0.767] },
@@ -70,10 +68,14 @@ const selects = [
   { out: 'session-sitting', src: 'From Lauren/minisession_family_sitting.jpg', tone: 'session' },
   { out: 'session-red-dress', src: 'From Lauren/minisession_couple_red_dress.jpg', tone: 'session', crop: [0.11, 0.14, 0.78, 0.69] },
 
-  { out: 'ranch-calves', src: 'From Lauren/ranch_cows.jpg', tone: 'session', crop: px(0, 20, 1400, 860) },
-  // Cropped to lose the drink can in the cupholder. ranch_raven_in_ranger.jpg is the same shot.
-  { out: 'dog-raven', src: 'From Lauren/ranch_raven.jpg', tone: 'dusk', crop: tall(255, 268, 508, 635) },
-  { out: 'dog-bailey', src: 'From Lauren/ranch_bailey.jpg', tone: 'snap', crop: tall(120, 200, 880, 1100) },
+  { out: 'family-sunflare', src: `${PRO}/pro_family_field_sunflare.jpg`, tone: 'family' },
+  { out: 'family-sunset-road', src: `${PRO}/pro_family_gravel_road_sunset.jpg`, tone: 'family' },
+  { out: 'family-walking', src: `${PRO}/pro_family_gravel_road_walking.jpg`, tone: 'family' },
+  { out: 'family-closeup', src: `${PRO}/pro_family_closeup_golden.jpg`, tone: 'family' },
+  // Cropped in on the cow whose ear tag reads "L&F AA", so the tag stays readable on the page.
+  { out: 'ranch-herd', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, tone: 'ranch', crop: [0.33, 0.27, 0.54, 0.54] },
+  { out: 'ranch-herd-tall', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, tone: 'ranch', crop: [0.345, 0.26, 0.31, 0.58] },
+  { out: 'ranch-prairie', src: `${PRO}/pro_older_feeding_cattle_prairie.jpg`, tone: 'ranch' },
 ];
 
 await mkdir(OUT, { recursive: true });

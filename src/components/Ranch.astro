@@ -1,15 +1,11 @@
 ---
 import Photo from './Photo.astro';
-import calves from '../assets/photos/ranch-calves.jpg';
-import raven from '../assets/photos/dog-raven.jpg';
-import bailey from '../assets/photos/dog-bailey.jpg';
+import family from '../assets/photos/family-sunflare.jpg';
+import herd from '../assets/photos/ranch-herd-tall.jpg';
 ---
 <section class="ranch" aria-label="Life at L&F Angus Acres">
-  <div class="wrap">
-    <div class="rgrid">
-      <figure class="shot rv-in wide"><Photo src={calves} alt="Angus cattle in a green pasture at sunset" sizes="(max-width:640px) 100vw, 580px" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
-      <figure class="shot rv-in"><Photo src={raven} alt="Raven, a black lab, riding in a ranch utility vehicle" widths={[320, 480, 700]} sizes="(max-width:640px) 50vw, 284px" /><figcaption>Raven</figcaption></figure>
-      <figure class="shot rv-in"><Photo src={bailey} alt="Bailey, a beagle, sitting up on a couch" widths={[320, 480, 700]} sizes="(max-width:640px) 50vw, 284px" /><figcaption>Bailey</figcaption></figure>
-    </div>
+  <div class="rgrid">
+    <figure class="shot rv-in"><Photo src={family} alt="Lauren, Eric and their three kids holding hands in a field as the sun sets behind them" sizes="(max-width:640px) 100vw, 65vw" /></figure>
+    <figure class="shot rv-in"><Photo src={herd} alt="Black Angus cow with a red L&F ear tag, standing in prairie grass" widths={[400, 640, 900, 1200, 1600]} sizes="(max-width:640px) 100vw, 35vw" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
   </div>
 </section>

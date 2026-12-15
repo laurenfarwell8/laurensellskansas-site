@@ -2,35 +2,31 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Film from '../components/Film.astro';
-import Ranch from '../components/Ranch.astro';
+import PageHero from '../components/PageHero.astro';
 import PhotoRow from '../components/PhotoRow.astro';
 import Pull from '../components/Pull.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { films } from '../data/site';
 import { reviews } from '../data/reviews';
-import family from '../assets/photos/lauren-family.jpg';
-import trivia from '../assets/photos/event-trivia-table.jpg';
+import closeup from '../assets/photos/family-closeup.jpg';
+import road from '../assets/photos/family-sunset-road.jpg';
+import land from '../assets/photos/ranch-prairie.jpg';
+import herd from '../assets/photos/ranch-herd.jpg';
 import sitting from '../assets/photos/session-sitting.jpg';
 import redDress from '../assets/photos/session-red-dress.jpg';
 import prairie from '../assets/photos/lauren-prairie.jpg';
 import kendall from '../assets/photos/kendall-heifer.jpg';
 ---
 <Base title="About Lauren Farwell, REALTOR® | KW One Legacy Partners, Manhattan, KS" description="Manhattan native, K-State grad and former Fort Riley kindergarten teacher. 11 years and 500+ homes across the Flint Hills.">
-  <section class="s" style="padding-bottom:72px">
-    <div class="wrap split intro">
-      <div><p class="eyebrow">About Lauren</p><h1 class="page-title">From a Fort Riley classroom to 500+&nbsp;homes across&nbsp;the Flint&nbsp;Hills.</h1></div>
-      <p class="lead">The numbers—#5 of 466 agents by sales volume in the 2026 FHAR MLS and 5.0 stars across 87 Zillow reviews—matter only because they reflect how clients felt when the move was over.</p>
-    </div>
-  </section>
-  <div class="wrap" style="padding-bottom:110px">
-    <Film src={films.about} title="Lauren’s story" poster={family} posterAlt="Lauren Farwell with her husband and three kids in a prairie field at sunset" pos="50% 62%" eager />
-  </div>
+  <PageHero eyebrow="About Lauren" title={'From a Fort Riley classroom to 500+\u00a0homes across the\u00a0Flint\u00a0Hills.'} src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" pos="50% 40%">
+    <p class="lead">The numbers—#5 of 466 agents by sales volume in the 2026 FHAR MLS and 5.0 stars across 87 Zillow reviews—matter only because they reflect how clients felt when the move was over.</p>
+  </PageHero>
+  {films.about && <div class="wrap" style="padding-top:110px"><Film src={films.about} title="Lauren’s story" poster={closeup} posterAlt="Lauren and Eric with their three kids in a prairie field at sunset" /></div>}
 
   <section class="s">
-    <div class="wrap contact-grid" style="align-items:start">
-      <div class="media rv-in"><Photo src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" sizes="(max-width:1000px) 100vw, 442px" /></div>
-      <div class="rv-in">
-        <h2 style="margin-bottom:28px">Rooted in Manhattan. Built on plain talk and follow-through.</h2>
+    <div class="wrap story">
+      <h2 class="rv-in">Rooted in Manhattan. Built on plain talk and follow-through.</h2>
+      <div class="text rv-in">
         <div class="prose">
           <p>I didn’t pick the Flint Hills out of a business plan. I grew up here.</p>
           <p>I was raised in Manhattan, graduated from Kansas State University with a degree in elementary education, and earned a Master of Education from Baker University. For five years I taught kindergarten at Jefferson Elementary on Fort Riley. Teaching military kids showed me what PCS orders do to a household, and it taught me to stay calm, communicate clearly, and keep a lot of moving pieces running without making the people depending on me feel the stress.</p>
@@ -40,6 +36,7 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
         </div>
         <p style="margin-top:30px"><a class="link" href="/community/">More about the community work <span aria-hidden="true">→</span></a></p>
       </div>
+      <figure class="shot fam rv-in"><Photo src={closeup} alt="Lauren and Eric with their three kids in a prairie field at sunset" sizes="(max-width:1000px) 100vw, 580px" /></figure>
     </div>
   </section>
 
@@ -47,21 +44,49 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
     <PhotoRow photos={[
       { src: sitting, alt: 'A client family of six sitting together in the grass', cap: 'Client photo sessions' },
       { src: redDress, alt: 'Two clients hugging at sunset, one in a red dress' },
-      { src: trivia, alt: 'Lauren with four clients around an outdoor table at a trivia get-together', cap: 'Client trivia' },
     ]} />
   </div>
 
-  <section class="s sand">
-    <div class="wrap split">
-      <div class="rv-in stack">
-        <p class="eyebrow" style="margin-bottom:-10px">Off the clock</p>
-        <h2>Home is L&amp;F Angus Acres.</h2>
-        <p class="lead">It’s our family’s cattle ranch in northern Riley County, and it’s where you’ll find Eric, the kids, Raven, Bailey, and me when I’m not showing houses.</p>
-        <Pull r={reviews.josh} />
-      </div>
-      <figure class="shot rv-in"><Photo src={kendall} alt="Kendall, in a teal shirt, smiling beside a black heifer" widths={[400, 640, 900, 1200]} /><figcaption>Kendall and a heifer</figcaption></figure>
+  <section class="land">
+    <Photo src={land} alt="Eric walking two Angus cattle across open prairie under a wide evening sky" sizes="(max-width:1000px) 260vw, 100vw" widths={[800, 1200, 1600, 2200]} />
+    <div class="wrap">
+      <p class="eyebrow">Off the clock</p>
+      <h2>Home is L&amp;F Angus Acres.</h2>
+      <p class="lead">It’s our family’s cattle ranch in northern Riley County, and it’s where you’ll find Eric, the kids, Raven, Bailey, and me when I’m not showing houses.</p>
     </div>
   </section>
-  <div style="background:var(--ink);padding-top:76px"><Ranch /></div>
+  <section class="s sand">
+    <div class="wrap split acres">
+      <figure class="shot rv-in"><Photo src={road} alt="Lauren, Eric and their three kids holding hands on a gravel road at sunset" sizes="(max-width:1000px) 100vw, 680px" /></figure>
+      <div class="rv-in"><Pull r={reviews.josh} /></div>
+    </div>
+    <div class="wrap" style="margin-top:72px">
+      <PhotoRow photos={[
+        { src: kendall, alt: 'Kendall, in a teal shirt, smiling beside a black heifer', cap: 'Kendall and a heifer' },
+        { src: herd, alt: 'Black Angus cow with a red L&F ear tag, standing in prairie grass', cap: 'L&F Angus Acres, northern Riley County' },
+      ]} />
+    </div>
+  </section>
   <ClosingCta />
 </Base>
+<style>
+.story{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"h text" "fam text";grid-template-rows:auto 1fr;gap:48px 72px}
+.story h2{grid-area:h}.story .text{grid-area:text}.story .fam{grid-area:fam;align-self:end}
+.acres{grid-template-columns:1.4fr 1fr}
+.land{position:relative;overflow:hidden;background:var(--ink);height:min(62vw,860px);color:var(--cream)}
+.land :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.land:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(31,27,23,.66),rgba(31,27,23,.42) 45%,rgba(31,27,23,0) 72%)}
+.land .wrap{position:relative;z-index:1;padding-top:88px}
+.land h2{color:#fff}
+.land .eyebrow{color:#E9CFA0}
+.land .lead{color:var(--cream);margin-top:18px}
+@media (max-width:1000px){
+  .story{grid-template-columns:1fr;grid-template-areas:"h" "text" "fam";grid-template-rows:none;gap:32px}
+  .story .fam{margin-top:12px}
+  .acres{grid-template-columns:1fr}
+  .land{height:clamp(620px,82vw,760px)}
+  .land .wrap{padding-top:56px}
+  /* Taller than its box, so the horizon and cattle sit below the words. */
+  .land :global(img){inset:0 0 auto;height:132%}
+}
+</style>

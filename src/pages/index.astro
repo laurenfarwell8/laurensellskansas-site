@@ -12,8 +12,8 @@ import Ranch from '../components/Ranch.astro';
 import TalkForm from '../components/TalkForm.astro';
 import { films, zillow } from '../data/site';
 import { reviews } from '../data/reviews';
+import kitchen from '../assets/photos/lauren-kitchen.jpg';
 import prairie from '../assets/photos/lauren-prairie.jpg';
-import family from '../assets/photos/lauren-family.jpg';
 import phone from '../assets/photos/lauren-phone.jpg';
 import twoStory from '../assets/photos/white-two-story.jpg';
 import porch from '../assets/photos/sold-front-porch.jpg';
@@ -36,7 +36,7 @@ const paths = [
       <p class="lead">Whether you’re PCSing to Fort Riley, buying your first house, weighing a <span style="white-space:nowrap">K-State</span> property, or ready to sell—you get straight answers, calm execution, and a neighbor who actually knows these streets. Most of my business comes from past clients and the friends they send my way.</p>
       <div class="ctas"><a class="btn" href="#contact">Let’s talk</a><a class="btn ghost" href="#home-value">What’s my home worth?</a></div>
     </div>
-    <HeroMedia src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" loop={films.homeLoop} />
+    <HeroMedia src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" loop={films.homeLoop} />
   </section>
   <Proof />
 
@@ -97,7 +97,7 @@ const paths = [
 
   <section class="about">
     <div class="grid">
-      <Photo src={family} alt="Lauren Farwell with her family in a prairie field at sunset" sizes="(max-width:1000px) 100vw, 58vw" />
+      <Photo src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" sizes="(max-width:1000px) 100vw, 44vw" />
       <div class="txt rv-in">
         <p class="eyebrow" style="margin-top:0">Meet Lauren</p>
         <h2>I didn’t move here to sell real estate. I grew up here.</h2>
