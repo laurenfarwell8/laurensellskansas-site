@@ -1,0 +1,60 @@
+---
+import Brand from './Brand.astro';
+import { aboutLinks, buyLinks, contact } from '../data/site';
+const path = Astro.url.pathname;
+const cur = (href: string) => (path === href ? 'page' : undefined);
+---
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="/"><Brand /></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="menu">
+        <li><a href="/sell/" aria-current={cur('/sell/')}>Sell</a></li>
+        <li class="has-sub">
+          <button type="button" aria-expanded="false" aria-controls="sub-buy">Buy</button>
+          <ul class="sub" id="sub-buy">
+            {buyLinks.map((l) => <li><a href={l.href} aria-current={cur(l.href)} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a></li>)}
+          </ul>
+        </li>
+        <li class="has-sub">
+          <button type="button" aria-expanded="false" aria-controls="sub-about">About</button>
+          <ul class="sub" id="sub-about">
+            {aboutLinks.map((l) => <li><a href={l.href} aria-current={cur(l.href)}>{l.label}</a></li>)}
+          </ul>
+        </li>
+        <li><a href="/reviews/" aria-current={cur('/reviews/')}>Reviews</a></li>
+        <li><a href="/contact/" aria-current={cur('/contact/')}>Contact</a></li>
+        <li class="tel"><a href={contact.tel}>{contact.phone}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const burger = document.querySelector<HTMLButtonElement>('.burger')!;
+  const nav = document.getElementById('site-nav')!;
+  const subs = [...document.querySelectorAll<HTMLElement>('.has-sub')];
+  const setSub = (li: HTMLElement, open: boolean) => {
+    li.classList.toggle('open', open);
+    li.querySelector('button')!.setAttribute('aria-expanded', String(open));
+  };
+  const setNav = (open: boolean) => {
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  };
+  burger.addEventListener('click', () => setNav(!nav.classList.contains('open')));
+  for (const li of subs) {
+    li.querySelector('button')!.addEventListener('click', () => {
+      const open = !li.classList.contains('open');
+      subs.forEach((o) => setSub(o, o === li && open));
+    });
+    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget as Node)) setSub(li, false); });
+  }
+  document.addEventListener('click', (e) => { for (const li of subs) if (!li.contains(e.target as Node)) setSub(li, false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = subs.find((li) => li.classList.contains('open'));
+    if (open) { setSub(open, false); open.querySelector('button')!.focus(); }
+    else if (nav.classList.contains('open')) { setNav(false); burger.focus(); }
+  });
+</script>

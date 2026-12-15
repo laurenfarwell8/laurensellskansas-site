@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { brokerage, contact } from '../data/site';
+interface Props { title: string; heading: string }
+const { title, heading } = Astro.props;
+---
+<Base title={title} description={heading} noindex>
+  <section class="s" style="min-height:56vh">
+    <div class="wrap stack">
+      <h1 class="page-title" style="max-width:15em">{heading}</h1>
+      <p class="lead"><slot /></p>
+      <div class="ctas"><a class="btn" href={contact.sms}>Text me</a><a class="btn ghost" href={contact.tel}>Call {contact.phone}</a><a class="link" href="/">Back to the homepage</a></div>
+      <p class="byline">Lauren Farwell, REALTOR® · {brokerage}</p>
+    </div>
+  </section>
+</Base>

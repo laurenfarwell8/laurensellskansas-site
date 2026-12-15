@@ -1,0 +1,25 @@
+---
+import NetlifyForm from './NetlifyForm.astro';
+import { brokerage, contact } from '../data/site';
+interface Props { timeline?: boolean }
+const { timeline = false } = Astro.props;
+---
+<NetlifyForm name={timeline ? 'contact' : 'lets-talk'} subject="Website: someone wants to talk">
+  <slot />
+  <div class="row2">
+    <div><label for="t-name">Name</label><input id="t-name" name="name" autocomplete="name" required /></div>
+    <div><label for="t-phone">Phone</label><input id="t-phone" name="phone" type="tel" autocomplete="tel" /></div>
+  </div>
+  <div class="row2">
+    <div><label for="t-email">Email</label><input id="t-email" name="email" type="email" autocomplete="email" /></div>
+    <div><label for="t-best">Best way to reach you</label><select id="t-best" name="best-way"><option>Text</option><option>Call</option><option>Email</option></select></div>
+  </div>
+  <label for="t-about">What are you thinking about?</label>
+  <select id="t-about" name="topic"><option>Buy a home</option><option>Sell my home</option><option>Buy and sell</option><option>Move to Fort Riley</option><option>Buy near K-State</option><option>Rent out my home</option><option>Just have a question</option></select>
+  {timeline && <Fragment><label for="t-when">When are you hoping to move?</label><select id="t-when" name="timeline"><option>Not sure yet</option><option>In the next 3 months</option><option>3–6 months</option><option>6–12 months</option><option>More than a year out</option></select></Fragment>}
+  <label for="t-note">Anything I should know?</label>
+  <textarea id="t-note" name="message" rows="3" placeholder="Timeline, towns you’re looking at, PCS report date, or whatever’s on your mind."></textarea>
+  <button class="btn" type="submit">Send</button>
+  <div class="direct"><a class="link" href={contact.tel}>Call {contact.phone}</a><a class="link" href={contact.sms}>Text me</a>{timeline && <a class="link" href={contact.mailto}>{contact.email}</a>}</div>
+  <p class="byline">Lauren Farwell, REALTOR® · {brokerage}</p>
+</NetlifyForm>

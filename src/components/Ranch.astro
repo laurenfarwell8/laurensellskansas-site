@@ -1,0 +1,15 @@
+---
+import Photo from './Photo.astro';
+import calves from '../assets/photos/ranch-calves.jpg';
+import raven from '../assets/photos/dog-raven.jpg';
+import bailey from '../assets/photos/dog-bailey.jpg';
+---
+<section class="ranch" aria-label="Life at L&F Angus Acres">
+  <div class="wrap">
+    <div class="rgrid">
+      <figure class="shot rv-in wide"><Photo src={calves} alt="Angus calves in a green pasture at sunset" sizes="(max-width:640px) 100vw, 580px" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
+      <figure class="shot rv-in"><Photo src={raven} alt="Raven, a black lab, riding in a ranch utility vehicle" widths={[320, 480, 700]} sizes="(max-width:640px) 50vw, 284px" /><figcaption>Raven</figcaption></figure>
+      <figure class="shot rv-in"><Photo src={bailey} alt="Bailey, a beagle, curled up on a couch" widths={[320, 480, 700]} sizes="(max-width:640px) 50vw, 284px" /><figcaption>Bailey</figcaption></figure>
+    </div>
+  </div>
+</section>

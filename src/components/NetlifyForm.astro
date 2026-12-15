@@ -1,0 +1,23 @@
+---
+// Netlify Forms picks these up at deploy time. Email delivery is switched on in the Netlify dashboard.
+interface Props { name: string; subject: string; action?: string; class?: string; id?: string; reach?: boolean }
+const { name, subject, action = '/thanks/', class: cls, id, reach = true } = Astro.props;
+---
+<form class={cls} id={id} name={name} method="POST" action={action} data-netlify="true" netlify-honeypot="website" data-reach={reach ? '' : undefined}>
+  <input type="hidden" name="form-name" value={name} />
+  <input type="hidden" name="subject" value={subject} />
+  <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+  <slot />
+</form>
+<script>
+  // Lauren needs at least one way to reply: phone or email.
+  document.querySelectorAll<HTMLFormElement>('form[data-reach]').forEach((f) => {
+    const tel = f.querySelector<HTMLInputElement>('input[type=tel]');
+    const mail = f.querySelector<HTMLInputElement>('input[type=email]');
+    if (!tel || !mail) return;
+    const check = () => tel.setCustomValidity(tel.value.trim() || mail.value.trim() ? '' : 'Add a phone number or an email so I can reply.');
+    tel.addEventListener('input', check);
+    mail.addEventListener('input', check);
+    check();
+  });
+</script>

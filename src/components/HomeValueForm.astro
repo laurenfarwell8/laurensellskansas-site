@@ -1,0 +1,17 @@
+---
+import NetlifyForm from './NetlifyForm.astro';
+interface Props { level?: 'h2' | 'h3' }
+const { level: H = 'h3' } = Astro.props;
+---
+<NetlifyForm name="home-value" subject="Website: home value request" class="card rv-in" id="home-value">
+  <H>Curious what your home could sell for?</H>
+  <p class="small">No automated ballpark and no sales pitch. Send your address and I’ll put together a realistic price range based on recent sales near you.</p>
+  <label for="hv-address">Home address</label><input id="hv-address" name="address" placeholder="Street, city" autocomplete="street-address" required />
+  <label for="hv-when">When might you sell?</label>
+  <select id="hv-when" name="timeline"><option>Just curious</option><option>In the next 3 months</option><option>3–6 months</option><option>6–12 months</option></select>
+  <div class="row2">
+    <div><label for="hv-phone">Phone</label><input id="hv-phone" name="phone" type="tel" placeholder="(785) 000-0000" autocomplete="tel" /></div>
+    <div><label for="hv-email">Email</label><input id="hv-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" /></div>
+  </div>
+  <button class="btn" type="submit">Send my price range</button>
+</NetlifyForm>

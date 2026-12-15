@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { brokerage, contact, live } from '../data/site';
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: `Lauren Farwell, REALTOR®, ${brokerage}`,
+  url: new URL('/', Astro.site).href,
+  image: new URL('/social-card.jpg', Astro.site).href,
+  telephone: '+1-785-564-2693',
+  email: contact.email,
+  address: { '@type': 'PostalAddress', streetAddress: '2630 Farm Bureau Rd, Suite A', addressLocality: 'Manhattan', addressRegion: 'KS', postalCode: '66502', addressCountry: 'US' },
+  areaServed: ['Manhattan', 'Junction City', 'Fort Riley', 'Wamego', 'Ogden', 'St. George'].map((name) => ({ '@type': 'Place', name: `${name}, Kansas` })),
+  parentOrganization: { '@type': 'RealEstateAgent', name: brokerage },
+  sameAs: [contact.facebook, contact.instagram],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(!live || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {live && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#F7F2EA" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`Lauren Farwell, REALTOR® | ${brokerage}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/social-card.jpg', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Lauren Farwell, REALTOR®, ${brokerage}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      const els = document.querySelectorAll<HTMLElement>('.rv-in');
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.08 });
+      els.forEach((el) => {
+        const i = [...(el.parentElement?.children ?? [])].indexOf(el);
+        el.style.transitionDelay = `${(i % 4) * 80}ms`;
+        io.observe(el);
+      });
+    </script>
+  </body>
+</html>

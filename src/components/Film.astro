@@ -1,0 +1,20 @@
+---
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+interface Props { src: string | null; title: string; poster?: ImageMetadata; posterAlt?: string; pos?: string; eager?: boolean }
+const { src, title, poster, posterAlt = '', pos, eager } = Astro.props;
+---
+<div class="film" data-film={src ?? undefined} style={pos && `--pos:${pos}`}>
+  {poster ? <Photo src={poster} alt={posterAlt} sizes="(max-width:1240px) 100vw, 1176px" widths={[480, 800, 1200, 1800]} eager={eager} /> : <div class="type"><slot /></div>}
+  {src ? <button class="play" type="button" aria-label={`Play ${title}`}><span>Play the film</span></button> : <span class="soon">Film coming soon</span>}
+</div>
+{src && <script>
+  document.querySelectorAll<HTMLElement>('[data-film]').forEach((box) => {
+    box.querySelector('button')!.addEventListener('click', () => {
+      const v = document.createElement('video');
+      Object.assign(v, { src: box.dataset.film, controls: true, autoplay: true, playsInline: true });
+      box.replaceChildren(v);
+      v.focus();
+    });
+  });
+</script>}

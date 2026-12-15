@@ -1,0 +1,14 @@
+---
+import type { ImageMetadata } from 'astro';
+import HeroMedia from './HeroMedia.astro';
+interface Props { eyebrow: string; title: string; src: ImageMetadata; alt: string; pos?: string }
+const { eyebrow, title, src, alt, pos } = Astro.props;
+---
+<section class="hero inner">
+  <div class="hero-copy">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <slot />
+  </div>
+  <HeroMedia src={src} alt={alt} pos={pos} />
+</section>

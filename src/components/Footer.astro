@@ -1,0 +1,38 @@
+---
+import Brand from './Brand.astro';
+import { brokerage, contact, searchHomes } from '../data/site';
+const pages = [['/sell/', 'Sell your home'], ['/fort-riley/', 'Fort Riley moves'], ['/k-state/', 'K-State families'], ['/first-time-buyers/', 'First-time buyers'], ['/about/', 'About Lauren'], ['/reviews/', 'Reviews'], ['/community/', 'Community'], ['/contact/', 'Contact']];
+const year = new Date().getFullYear();
+---
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="top">
+      <div class="fbrand"><Brand dark /></div>
+      <a class="btn light" href="/sell/#home-value">What’s my home worth?</a>
+    </div>
+    <div class="cols">
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={contact.tel}>{contact.phone}</a></li>
+          <li><a href={contact.mailto}>{contact.email}</a></li>
+        </ul>
+        <p style="margin-top:14px;display:flex;gap:18px"><a class="link" href={contact.facebook}>Facebook</a><a class="link" href={contact.instagram}>Instagram</a></p>
+      </div>
+      <div><h2>Office</h2>{brokerage}<br />2630 Farm Bureau Rd, Suite A<br />Manhattan, KS 66502</div>
+      <div><h2>Serving</h2>Manhattan · Junction City · Fort Riley · Wamego · Ogden · St. George · the Flint Hills</div>
+      <nav aria-label="Footer"><h2>Pages</h2><ul>{pages.map(([href, label]) => <li><a href={href}>{label}</a></li>)}<li><a href={searchHomes} target="_blank" rel="noopener">Search homes</a></li></ul></nav>
+    </div>
+    <div class="legal">
+      <svg viewBox="0 0 100 92" role="img" aria-label="Equal Housing Opportunity" fill="currentColor">
+        <path d="M50 2 4 27v13h6v32h80V40h6V27zM50 14l30 16.5V62H20V30.5z"/>
+        <path d="M34 33h32v9H34zM34 47h32v9H34z"/>
+        <text x="50" y="81" font-size="8.6" font-weight="700" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" textLength="92">EQUAL HOUSING</text>
+        <text x="50" y="90.5" font-size="8.6" font-weight="700" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" textLength="92">OPPORTUNITY</text>
+      </svg>
+      <p>© <span data-year>{year}</span> Lauren Farwell, REALTOR®, {brokerage}. Each Keller Williams office is independently owned and operated. Equal Housing Opportunity. Kansas salesperson license SP00235824.</p>
+    </div>
+  </div>
+</footer>
+<nav class="phonebar" aria-label="Call or text"><a href={contact.tel}>Call</a><a href={contact.sms}>Text</a><a href="/contact/">Let’s talk</a></nav>
+<script>document.querySelectorAll('[data-year]').forEach((e) => (e.textContent = String(new Date().getFullYear())));</script>
