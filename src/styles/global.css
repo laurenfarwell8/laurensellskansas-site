@@ -149,7 +149,7 @@ figure.shot img{border-radius:var(--r)}
 .rv figure{background:#fff;border-radius:var(--r);padding:38px;display:flex;flex-direction:column;gap:20px;box-shadow:0 24px 60px -44px rgba(31,27,23,.4)}
 .stars{display:flex;gap:5px}
 .stars svg{width:19px;height:19px;fill:var(--rust)}
-.rv blockquote{font-size:18px;line-height:1.65;max-width:34em}
+.rv blockquote{font-size:18px;line-height:1.65;max-width:32em}
 .rv.flow{display:block;columns:2;column-gap:28px}
 .rv.flow figure{break-inside:avoid;margin-bottom:28px}
 .more{display:none;align-self:flex-start;background:none;border:0;border-bottom:2px solid var(--rust);color:var(--ink);font:700 16px/1.6 var(--sans);padding:10px 0 2px;cursor:pointer}
