@@ -1,10 +1,10 @@
 ---
 import Quote from './Quote.astro';
 import type { Review } from '../data/reviews';
-interface Props { r: Review }
-const { r } = Astro.props;
+interface Props { r: Review; big?: boolean }
+const { r, big = false } = Astro.props;
 ---
-<figure class="pull">
+<figure class:list={['pull', { big }]}>
   <Quote r={r} />
   <figcaption>{r.who} · Verified review on Zillow</figcaption>
 </figure>

@@ -14,12 +14,11 @@ import { films, zillow } from '../data/site';
 import { reviews } from '../data/reviews';
 import kitchen from '../assets/photos/lauren-kitchen.jpg';
 import prairie from '../assets/photos/lauren-prairie.jpg';
-import phone from '../assets/photos/lauren-phone.jpg';
+import door from '../assets/photos/lauren-front-door.jpg';
 import twoStory from '../assets/photos/white-two-story.jpg';
 import porch from '../assets/photos/sold-front-porch.jpg';
 import split from '../assets/photos/sold-split-level.jpg';
 import balcony from '../assets/photos/balcony-flint-hills.jpg';
-import deck from '../assets/photos/deck-hot-tub.jpg';
 import fire from '../assets/photos/fire-table.jpg';
 const paths = [
   { href: '/fort-riley/', src: twoStory, alt: 'Two-story new-construction home against green hills', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
@@ -36,7 +35,7 @@ const paths = [
       <p class="lead">Whether you’re PCSing to Fort Riley, buying your first house, weighing a <span style="white-space:nowrap">K-State</span> property, or ready to sell—you get straight answers, calm execution, and a neighbor who actually knows these streets. Most of my business comes from past clients and the friends they send my way.</p>
       <div class="ctas"><a class="btn" href="#contact">Let’s talk</a><a class="btn ghost" href="#home-value">What’s my home worth?</a></div>
     </div>
-    <HeroMedia src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" loop={films.homeLoop} />
+    <HeroMedia src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" clip={films.homeHero} />
   </section>
   <Proof />
 
@@ -53,17 +52,20 @@ const paths = [
   </section>
 
   <section class="s sand">
-    <div class="wrap split">
+    <div class="wrap">
+      <div class="split top">
       <div class="rv-in">
         <p class="eyebrow">Fort Riley moves</p>
         <h2>I taught kindergarten on post for five years. I know what a PCS asks of a family.</h2>
-        <p class="lead" style="margin-top:22px">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives. That only works when the person holding the camera tells you the truth about the street, the basement, and the drive to your gate. When you can’t be in Kansas yet, I’ll attend the inspection in person if you’d like, and walk you through what turns up.</p>
-        <ol class="steps"><li><b>01</b>Orders &amp; a clear timeline</li><li><b>02</b>Live video tours</li><li><b>03</b>Offer &amp; inspection</li><li><b>04</b>Keys at closing</li></ol>
-        <Pull r={reviews.ashley} />
-        <p style="margin-top:28px"><a class="btn" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
-        <p class="soft" style="margin-top:14px;font-size:15px">Reassigned in a few years? You don’t have to rush a sale. I also own Lux Group Property Management, so we can lease and care for your home while you’re stationed elsewhere.</p>
+        <p style="margin-top:32px"><a class="btn" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
       </div>
-      <div class="media rv-in"><Photo src={deck} alt="Covered deck with a hot tub looking out over the Flint Hills" /></div>
+      <div class="rv-in">
+        <p class="lead">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives. That only works when the person holding the camera tells you the truth about the street, the basement, and the drive to your gate. When you can’t be in Kansas yet, I’ll attend the inspection in person if you’d like, and walk you through what turns up.</p>
+        <ol class="steps"><li><b>01</b>Orders &amp; a clear timeline</li><li><b>02</b>Live video tours</li><li><b>03</b>Offer &amp; inspection</li><li><b>04</b>Keys at closing</li></ol>
+        <p class="soft">Reassigned in a few years? You don’t have to rush a sale. I also own Lux Group Property Management, so we can lease and care for your home while you’re stationed elsewhere.</p>
+      </div>
+      </div>
+      <div class="rv-in" style="margin-top:64px"><Pull r={reviews.ashley} big /></div>
     </div>
   </section>
 
@@ -111,7 +113,7 @@ const paths = [
 
   <section class="s" id="contact">
     <div class="wrap contact-grid">
-      <div class="media rv-in"><Photo src={phone} alt="Lauren Farwell on the phone in a modern kitchen" sizes="(max-width:1000px) 100vw, 442px" /></div>
+      <div class="media rv-in"><Photo src={door} alt="Lauren Farwell holding open the front door of a home" sizes="(max-width:1000px) 100vw, 442px" /></div>
       <div class="rv-in">
         <TalkForm>
           <p class="eyebrow">Let’s talk</p>

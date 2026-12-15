@@ -12,42 +12,38 @@ const USED = 'Non New Constrction Houses Sold - Desktop';
 const PRO = 'From Lauren/Pro';
 const OUT = path.resolve(import.meta.dirname, '../src/assets/photos');
 
-// grade: listing photos get less saturation, warmer whites and lifted blacks to sit
-// next to the golden-hour portraits. The portraits themselves are left as delivered.
+// Lauren's professional photos (Pro, the LaurenF portraits, Kendall's) are used exactly as delivered: resized and
+// compressed only. Don't grade them. Listing photos were compared graded and ungraded one by one on 2026-12-15, and
+// only three kept the treatment (grade: less saturation, warmer whites), because their greens and concrete are harsh.
 const px = (x, y, w, h) => [x / 1400, y / 1050, w / 1400, h / 1050];   // measured on a 1400x1050 preview
 
 // tone: phone snapshots need more calming than the mini-session portraits, which already match.
 const tones = {
   snap: { saturation: 0.82, mul: [0.99, 0.965, 0.915], add: [8, 7, 5] },
   session: { saturation: 0.92, mul: [0.99, 0.98, 0.955], add: [5, 4, 3] },
-  // Professional family and ranch photos. The older ranch set has blue skies and green grass, so it gets warmed more.
-  family: { saturation: 0.9, mul: [0.99, 0.985, 0.96], add: [4, 3, 3] },
-  ranch: { saturation: 0.8, mul: [1.04, 1.0, 0.915], add: [8, 6, 5] },
 };
 
 const selects = [
   { out: 'lauren-prairie', src: `${PRO}/pro_lauren_prairie_golden_portrait.jpg` },
   { out: 'lauren-front-door', src: `${PRO}/pro_lauren_front_door_welcome.jpg` },
   { out: 'lauren-kitchen', src: 'Lauren Pictures/LaurenF_1.jpg' },
-  { out: 'lauren-phone', src: 'Lauren Pictures/LaurenF_3.jpg' },
   { out: 'kendall-heifer', src: 'From Lauren/kendall_heifer_bokeh.jpg' },
 
-  { out: 'white-two-story', src: `${NEW}/8/8. House1.jpeg`, grade: true },
-  { out: 'balcony-flint-hills', src: `${NEW}/2. Western Hills/2. House6.jpeg`, grade: true },
-  { out: 'fire-table', src: `${NEW}/2. Western Hills/2. House5.jpg`, grade: true },
-  { out: 'kitchen-western-hills', src: `${NEW}/2. Western Hills/2. House3.jpg`, grade: true },
-  { out: 'living-western-hills', src: `${NEW}/2. Western Hills/2. House13.jpg`, grade: true },
-  { out: 'bedroom-western-hills', src: `${NEW}/2. Western Hills/2. House7.jpg`, grade: true },
-  { out: 'deck-hot-tub', src: `${NEW}/3. Travers/3. House2.jpg`, grade: true },
-  { out: 'woodridge-exterior', src: `${NEW}/1. Woodwridge/1. House4.jpg`, grade: true },
-  { out: 'great-room-beams', src: `${NEW}/7/7. House5.jpg`, grade: true },
+  { out: 'white-two-story', src: `${NEW}/8/8. House1.jpeg` },
+  { out: 'balcony-flint-hills', src: `${NEW}/2. Western Hills/2. House6.jpeg` },
+  { out: 'fire-table', src: `${NEW}/2. Western Hills/2. House5.jpg` },
+  { out: 'kitchen-western-hills', src: `${NEW}/2. Western Hills/2. House3.jpg` },
+  { out: 'living-western-hills', src: `${NEW}/2. Western Hills/2. House13.jpg` },
+  { out: 'bedroom-western-hills', src: `${NEW}/2. Western Hills/2. House7.jpg` },
+  { out: 'woodridge-exterior', src: `${NEW}/1. Woodwridge/1. House4.jpg` },
+  { out: 'great-room-beams', src: `${NEW}/7/7. House5.jpg` },
 
-  { out: 'sold-split-level', src: `${USED}/UsedInventoryHouses_1.jpg`, grade: true },
-  { out: 'sold-brick-ranch', src: `${USED}/UsedInventoryHouses_2.jpg`, grade: true },
+  { out: 'sold-split-level', src: `${USED}/UsedInventoryHouses_1.jpg` },
+  { out: 'sold-brick-ranch', src: `${USED}/UsedInventoryHouses_2.jpg` },
   { out: 'sold-front-porch', src: `${USED}/UsedInventoryHouses_3.jpg`, grade: true },
   { out: 'sold-long-ranch', src: `${USED}/UsedInventoryHouses_4.jpg`, grade: true },
   { out: 'sold-blue-gray', src: `${USED}/UsedInventoryHouses_5.jpg`, grade: true },
-  { out: 'sold-craftsman', src: `${USED}/UsedInventoryHouses_6.jpg`, grade: true },
+  { out: 'sold-craftsman', src: `${USED}/UsedInventoryHouses_6.jpg` },
 
   // Lauren's own photos. crop and hide are [left, top, width, height] as fractions of the upright photo.
   // hide: house numbers, covered before anything else happens to the picture. from: clean wall to cover them with.
@@ -68,14 +64,14 @@ const selects = [
   { out: 'session-sitting', src: 'From Lauren/minisession_family_sitting.jpg', tone: 'session' },
   { out: 'session-red-dress', src: 'From Lauren/minisession_couple_red_dress.jpg', tone: 'session', crop: [0.11, 0.14, 0.78, 0.69] },
 
-  { out: 'family-sunflare', src: `${PRO}/pro_family_field_sunflare.jpg`, tone: 'family' },
-  { out: 'family-sunset-road', src: `${PRO}/pro_family_gravel_road_sunset.jpg`, tone: 'family' },
-  { out: 'family-walking', src: `${PRO}/pro_family_gravel_road_walking.jpg`, tone: 'family' },
-  { out: 'family-closeup', src: `${PRO}/pro_family_closeup_golden.jpg`, tone: 'family' },
+  { out: 'family-sunflare', src: `${PRO}/pro_family_field_sunflare.jpg` },
+  { out: 'family-sunset-road', src: `${PRO}/pro_family_gravel_road_sunset.jpg` },
+  { out: 'family-walking', src: `${PRO}/pro_family_gravel_road_walking.jpg` },
+  { out: 'family-closeup', src: `${PRO}/pro_family_closeup_golden.jpg` },
   // Cropped in on the cow whose ear tag reads "L&F AA", so the tag stays readable on the page.
-  { out: 'ranch-herd', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, tone: 'ranch', crop: [0.33, 0.27, 0.54, 0.54] },
-  { out: 'ranch-herd-tall', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, tone: 'ranch', crop: [0.345, 0.26, 0.31, 0.58] },
-  { out: 'ranch-prairie', src: `${PRO}/pro_older_feeding_cattle_prairie.jpg`, tone: 'ranch' },
+  { out: 'ranch-herd', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, crop: [0.33, 0.27, 0.54, 0.54] },
+  { out: 'ranch-herd-tall', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, crop: [0.345, 0.26, 0.31, 0.58] },
+  { out: 'ranch-prairie', src: `${PRO}/pro_older_feeding_cattle_prairie.jpg` },
 ];
 
 await mkdir(OUT, { recursive: true });

@@ -1,17 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Photo from '../components/Photo.astro';
+import Pull from '../components/Pull.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import NetlifyForm from '../components/NetlifyForm.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { contact, luxGroup, pcsGuide, zillow } from '../data/site';
 import { reviews } from '../data/reviews';
-import kitchen from '../assets/photos/lauren-kitchen.jpg';
-import deck from '../assets/photos/deck-hot-tub.jpg';
+import balcony from '../assets/photos/balcony-flint-hills.jpg';
 ---
 <Base title="Fort Riley PCS Home Buying | Lauren Farwell, KW One Legacy Partners" description="PCSing to Fort Riley? Tour on live video, get honest eyes on every house, and many close before their moving truck arrives, with a former Fort Riley teacher.">
-  <PageHero eyebrow="Fort Riley moves" title="Buying around Fort Riley before you ever get to Kansas." src={kitchen} alt="Lauren Farwell standing in a new kitchen" pos="50% 34%">
+  <PageHero eyebrow="Fort Riley moves" title="Buying around Fort Riley before you ever get to Kansas." src={balcony} alt="Wide balcony overlooking the Flint Hills at sunset" pos="22% 50%">
     <p class="lead">I taught kindergarten at Jefferson Elementary on Fort Riley for five years, so I know what a PCS timeline asks of a family. Nearly half my clients are military. Many tour with me on live video and close before their moving truck arrives—because I show you what listing photos leave out, attend the inspection in person if you’d like me there, and share real drive times to the gates from Manhattan, Junction City, Ogden, and Wamego. If new orders come later, Lux Group Property Management can lease and care for your home.</p>
     <div class="ctas"><a class="btn" href="/fort-riley/#pcs-guide">Get the PCS guide</a><a class="btn ghost" href={contact.sms}>Text me</a><a class="btn ghost" href={contact.tel}>Call</a></div>
   </PageHero>
@@ -29,9 +28,9 @@ import deck from '../assets/photos/deck-hot-tub.jpg';
   </section>
 
   <section class="s sand">
-    <div class="wrap split">
-      <div class="media rv-in"><Photo src={deck} alt="Covered deck with a hot tub looking out over the Flint Hills" /></div>
-      <dl class="rows rv-in">
+    <div class="wrap">
+      <div class="rv-in"><Pull r={reviews.ashley} big /></div>
+      <dl class="rows rv-in" style="margin-top:72px">
         <div><dt>Drive times</dt><dd>Ask me for real drive times to the gates from Manhattan, Junction City, Ogden, and Wamego. You’ll get the facts, and you decide where home is.</dd></div>
         <div><dt>VA loans</dt><dd>VA loans are an everyday part of my business here—including the appraisal standards and local lenders who close them smoothly. Ask me for recommendations.</dd></div>
         <div><dt>New orders</dt><dd>Reassigned in a few years? You don’t have to rush a sale. I also own <a class="link" href={luxGroup}>Lux Group Property Management</a>, so we can lease and care for your home while you’re stationed elsewhere.</dd></div>
@@ -42,7 +41,7 @@ import deck from '../assets/photos/deck-hot-tub.jpg';
   <section class="s">
     <div class="wrap">
       <div class="head rv-in"><div><p class="eyebrow">Military families and long-distance buyers</p><h2>They bought from far away, too.</h2></div><p>Every one of these is a full, unedited Zillow review. Read all 87 on <a class="link" href={zillow}>Zillow</a>.</p></div>
-      <div class="rv"><ReviewCard r={reviews.zac} /><ReviewCard r={reviews.lindsey} /><ReviewCard r={reviews.ashley} /></div>
+      <div class="rv two"><ReviewCard r={reviews.zac} /><ReviewCard r={reviews.lindsey} /></div>
     </div>
   </section>
 

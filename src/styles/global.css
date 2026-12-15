@@ -73,7 +73,7 @@ p{text-wrap:pretty}
 .hero-media{position:relative;overflow:hidden;background:var(--sand)}
 .hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%)}
 /* Slow push-in on desktop only: on phones it makes the page read as still loading. */
-@media (min-width:1001px){.hero-media:not([data-loop]) img{animation:pushin 22s ease-out forwards}}
+@media (min-width:1001px){.hero-media:not([data-clip]) img{animation:pushin 22s ease-out forwards}}
 @keyframes pushin{from{transform:scale(1)}to{transform:scale(1.09)}}
 .hero.inner{min-height:min(calc(88vh - 84px),740px)}
 .hero.inner h1{font-size:clamp(38px,4.3vw,60px)}
@@ -122,6 +122,9 @@ p{text-wrap:pretty}
 .pull{border-left:2px solid var(--blush);padding-left:22px}
 .pull blockquote{font-family:var(--serif);font-size:22px;line-height:1.4;font-style:italic}
 .pull .long{font-size:18px;line-height:1.55}
+.pull.big{border:0;padding:56px 0 0;border-top:1px solid rgba(31,27,23,.28)}
+.pull.big blockquote{font-size:clamp(23px,2.9vw,38px);line-height:1.34;font-style:normal;letter-spacing:-.01em}
+.pull.big figcaption{margin-top:24px;font-size:14px}
 .pull figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
 
 /* definition-style rows */

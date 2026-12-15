@@ -3,13 +3,13 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import TalkForm from '../components/TalkForm.astro';
 import { brokerage, contact } from '../data/site';
-import phone from '../assets/photos/lauren-phone.jpg';
+import door from '../assets/photos/lauren-front-door.jpg';
 ---
 <Base title="Contact Lauren Farwell, REALTOR® | KW One Legacy Partners, Manhattan, KS" description="Call, text or send a note about buying or selling around Manhattan, Fort Riley and the Flint Hills. I reply quickly, usually the same day.">
   <section class="s">
     <div class="wrap contact-grid" style="align-items:start">
       <div class="stack">
-        <div class="media"><Photo src={phone} alt="Lauren Farwell on the phone in a modern kitchen" sizes="(max-width:1000px) 100vw, 442px" eager /></div>
+        <div class="media"><Photo src={door} alt="Lauren Farwell holding open the front door of a home" sizes="(max-width:1000px) 100vw, 442px" eager /></div>
         <div>
           <h2 style="font-size:24px;line-height:1.2;margin-bottom:10px">Lauren Farwell, REALTOR®</h2>
           <p class="soft"><strong>{brokerage}</strong><br />2630 Farm Bureau Rd, Suite A<br />Manhattan, KS 66502</p>
