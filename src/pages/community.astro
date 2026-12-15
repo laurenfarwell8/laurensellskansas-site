@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Pull from '../components/Pull.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import { reviews } from '../data/reviews';
+import view from '../assets/photos/woodridge-view.jpg';
+---
+<Base title="Community | Lauren Farwell, KW One Legacy Partners, Manhattan, KS" description="The boards, committees and client get-togethers Lauren gives her time to around Manhattan, Fort Riley and the Flint Hills.">
+  <section class="s" style="padding-bottom:72px">
+    <div class="wrap split" style="align-items:end">
+      <div><p class="eyebrow">Community</p><h1 class="page-title">This isn’t a sales territory to me. It’s home.</h1></div>
+      <p class="lead">From Manhattan and Ogden to Junction City, Wamego and St. George, these are the places where I grew up, taught school, serve on local boards and raise my own kids. Manhattan’s best feature has always been its sense of community.</p>
+    </div>
+  </section>
+  <div class="wide-photo"><Photo src={view} alt="Rooftops and the Flint Hills beyond, seen from a deck under a big cloudy sky" sizes="100vw" widths={[480, 800, 1200, 1600, 2000]} eager /></div>
+
+  <section class="s">
+    <div class="wrap split top">
+      <div class="rv-in stack">
+        <p class="eyebrow" style="margin-bottom:-10px">Where I serve</p>
+        <h2>Manhattan, Fort Riley and the Flint Hills: lived in, not just listed.</h2>
+        <p class="lead">I support many local charities and organizations, with time as well as money.</p>
+        <Pull r={reviews.courtneyCommunity} />
+      </div>
+      <dl class="rows rv-in one">
+        <div><dt>Wonder Workshop Children’s Museum</dt><dd>Four years as board president.</dd></div>
+        <div><dt>Flint Hills Association of REALTORS®</dt><dd>Member, Community Outreach Committee.</dd></div>
+        <div><dt>Riley County Grade School PTO</dt><dd>Member. My husband Eric teaches 6th grade there.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="s sand">
+    <div class="wrap split">
+      <div class="rv-in stack">
+        <p class="eyebrow" style="margin-bottom:-10px">Client appreciation</p>
+        <h2>Closing day isn’t the last time you’ll see me.</h2>
+        <p class="lead">I host get-togethers for the people I’ve worked with, because the relationships are what I’m proudest of.</p>
+      </div>
+      <ul class="events rv-in"><li>Trivia nights</li><li>Mini photo sessions</li><li>A pumpkin patch day</li></ul>
+    </div>
+  </section>
+  <ClosingCta />
+</Base>
+<style>.wide-photo :global(img){width:100%;height:min(62vh,620px);object-fit:cover;object-position:50% 60%}.one>div{grid-template-columns:1fr;gap:6px}.events{list-style:none;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.2}.events li{padding:22px 0;border-top:1px solid rgba(31,27,23,.28)}.events li:last-child{border-bottom:1px solid rgba(31,27,23,.28)}</style>

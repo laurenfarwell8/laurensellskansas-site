@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroMedia from '../components/HeroMedia.astro';
+import Proof from '../components/Proof.astro';
+import Photo from '../components/Photo.astro';
+import Pull from '../components/Pull.astro';
+import HomeValueForm from '../components/HomeValueForm.astro';
+import SoldStrip from '../components/SoldStrip.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import Ranch from '../components/Ranch.astro';
+import TalkForm from '../components/TalkForm.astro';
+import { films, zillow } from '../data/site';
+import { reviews } from '../data/reviews';
+import prairie from '../assets/photos/lauren-prairie.jpg';
+import family from '../assets/photos/lauren-family.jpg';
+import phone from '../assets/photos/lauren-phone.jpg';
+import twoStory from '../assets/photos/white-two-story.jpg';
+import porch from '../assets/photos/sold-front-porch.jpg';
+import split from '../assets/photos/sold-split-level.jpg';
+import balcony from '../assets/photos/balcony-flint-hills.jpg';
+import deck from '../assets/photos/deck-hot-tub.jpg';
+import fire from '../assets/photos/fire-table.jpg';
+const paths = [
+  { href: '/fort-riley/', src: twoStory, alt: 'Two-story new-construction home against green hills', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
+  { href: '/k-state/', src: porch, alt: 'Two-story home with a covered front porch', h: 'K-State families', p: 'Compare buying near campus against four years of rent, with property management ready after graduation.', go: 'K-STATE' },
+  { href: '/first-time-buyers/', src: split, alt: 'Split-level home with a two-car garage', h: 'Your first home', p: 'Plain-English steps, real monthly numbers and zero rushing, from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
+  { href: '/sell/', src: balcony, alt: 'Wide balcony overlooking the Flint Hills at sunset', h: 'Selling your home', p: 'Priced from real local sales, professionally photographed, and managed calmly from listing day to closing.', go: 'SELL' },
+];
+---
+<Base title="Lauren Farwell, REALTOR® | Manhattan, KS & Fort Riley" description="Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews.">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Manhattan · Fort Riley · Junction City · Flint Hills, KS</p>
+      <h1>Born in Manhattan. Taught at Fort Riley. Now I help families <em>move here.</em></h1>
+      <p class="lead">Most of my business comes from past clients and the friends they send my way. Those relationships are what I’m proudest of.</p>
+      <div class="ctas"><a class="btn" href="#contact">Let’s talk</a><a class="btn ghost" href="#home-value">What’s my home worth?</a></div>
+    </div>
+    <HeroMedia src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" loop={films.homeLoop} />
+  </section>
+  <Proof />
+
+  <section class="s">
+    <div class="wrap">
+      <div class="head rv-in">
+        <div><p class="eyebrow">Start where you are</p><h2>Four common moves. One straight plan.</h2></div>
+        <p>Every move around here comes with its own clock and its own math. Pick the one that fits you, and I’ll show you how I handle it.</p>
+      </div>
+      <div class="paths">
+        {paths.map((x) => <a class="path rv-in" href={x.href}><div class="ph"><Photo src={x.src} alt={x.alt} widths={[400, 640, 900]} sizes="(max-width:640px) 125vw, (max-width:1000px) 70vw, 430px" /></div><h3>{x.h}</h3><p>{x.p}</p><span class="go">{x.go} <span aria-hidden="true">→</span></span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="s sand">
+    <div class="wrap split">
+      <div class="rv-in">
+        <p class="eyebrow">Fort Riley moves</p>
+        <h2>I taught kindergarten on post for five years. I know what a PCS asks of a family.</h2>
+        <p class="lead" style="margin-top:22px">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives. That only works when the person holding the camera tells you the truth about the street, the basement and the drive to your gate. I’ll be at the inspection if you want me there.</p>
+        <ol class="steps"><li><b>01</b>Orders &amp; a clear timeline</li><li><b>02</b>Live video tours</li><li><b>03</b>Offer &amp; inspection</li><li><b>04</b>Keys at closing</li></ol>
+        <Pull r={reviews.anmol} />
+        <p style="margin-top:28px"><a class="link" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
+        <p class="soft" style="margin-top:14px;font-size:15px">Reassigned in a few years? You don’t have to rush a sale. I also own Lux Group Property Management, so we can lease and care for your home while you’re stationed elsewhere.</p>
+      </div>
+      <div class="media rv-in"><Photo src={deck} alt="Covered deck with a hot tub looking out over the Flint Hills" /></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap split top">
+      <div class="rv-in">
+        <p class="eyebrow">Selling</p>
+        <h2>Priced from real sales. Shown like it matters. Handled without the drama.</h2>
+        <ul class="dash">
+          <li>Pricing built from your street, not an online estimate</li>
+          <li>Professional photography on every listing, and video when it helps your home</li>
+          <li>Staging and repair advice before you list</li>
+          <li>Problems handled behind the scenes, so you get solutions, not stress</li>
+          <li>Updates by text or call at every step</li>
+        </ul>
+        <a class="link" href="/sell/#film">For a sense of what’s possible: the film for LATITUDE THIRTY NINE°, a Manhattan condo building I represent <span aria-hidden="true">→</span></a>
+        <div class="media" style="margin-top:36px"><Photo src={fire} alt="Outdoor fire table beside a stone wall and water feature" /></div>
+      </div>
+      <HomeValueForm />
+    </div>
+  </section>
+
+  <SoldStrip />
+
+  <section class="s ruled">
+    <div class="wrap">
+      <div class="head rv-in"><div><p class="eyebrow">Reviews</p><h2>87 Zillow reviews. Every single one is five stars.</h2></div><p>First-time buyers, sellers and military families, some of whom didn’t step inside their house until after closing.</p></div>
+      <div class="rv"><ReviewCard r={reviews.december} /><ReviewCard r={reviews.lindsay} /><ReviewCard r={reviews.courtney} /></div>
+      <p class="zline">Read all 87 on <a class="link" href={zillow}>Zillow</a></p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="grid">
+      <Photo src={family} alt="Lauren Farwell with her family in a prairie field at sunset" sizes="(max-width:1000px) 100vw, 58vw" />
+      <div class="txt rv-in">
+        <p class="eyebrow" style="margin-top:0">Meet Lauren</p>
+        <h2>I didn’t move here to sell real estate. I grew up here.</h2>
+        <p>K-State grad, Master of Education from Baker University, and five years teaching kindergarten at Jefferson Elementary on Fort Riley. Licensed since 2015, and four years as board president of Wonder Workshop Children’s Museum.</p>
+        <p>Home is L&amp;F Angus Acres, our cattle ranch in northern Riley County, with my husband Eric, a 6th grade teacher, our kids Easton, Kendall and Lucas, and our dogs, Raven and Bailey.</p>
+        <a class="btn light" href="/about/">More about Lauren</a>
+      </div>
+    </div>
+  </section>
+  <Ranch />
+
+  <section class="s" id="contact">
+    <div class="wrap contact-grid">
+      <div class="media rv-in"><Photo src={phone} alt="Lauren Farwell on the phone in a modern kitchen" sizes="(max-width:1000px) 100vw, 442px" /></div>
+      <div class="rv-in">
+        <TalkForm>
+          <p class="eyebrow">Let’s talk</p>
+          <h2 style="margin-bottom:10px">Six days out or six months out, let’s talk.</h2>
+          <p class="soft">Send a quick note and tell me whether you’d like a text or a call. You’ll hear back from me the same day.</p>
+        </TalkForm>
+      </div>
+    </div>
+  </section>
+</Base>
