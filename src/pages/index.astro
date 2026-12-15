@@ -161,7 +161,7 @@ const sold = [
 .spill{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;object-position:0 30%;filter:blur(36px);z-index:-1}
 .opening :global(.hero-media){width:74vw;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);--pos:50% 27%}
 .opening:after{background:linear-gradient(90deg,rgba(20,18,16,.93),rgba(20,18,16,.8) 34%,rgba(20,18,16,.12) 62%,rgba(20,18,16,.2)),linear-gradient(rgba(20,18,16,.7),transparent 20%,transparent 70%,var(--bg))}
-.opening h1{font-size:clamp(64px,4.75vw,88px);line-height:1;letter-spacing:-.04em}
+.opening h1{font-size:clamp(48px,4.75vw,88px);line-height:1;letter-spacing:-.04em}
 .opening h1 span{display:block}
 .opening .hero-copy{width:min(58vw,calc(var(--edge) + 960px));padding-right:0}
 .opening .lead{color:var(--text);max-width:31em}
@@ -234,6 +234,7 @@ const sold = [
 .talk>:global(picture img){width:100%;height:100%;min-height:900px;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
 .talk .txt{padding:100px 56px 120px var(--edge)}
 
+@media (min-width:1001px) and (max-width:1300px){.opening .lead{font-size:18px;max-width:43vw}}
 @media (max-width:1000px){
   .opening{min-height:0;padding-bottom:40px}
   .opening :global(.hero-media){width:100%;height:72vh;height:72svh;-webkit-mask-image:linear-gradient(#000 40%,rgba(0,0,0,.3) 70%,transparent 96%);mask-image:linear-gradient(#000 40%,rgba(0,0,0,.3) 70%,transparent 96%);--pos:50% 30%}
