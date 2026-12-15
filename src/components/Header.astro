@@ -1,12 +1,14 @@
 ---
 import Brand from './Brand.astro';
 import { aboutLinks, buyLinks, contact } from '../data/site';
+interface Props { over?: boolean }
+const { over = false } = Astro.props;
 const path = Astro.url.pathname;
 const cur = (href: string) => (path === href ? 'page' : undefined);
 ---
-<header class="site-head">
+<header class:list={['site-head', { over }]}>
   <div class="wrap nav">
-    <a class="brand" href="/"><Brand /></a>
+    <a class="brand" href="/"><Brand over={over} /></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="menu">
@@ -31,6 +33,7 @@ const cur = (href: string) => (path === href ? 'page' : undefined);
   </div>
 </header>
 <script>
+  const head = document.querySelector<HTMLElement>('.site-head')!;
   const burger = document.querySelector<HTMLButtonElement>('.burger')!;
   const nav = document.getElementById('site-nav')!;
   const subs = [...document.querySelectorAll<HTMLElement>('.has-sub')];
@@ -38,10 +41,14 @@ const cur = (href: string) => (path === href ? 'page' : undefined);
     li.classList.toggle('open', open);
     li.querySelector('button')!.setAttribute('aria-expanded', String(open));
   };
+  const solid = () => head.classList.toggle('solid', scrollY > 24 || nav.classList.contains('open'));
+  addEventListener('scroll', solid, { passive: true });
   const setNav = (open: boolean) => {
     nav.classList.toggle('open', open);
+    solid();
     burger.setAttribute('aria-expanded', String(open));
   };
+  solid();
   burger.addEventListener('click', () => setNav(!nav.classList.contains('open')));
   for (const li of subs) {
     li.querySelector('button')!.addEventListener('click', () => {
