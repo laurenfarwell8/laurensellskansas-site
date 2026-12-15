@@ -1,4 +1,25 @@
 ---
-import Thanks from '../../components/Thanks.astro';
+import Base from '../../layouts/Base.astro';
+import { brokerage, contact, pcsGuide } from '../../data/site';
 ---
-<Thanks title="You’re on the PCS guide list | Lauren Farwell, KW One Legacy Partners" heading="You’re on the list.">I’ll email the Fort Riley PCS guide as soon as it’s ready. If you already have orders, don’t wait for it. Text me and we’ll get started.</Thanks>
+<Base title="Your Fort Riley PCS guide | Lauren Farwell, KW One Legacy Partners" description="Download the Fort Riley PCS Home-Buying Guide." noindex>
+  <section class="s" style="min-height:56vh">
+    <div class="wrap stack">
+      <h1 class="page-title" style="max-width:15em">Here’s your guide.</h1>
+      <p><a class="btn big" id="guide" href={pcsGuide} download>Download the PDF</a></p>
+      <p class="lead">If you already have orders, text me at <a class="link" href={contact.sms}>{contact.phone}</a> and we’ll start your timeline.</p>
+      <p class="byline">Lauren Farwell, REALTOR® · {brokerage}</p>
+    </div>
+  </section>
+</Base>
+<script>
+  // Start the download once. Coming back to this page later doesn't repeat it; the button always works.
+  addEventListener('load', () => {
+    try {
+      if (sessionStorage.getItem('pcs-guide')) return;
+      sessionStorage.setItem('pcs-guide', '1');
+    } catch {}
+    document.getElementById('guide')!.click();
+  });
+</script>
+<style>.big{font-size:19px;padding:20px 40px}</style>
