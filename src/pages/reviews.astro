@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ReviewCard from '../components/ReviewCard.astro';
+import Closings from '../components/Closings.astro';
 import Star from '../components/Star.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { zillow } from '../data/site';
@@ -29,6 +30,8 @@ const stories = [
       </div>
     </div>
   </section>
+
+  <div class="wrap" style="padding-bottom:80px"><Closings show={['tan', 'dogs', 'long', 'sign']} /></div>
 
   <section class="s ruled">
     <div class="wrap">

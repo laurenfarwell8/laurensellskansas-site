@@ -17,5 +17,6 @@ const homes = [
     <div class="strip">
       {homes.map((h) => <figure class="shot rv-in"><Photo src={h.src} alt={h.alt} widths={[320, 480, 640]} sizes="(max-width:1000px) 50vw, 284px" /><figcaption>{h.cap}</figcaption></figure>)}
     </div>
+    <slot />
   </div>
 </section>

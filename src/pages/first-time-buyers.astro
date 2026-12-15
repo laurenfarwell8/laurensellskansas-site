@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 import PageHero from '../components/PageHero.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import ConsultForm from '../components/ConsultForm.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { contact, searchHomes } from '../data/site';
 import { reviews } from '../data/reviews';
+import covered from '../assets/photos/closing-covered-porch.jpg';
 import split from '../assets/photos/sold-split-level.jpg';
 const words = [
   ['Pre-approval', 'A lender’s letter saying how much they expect to lend you. It’s the first step, because sellers want to see it with your offer.'],
@@ -57,6 +59,7 @@ const words = [
         <h2>Ask the question you think is too basic.</h2>
         <p class="lead">It isn’t. Send it over and you’ll hear back the same day.</p>
         <p><a class="link" href={searchHomes} target="_blank" rel="noopener">Search homes for sale now</a></p>
+        <figure class="shot closings" style="margin-top:36px"><Photo src={covered} alt="Two clients holding a #SoldWithLauren key under a covered front porch" /><figcaption>#SoldWithLauren</figcaption></figure>
       </div>
       <ConsultForm name="first-time-buyer" subject="Website: first-time buyer" heading="Start with a question" intro="You don’t need a lender, a budget or a plan yet." note="What you’re wondering about."
         whenLabel="When might you buy?" whenOptions={['Just curious', 'In the next 3 months', '3–6 months', '6–12 months', 'More than a year out']} />

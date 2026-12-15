@@ -5,6 +5,7 @@ import Proof from '../components/Proof.astro';
 import Photo from '../components/Photo.astro';
 import Pull from '../components/Pull.astro';
 import HomeValueForm from '../components/HomeValueForm.astro';
+import Closings from '../components/Closings.astro';
 import SoldStrip from '../components/SoldStrip.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import Ranch from '../components/Ranch.astro';
@@ -85,7 +86,7 @@ const paths = [
     </div>
   </section>
 
-  <SoldStrip />
+  <SoldStrip><Closings show={['dogs', 'sign', 'covered', 'long']} /></SoldStrip>
 
   <section class="s ruled">
     <div class="wrap">

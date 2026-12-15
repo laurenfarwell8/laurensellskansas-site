@@ -1,0 +1,14 @@
+---
+// Photos side by side at one height, uncropped. On phones, wide ones fill the row and tall ones pair up.
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+interface Props { photos: { src: ImageMetadata; alt: string; cap?: string }[] }
+const { photos } = Astro.props;
+const total = photos.reduce((n, p) => n + p.src.width / p.src.height, 0);
+---
+<div class="prow">
+  {photos.map(({ src, alt, cap }) => {
+    const ar = src.width / src.height;
+    return <figure class:list={['shot', 'rv-in', { tall: ar < 1 }]} style={`--ar:${ar.toFixed(3)}`}><Photo src={src} alt={alt} widths={[400, 640, 900, 1200]} sizes={`(max-width:640px) ${ar < 1 ? 50 : 100}vw, (max-width:1240px) ${Math.ceil((ar / total) * 100)}vw, ${Math.ceil((ar / total) * 1176)}px`} />{cap && <figcaption>{cap}</figcaption>}</figure>;
+  })}
+</div>

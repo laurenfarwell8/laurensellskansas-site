@@ -4,11 +4,15 @@ import Photo from '../components/Photo.astro';
 import Film from '../components/Film.astro';
 import Proof from '../components/Proof.astro';
 import Ranch from '../components/Ranch.astro';
+import PhotoRow from '../components/PhotoRow.astro';
 import Pull from '../components/Pull.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { films } from '../data/site';
 import { reviews } from '../data/reviews';
 import family from '../assets/photos/lauren-family.jpg';
+import trivia from '../assets/photos/event-trivia-table.jpg';
+import sitting from '../assets/photos/session-sitting.jpg';
+import redDress from '../assets/photos/session-red-dress.jpg';
 import prairie from '../assets/photos/lauren-prairie.jpg';
 import kendall from '../assets/photos/kendall-heifer.jpg';
 ---
@@ -40,6 +44,14 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
       </div>
     </div>
   </section>
+
+  <div class="wrap" style="padding-bottom:110px">
+    <PhotoRow photos={[
+      { src: sitting, alt: 'A client family of six sitting together in the grass', cap: 'Client photo sessions' },
+      { src: redDress, alt: 'Two clients hugging at sunset, one in a red dress' },
+      { src: trivia, alt: 'Lauren with four clients around an outdoor table at a trivia get-together', cap: 'Client trivia' },
+    ]} />
+  </div>
 
   <section class="s sand">
     <div class="wrap split">

@@ -1,9 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import PhotoRow from '../components/PhotoRow.astro';
 import Pull from '../components/Pull.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { reviews } from '../data/reviews';
+import table from '../assets/photos/event-trivia-table.jpg';
+import three from '../assets/photos/event-trivia-three.jpg';
+import blue from '../assets/photos/session-blue.jpg';
+import lab from '../assets/photos/session-girl-lab.jpg';
+import walking from '../assets/photos/session-walking.jpg';
+import sunlight from '../assets/photos/session-sunlight.jpg';
+import boy from '../assets/photos/session-parents-boy.jpg';
+import toddler from '../assets/photos/session-parents-toddler.jpg';
 import view from '../assets/photos/woodridge-view.jpg';
 ---
 <Base title="Community | Lauren Farwell, KW One Legacy Partners, Manhattan, KS" description="The boards, committees and client get-togethers Lauren gives her time to around Manhattan, Fort Riley and the Flint Hills.">
@@ -40,7 +49,23 @@ import view from '../assets/photos/woodridge-view.jpg';
       </div>
       <ul class="events rv-in"><li>Trivia nights</li><li>Mini photo sessions</li><li>A pumpkin patch day</li></ul>
     </div>
+    <div class="wrap events-photos">
+      <PhotoRow photos={[
+        { src: table, alt: 'Lauren with four clients around an outdoor table at a trivia get-together', cap: 'Client trivia' },
+        { src: three, alt: 'Lauren and two clients smiling together at a trivia get-together' },
+      ]} />
+      <PhotoRow photos={[
+        { src: blue, alt: 'A client family of four dressed in blue and white beside a green hedge', cap: 'Mini photo sessions' },
+        { src: lab, alt: 'A girl with a red bow sitting in the grass beside a yellow lab' },
+        { src: walking, alt: 'A client family of five walking hand in hand across the grass' },
+      ]} />
+      <PhotoRow photos={[
+        { src: boy, alt: 'Two parents smiling at their son' },
+        { src: sunlight, alt: 'A client family of four standing together in evening light' },
+        { src: toddler, alt: 'Two parents holding their toddler between them' },
+      ]} />
+    </div>
   </section>
   <ClosingCta />
 </Base>
-<style>.wide-photo :global(img){width:100%;height:min(62vh,620px);object-fit:cover;object-position:50% 60%}.one>div{grid-template-columns:1fr;gap:6px}.events{list-style:none;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.2}.events li{padding:22px 0;border-top:1px solid rgba(31,27,23,.28)}.events li:last-child{border-bottom:1px solid rgba(31,27,23,.28)}</style>
+<style>.events-photos{margin-top:72px;display:grid;gap:14px}@media (max-width:640px){.events-photos{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.events-photos :global(.prow){display:contents}.events-photos :global(.tall){grid-column:auto;aspect-ratio:3/4}}.wide-photo :global(img){width:100%;height:min(62vh,620px);object-fit:cover;object-position:50% 60%}.one>div{grid-template-columns:1fr;gap:6px}.events{list-style:none;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.2}.events li{padding:22px 0;border-top:1px solid rgba(31,27,23,.28)}.events li:last-child{border-bottom:1px solid rgba(31,27,23,.28)}</style>
