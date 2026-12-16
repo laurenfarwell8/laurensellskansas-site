@@ -26,7 +26,7 @@ const paths = [
 ];
 const album = [closings.dogs, closings.sign, closings.covered, closings.long];
 ---
-<Base title="Lauren Farwell, REALTOR® | Manhattan, KS & Fort Riley" description="Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews." over>
+<Base title="Lauren Farwell, REALTOR® | Keller Williams One Legacy Partners, Manhattan & Fort Riley, KS" description="Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews." over>
   <Opening src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" clip={films.homeHero}>
       <p class="eyebrow">Manhattan · Fort Riley · <span class="keep">Junction City ·</span> <span class="keep">Flint Hills, KS</span></p>
       <h1 class="lines"><span>Manhattan native.</span> <span>Former Fort <span class="keep">Riley teacher.</span></span> <span><span class="keep">500+ homes</span> across <span class="keep">the Flint Hills.</span></span></h1>
@@ -112,7 +112,7 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
         <p class="soft">First-time buyers, sellers, and military families—some of whom didn’t step inside their house until after closing.</p>
         <p class="zline"><a class="link" href={zillow}>Read all 87 on Zillow</a></p>
       </div>
-      <div class="rv-in"><Featured list={[reviews.dakota, reviews.lindsey, reviews.josh]} /></div>
+      <div class="rv-in"><Featured list={[reviews.dakota, reviews.monique, reviews.josh]} /></div>
     </div>
   </section>
 
@@ -121,7 +121,7 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
       <div class="rv-in say">
         <p class="eyebrow">Recently sold</p>
         <h2>500+ homes across the Flint Hills. Here are a few recent ones.</h2>
-        <p class="lead">Starter homes, family resales, and new builds from Manhattan to Junction City.</p>
+        <p class="lead">Starter homes, resales, and new builds from Manhattan to Junction City.</p>
       </div>
       <div class="people">
         {album.map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[400, 640, 900, 1200]} sizes="(max-width:1000px) 100vw, 700px" /><figcaption>{x.cap}</figcaption></figure>)}
@@ -184,7 +184,7 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
 .frame>figure{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
 .frame>figure.on{opacity:1}
 .frame :global(img){width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
-.frame figcaption{position:absolute;inset:auto 0 0;padding:70px 24px 20px;background:linear-gradient(transparent,rgba(20,18,16,.78));color:#F4EFE6;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.35}
+.frame figcaption{position:absolute;inset:auto 0 0;padding:80px 24px 20px;background:linear-gradient(transparent,rgba(20,18,16,.8) 62%,rgba(20,18,16,.88));color:#F4EFE6;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.35}
 .frame :global(picture){display:block;height:100%}
 .own{display:none}
 .list a{display:block;text-decoration:none;padding:34px 0 36px;border-top:1px solid var(--line)}
@@ -200,7 +200,7 @@ const album = [closings.dogs, closings.sign, closings.covered, closings.long];
 .lead-in>:last-child{padding-top:44px}
 .post .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px}
 .post .steps li{font-size:19px;font-weight:600;padding-right:20px}
-.post .steps b{font-size:clamp(44px,5vw,72px);font-weight:400;line-height:1.1;margin-bottom:8px;color:var(--rust)}
+.post .steps b{font-size:clamp(44px,5vw,72px);font-weight:400;line-height:1.1;margin-bottom:8px;color:var(--rust-text)}
 .said{margin-top:110px}
 
 /* selling */

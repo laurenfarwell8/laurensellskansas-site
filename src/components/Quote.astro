@@ -4,18 +4,10 @@
 import type { Review } from '../data/reviews';
 interface Props { r: Review }
 const { r } = Astro.props;
-const long = r.quote.length > 240;
+const long = r.quote.length > 300;
 ---
 <blockquote class:list={[{ long }]}><p>“{r.quote}”</p></blockquote>
 {long && <button class="more" type="button" aria-expanded="false" aria-label={`Read more of the review from ${r.who}`}>Read more</button>}
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.more').forEach((b) => b.addEventListener('click', () => {
-    const open = b.getAttribute('aria-expanded') !== 'true';
-    const fig = b.closest('figure')!;
-    fig.classList.toggle('open', open);
-    b.setAttribute('aria-expanded', String(open));
-    b.setAttribute('aria-label', b.getAttribute('aria-label')!.replace(/^Read (more|less)/, open ? 'Read less' : 'Read more'));
-    b.textContent = open ? 'Read less' : 'Read more';
-    if (!open && fig.getBoundingClientRect().top < 90) fig.scrollIntoView({ block: 'start' });
-  }));
+  import '../scripts/read-more';
 </script>

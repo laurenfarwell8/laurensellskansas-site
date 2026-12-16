@@ -41,14 +41,14 @@ const words = [
   <section class="s sand">
     <div class="wrap">
       <div class="head rv-in"><div><p class="eyebrow">The translation</p><h2>Words you’ll hear, in plain English.</h2></div></div>
-      <dl class="rows rv-in">{words.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      <dl class="rows words rv-in">{words.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </div>
   </section>
 
   <section class="s dark voices">
     <div class="wrap">
       <div class="rv-in"><p class="eyebrow">From first-time buyers</p><h2>What it felt like.</h2></div>
-      <div class="rv-in"><Featured list={[reviews.dakota, reviews.chelsey]} /></div>
+      <div class="rv-in"><Featured list={[reviews.blake, reviews.chelsey]} /></div>
     </div>
   </section>
 
@@ -65,3 +65,10 @@ const words = [
     </div>
   </section>
 </Base>
+<style>
+/* room for the longest term, "Specials (special assessments)", on one line */
+.words dt{white-space:nowrap}
+.words>div{grid-template-columns:minmax(390px,.8fr) minmax(0,1.6fr)}
+@media (max-width:1000px){.words>div{grid-template-columns:320px minmax(0,1fr);gap:24px}.words dt{font-size:22px}}
+@media (max-width:640px){.words>div{grid-template-columns:minmax(0,1fr);gap:8px}.words dt{font-size:clamp(17px,5.9vw,24px)}}
+</style>

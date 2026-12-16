@@ -1,6 +1,7 @@
 // Full Zillow reviews, word for word from LF-SITE-COPY-revised.md. The only change is a space
 // added where two sentences ran together. Don't trim or reword them: the Fort Riley and
-// Reviews pages say they are full and unedited.
+// Reviews pages say they are full and unedited. Left out on purpose: Lindsey B. (fair housing wording) and
+// James O. (a 24-hour sale). Each page has its own set; Home and the inner pages don't repeat each other.
 export interface Review { quote: string; who: string }
 
 export const reviews = {
@@ -11,10 +12,6 @@ export const reviews = {
   dakota: {
     who: 'Dakota M.',
     quote: "We cannot say enough good things about our experience working with Lauren! As first time homebuyers, we went into the process not knowing a whole lot about what to expect, but she made everything feel so easy, stress free, and genuinely fun. She was always responsive, knowledgeable, helpful, and made sure we understood everything along the way. It was clear that she truly had our best interests at heart. We couldn’t have asked for a better person to walk through this experience with. We had the absolute best time working with her, and honestly, we feel like we walked away with more than just a new home — we gained a friend along the way. We would recommend her a thousand times over to anyone looking to buy or sell a home!",
-  },
-  lindsey: {
-    who: 'Lindsey B.',
-    quote: "If you’re in the market for a realtor, don’t hesitate to choose Lauren Farwell! Lauren helped us buy a house ahead of a move, while we were still living out of state. Lauren provided detailed video tours, helpful area information, inspection scheduling, repair coordination and every other thing we needed to find a solid house in a family friendly community during a competitive season. Lauren is a prompt, clear communicator. She is knowledgeable, patient with questions, generous with her time, highly professional, and enjoyable to work with. We are so thankful for her help in making the entire home-buying process easy.",
   },
   josh: {
     who: 'Josh E.',

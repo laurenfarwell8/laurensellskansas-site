@@ -7,27 +7,36 @@ import door from '../assets/photos/lauren-front-door.jpg';
 ---
 <Base title="Contact Lauren Farwell, REALTOR® | KW One Legacy Partners, Manhattan, KS" description="Call, text or send a note about buying or selling around Manhattan, Fort Riley and the Flint Hills. I reply quickly, usually the same day.">
   <section class="talk form-first">
-    <Photo src={door} alt="Lauren Farwell holding open the front door of a home" sizes="(max-width:1000px) 100vw, 46vw" eager />
+    <Photo src={door} alt="Lauren Farwell holding open the front door of a home" sizes="(max-width:1000px) 100vw, 46vw" widths={[480, 640, 900, 1200, 1600, 2000]} eager />
     <div class="txt">
-      <TalkForm timeline>
-        <p class="eyebrow">Contact</p>
-        <h1 class="page-title" style="margin-bottom:22px">No script. No pressure. Tell me what you’re planning.</h1>
-        <p class="lead" style="margin-bottom:22px">Whether you just got orders to Fort Riley, are thinking about your first home, or want an honest ballpark on what your house could sell for next year—call, text, or send a note below. I reply quickly, usually the same day.</p>
-        <div class="ctas" style="margin-bottom:26px"><a class="btn" href={contact.tel}>Call {contact.phone}</a><a class="btn ghost" href={contact.sms}>Text me</a></div>
-      </TalkForm>
-      <div class="office">
-        <h2>Lauren Farwell, REALTOR®</h2>
-        <p class="soft"><strong>{brokerage}</strong><br />2630 Farm Bureau Rd, Suite A<br />Manhattan, KS 66502</p>
-        <p class="social"><a class="link" href={contact.facebook}>Facebook</a><a class="link" href={contact.instagram}>Instagram</a></p>
-      </div>
+      <p class="eyebrow">Contact</p>
+      <h1 class="page-title" style="margin-bottom:22px">No script. No pressure. Tell me what you’re planning.</h1>
+      <p class="lead" style="margin-bottom:22px">Whether you just got orders to Fort Riley, are thinking about your first home, or want an honest ballpark on what your house could sell for next year—call, text, or send a note below. I reply quickly, usually the same day.</p>
+      <div class="ctas" style="margin-bottom:26px"><a class="btn" href={contact.tel}>Call {contact.phone}</a><a class="btn ghost" href={contact.sms}>Text me</a></div>
+    </div>
+    <div class="fill"><TalkForm timeline /></div>
+    <div class="office">
+      <h2>Lauren Farwell, REALTOR®</h2>
+      <p class="soft"><strong>{brokerage}</strong><br />2630 Farm Bureau Rd, Suite A<br />Manhattan, KS 66502</p>
+      <p class="social"><a class="link" href={contact.facebook}>Facebook</a> <span class="dot" aria-hidden="true">·</span> <a class="link" href={contact.instagram}>Instagram</a></p>
     </div>
   </section>
 </Base>
 <style>
-.talk{border-top:0}
-.txt{padding-top:72px}
-.office{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+/* Words beside the photo, then the form with the office details beside it. */
+.talk{border-top:0;grid-template-rows:auto auto}
+.txt{padding-top:72px;padding-bottom:72px;align-self:center}
+.talk>:global(picture){min-height:620px}
+.fill{order:3;padding:0 72px 112px var(--edge)}
+.office{order:4;align-self:start;margin:28px var(--edge) 0 0;padding:36px 40px;background:var(--sand);border-radius:var(--r)}
 .office h2{font-size:24px;line-height:1.2;margin-bottom:10px}
-.social{margin-top:14px;display:flex;gap:22px}
-@media (max-width:1000px){.txt{padding-top:40px}}
+.social{margin-top:14px}
+@media (max-width:1000px){
+  .txt{padding-top:40px;padding-bottom:0;align-self:auto}
+  .talk>:global(picture){min-height:0}
+  .talk.form-first>:global(picture){order:5}
+  .fill{padding:0 var(--pad) 48px}
+  .office{align-self:stretch;margin:0 var(--pad) 64px}
+}
+@media (max-width:640px){.office{padding:28px 24px}.office h2{font-size:22px}}
 </style>

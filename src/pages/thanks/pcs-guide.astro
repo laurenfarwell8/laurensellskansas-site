@@ -13,12 +13,10 @@ import { brokerage, contact, pcsGuide } from '../../data/site';
   </section>
 </Base>
 <script>
-  // Start the download once. Coming back to this page later doesn't repeat it; the button always works.
+  // Start the download on arrival. Reloading the page or coming back to it doesn't repeat it; the button always works.
   addEventListener('load', () => {
-    try {
-      if (sessionStorage.getItem('pcs-guide')) return;
-      sessionStorage.setItem('pcs-guide', '1');
-    } catch {}
+    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    if (visit && visit.type !== 'navigate') return;
     document.getElementById('guide')!.click();
   });
 </script>
