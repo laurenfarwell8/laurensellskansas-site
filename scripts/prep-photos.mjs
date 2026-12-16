@@ -26,7 +26,7 @@ const tones = {
 
 const selects = [
   { out: 'lauren-prairie', src: `${PRO}/pro_lauren_prairie_golden_portrait.jpg` },
-  { out: 'lauren-front-door', src: `${PRO}/pro_lauren_front_door_welcome.jpg` },
+  { out: 'lauren-front-door', src: `${PRO}/pro_lauren_front_door_welcome.jpg`, max: 3000 },
   { out: 'lauren-kitchen', src: 'Lauren Pictures/LaurenF_1.jpg' },
   { out: 'kendall-heifer', src: 'From Lauren/kendall_heifer_bokeh.jpg' },
 
@@ -39,19 +39,24 @@ const selects = [
   { out: 'woodridge-exterior', src: `${NEW}/1. Woodwridge/1. House4.jpg` },
   { out: 'great-room-beams', src: `${NEW}/7/7. House5.jpg` },
 
-  { out: 'sold-split-level', src: `${USED}/UsedInventoryHouses_1.jpg` },
-  { out: 'sold-brick-ranch', src: `${USED}/UsedInventoryHouses_2.jpg` },
+  { out: 'sold-split-level', src: `${USED}/UsedInventoryHouses_1.jpg`, clone: [[856, 867, 45, 22, -48, 0]] },
+  { out: 'sold-brick-ranch', src: `${USED}/UsedInventoryHouses_2.jpg`, fill: [[1218, 1100, 10, 42, 1226, 1104, 2, 34]] },
   { out: 'sold-front-porch', src: `${USED}/UsedInventoryHouses_3.jpg`, grade: true },
   { out: 'sold-long-ranch', src: `${USED}/UsedInventoryHouses_4.jpg`, grade: true },
-  { out: 'sold-blue-gray', src: `${USED}/UsedInventoryHouses_5.jpg`, grade: true },
+  { out: 'sold-blue-gray', src: `${USED}/UsedInventoryHouses_5.jpg`, grade: true, fill: [[1788, 937, 33, 15, 1791, 934, 26, 3]], clone: [[2059, 916, 26, 28, 0, 28]] },
   { out: 'sold-craftsman', src: `${USED}/UsedInventoryHouses_6.jpg` },
 
+  // clone and fill cover house numbers and a family name, in pixels of the upright original, before any resizing.
+  // clone: [left, top, width, height, dx, dy] copies the same-sized piece of wall found dx, dy away.
+  // fill: [left, top, width, height, then the same four for a clean spot] blanks a sign with the clean spot's color.
+  // bridge: [left, top, width, height, slope, dx] blends the wall from one side to the other, row by row, following the
+  // slope of the siding, with the wall's own grain taken from dx to the right. For walls where the light changes.
   // Lauren's own photos. crop and hide are [left, top, width, height] as fractions of the upright photo.
   // hide: house numbers, covered before anything else happens to the picture. from: clean wall to cover them with.
   // closing-covered-porch is also cropped to lose a street sign reflected in the right-hand window.
   { out: 'closing-tan-house', src: 'From Lauren/closing_2508_tan_house.jpg', tone: 'snap', hide: [px(440, 408, 72, 76)], crop: px(520, 340, 560, 420) },
-  { out: 'closing-covered-porch', src: 'From Lauren/closing_200_covered_porch.jpg', tone: 'snap', hide: [px(632, 476, 60, 41)], from: [px(692, 476, 16, 41)], crop: px(300, 330, 860, 645) },
-  { out: 'closing-long-porch', src: 'From Lauren/closing_2105_porch.jpg', tone: 'snap', bright: 1.12, hide: [px(826, 480, 18, 36), px(857, 508, 38, 48)], from: [null, px(897, 508, 14, 48)], crop: px(540, 380, 540, 405) },
+  { out: 'closing-covered-porch', src: 'From Lauren/closing_200_covered_porch.jpg', tone: 'snap', bridge: [[1817, 1374, 138, 84, 0.024, 92]], crop: px(300, 330, 860, 645) },
+  { out: 'closing-long-porch', src: 'From Lauren/closing_2105_porch.jpg', tone: 'snap', bright: 1.12, clone: [[2378, 1400, 31, 54, -31, -1], [2458, 1476, 40, 54, 90, 1], [2502, 1514, 36, 54, 50, 1]], crop: px(540, 380, 540, 405) },
   { out: 'closing-brick-dogs', src: 'From Lauren/closing_brick_porch_dogs.jpg', tone: 'snap', crop: px(440, 280, 640, 480) },
   { out: 'closing-sold-sign', src: 'From Lauren/closing_stucco_sold_sign.jpg', tone: 'snap', crop: px(500, 380, 620, 465) },
 
@@ -109,13 +114,49 @@ async function hideArea(buf, area, strip) {
   return sharp(buf).composite([{ input: patch, left, top }]).png({ compressionLevel: 1 }).toBuffer();
 }
 
+// Lays a same-sized piece over an area with a 2px soft edge, so nothing readable is left underneath.
+async function lay(buf, piece, left, top, w, h) {
+  const a = Buffer.alloc(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) a[y * w + x] = Math.min(255, 85 * (1 + Math.min(x, y, w - 1 - x, h - 1 - y)));
+  const patch = await sharp(await sharp(piece).removeAlpha().png().toBuffer()).joinChannel(a, { raw: { width: w, height: h, channels: 1 } }).png().toBuffer();
+  return sharp(buf).composite([{ input: patch, left, top }]).png({ compressionLevel: 1 }).toBuffer();
+}
+const cloneArea = async (buf, [left, top, width, height, dx, dy]) =>
+  lay(buf, await sharp(buf).extract({ left: left + dx, top: top + dy, width, height }).png().toBuffer(), left, top, width, height);
+async function fillArea(buf, [left, top, width, height, l, t, w, h]) {
+  const clean = await sharp(buf).extract({ left: l, top: t, width: w, height: h }).removeAlpha().png().toBuffer();
+  const [r, g, b] = (await sharp(clean).stats()).channels.map((c) => c.mean);
+  return lay(buf, await sharp({ create: { width, height, channels: 3, background: { r, g, b } } }).png().toBuffer(), left, top, width, height);
+}
+
+async function bridgeArea(buf, [left, top, w, h, slope, dx]) {
+  const pad = 10, band = { left: left - pad, top: top - pad, width: w + pad * 2 + dx, height: h + pad * 2 };
+  const { data, info } = await sharp(buf).extract(band).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const at = (x, y, c) => data[(Math.max(0, Math.min(info.height - 1, y)) * info.width + x) * 3 + c];
+  const mean = (x0, n, y, c) => { let s = 0; for (let i = 0; i < n; i++) s += at(x0 + i, y, c); return s / n; };
+  const row = (x0, y, c) => { const f = Math.floor(y), k = y - f; return mean(x0, pad, f, c) * (1 - k) + mean(x0, pad, f + 1, c) * k; };
+  const out = Buffer.alloc(w * h * 3);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let c = 0; c < 3; c++) {
+    const t = (x + 0.5) / w, Y = y + pad;
+    const base = row(0, Y - slope * (x + pad / 2), c) * (1 - t) + row(pad + w, Y + slope * (w - x + pad / 2), c) * t;
+    // grain: one clean pixel less its neighbors on the same row
+    const gx = pad + w + (x % (dx - pad)) + pad / 2;
+    const grain = at(gx, Y, c) - mean(gx - 4, 9, Y, c);
+    out[(y * w + x) * 3 + c] = Math.max(0, Math.min(255, Math.round(base + grain)));
+  }
+  return lay(buf, await sharp(out, { raw: { width: w, height: h, channels: 3 } }).png().toBuffer(), left, top, w, h);
+}
+
 const only = process.argv.slice(2); // npm run photos -- closing  (only outputs starting with that)
-for (const { out, src, grade, tone, hide = [], from, crop, bright } of selects.filter((x) => !only.length || only.some((o) => x.out.startsWith(o)))) {
+for (const { out, src, grade, tone, hide = [], from, clone = [], fill = [], bridge = [], crop, bright, max = 2200 } of selects.filter((x) => !only.length || only.some((o) => x.out.startsWith(o)))) {
   let buf = await sharp(path.join(PHOTOS, src)).rotate().toColourspace('srgb').png({ compressionLevel: 1 }).toBuffer();
   const { width: W, height: H } = await sharp(buf).metadata();
   for (const [i, h] of hide.entries()) buf = await hideArea(buf, box(h, W, H), from?.[i] && box(from[i], W, H));
+  for (const f of fill) buf = await fillArea(buf, f);
+  for (const b of bridge) buf = await bridgeArea(buf, b);
+  for (const c of clone) buf = await cloneArea(buf, c);
   if (crop) buf = await sharp(buf).extract(box(crop, W, H)).png({ compressionLevel: 1 }).toBuffer();
-  let img = sharp(buf).resize({ width: 2200, height: 2200, fit: 'inside', withoutEnlargement: true });
+  let img = sharp(buf).resize({ width: max, height: max, fit: 'inside', withoutEnlargement: true });
   if (grade) img = img.modulate({ saturation: 0.72 }).linear([0.95, 0.93, 0.885], [11, 10, 9]);
   if (tone) img = img.modulate({ saturation: tones[tone].saturation, brightness: bright ?? 1 }).linear(tones[tone].mul, tones[tone].add);
   // Metadata (including any GPS position) is dropped by default.
