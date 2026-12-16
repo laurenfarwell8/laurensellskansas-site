@@ -1,12 +1,12 @@
 # Builder handoff
 
-Updated 2026-12-15, in the evening, for a builder starting with no context.
+Updated 2026-12-15, after the design merge and the pre-review audit, for a builder starting with no context.
 
 ## The project in brief
 
 This is the new website for **Lauren Farwell**, REALTOR®, Keller Williams One Legacy Partners, LLC, Manhattan, Kansas. It replaces her Wix site at laurensellskansas.com. **Avi Cohen** (her brother, he/him) is the client contact and the person you'll be talking to. A separate **coach** thread plans the work and writes the copy; Avi pastes its instructions to you. You build, check, push and report back.
 
-**Where it stands:** the design round is finished. Avi approved a **mix** of the two directions, and it's merged to `main` on every page, with real Manhattan photos from Avi's LATITUDE THIRTY NINE° film. All nine pages have the approved copy, and the PCS guide PDF is done. **Nothing is online yet:** Netlify is still waiting on Lauren.
+**Where it stands:** the design round is finished. Avi approved a **mix** of the two directions, and it's merged to `main` on every page, with real Manhattan photos from Avi's LATITUDE THIRTY NINE° film. All nine pages have the approved copy, and the PCS guide PDF is done. A separate audit then found **4 blockers, so the site isn't ready for Lauren to review**. None of its findings are fixed yet: see "Audit findings" below. **Nothing is online yet:** Netlify is still waiting on Lauren.
 
 ## Read these
 
@@ -17,6 +17,7 @@ This is the new website for **Lauren Farwell**, REALTOR®, Keller Williams One L
 | `.../LF/LF-SITE-COPY-revised.md` | **Current approved copy for all nine pages.** It replaces `LF-COPY.md`, `LF-SITE-COPY-current.md`, and the copy in the mockup |
 | `.../LF/Fort-Riley-PCS-Guide.md` | Source text of the PDF guide |
 | `.../LF/LF-BUILDER-PROMPT.md` | The original builder brief |
+| `.../LF/Audit/` | Evidence images for the audit findings |
 | `.../LF/Mockups/Lauren Farwell homepage mockup v2.html` | The first homepage design. **Replaced by the mix**; kept for reference |
 
 `.../LF/` is `/Users/avicohen/Desktop/Claude Projects/LF/`, the folder above this repo. It isn't in git, so those files exist only on this Mac.
@@ -80,7 +81,7 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 
 **Photos**
 - **Never add a color grade** to Lauren's professional photos or to the film stills. They're only cropped, resized and compressed.
-- Film stills come from `.../LF/Site Photos/Manhattan Frames/From Film/`. Skip every `*_unused.jpg` and everything in `AI guide frames - do not use`.
+- Film stills come from `.../LF/Site Photos/Manhattan Frames/From Film/`. Skip every `*_unused.jpg` and everything in `AI guide frames - do not use`: those are AI-made and must never go on the site. Both folders have a KS hill picture with nearly the same view. The site's `town-ks-hill` comes from `From Film/ks_hill_river_aerial.jpg`, not from the AI `KS_Hill_Push.jpg`.
 - **Don't use `kstate_stadium_golden`,** because K-State logos could read as an official endorsement. `kstate_stadium_west` also shows a large Powercat and the university's name, so the site uses a crop of the towers. Don't widen it.
 - Captions on town photos are plain place names. Never caption the Manhattan photo on the Fort Riley page as Fort Riley.
 
@@ -120,20 +121,76 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 - **Homepage video:** `home-hero.mp4` comes from `.../LF/Site Photos/From Lauren/lauren-hero-higgsfield.mp4`, an AI-made push-in on her kitchen portrait. It plays **once**, with no reverse, and holds on a smiling frame. It's skipped for visitors who ask for reduced motion or data saving.
 - Prepared but not used now: `bedroom-western-hills`, `fire-table` (Avi didn't like it), `sold-front-porch`, `sold-long-ranch`, `white-two-story`.
 
+### The Manhattan film stills
+
+All are from Avi's LATITUDE THIRTY NINE° film, prepared by `scripts/prep-photos.mjs` with no added grade. **Avi approved using them, including Lauren's portrait, on 2026-12-15** (checklist section 1).
+
+| On the site | File in `From Film/` |
+| --- | --- |
+| `town-aggieville-arch` | `aggieville_arch.jpg` |
+| `town-anderson-hall` | `anderson_hall_sunset.jpg` |
+| `town-city-park-pool` | `city_park_pool_aerial.jpg` |
+| `town-courthouse` | `downtown_courthouse_aerial.jpg` |
+| `town-courthouse-tower` | `downtown_historic_building.jpg` |
+| `town-ks-hill` | `ks_hill_river_aerial.jpg` |
+| `town-manhattan-sign` | `manhattan_hillside_sign_b.jpg` |
+| `town-manhattan-aerial` | `manhattan_town_aerial.jpg` |
+| `town-poyntz` | `poyntz_downtown_aerial.jpg` |
+| `town-stadium` | `kstate_stadium_west.jpg`, cropped to the towers |
+| `lauren-film` | `lauren_film_entry_b.jpg`, cropped |
+
 ## The design round, closed
 
-Two directions were built, `design-a` (Night Prairie, dark) and `design-b` (Homestead, light). Avi chose a mix, built on `design-mix` and merged to `main` on 2026-12-15. **Keep the `design-a` and `design-b` branches.** Their worktrees, `.../LF/laurensellskansas-site-design-a` and `-b`, are still on this Mac with no preview running. Screenshots are in `.../LF/Design Round/`; the `FINAL-*` files show what's on `main`.
+Two directions were built, `design-a` (Night Prairie, dark) and `design-b` (Homestead, light). Avi chose a mix, built on `design-mix` and merged to `main` on 2026-12-15 (merge commit `81a91d3`). Only checklist and handoff edits have landed since. **Keep the `design-a` and `design-b` branches.** The worktrees `.../LF/laurensellskansas-site-design-a`, `-b` and `-mix` are still on this Mac. Screenshots are in `.../LF/Design Round/`; the `FINAL-*` files show what's on `main`.
 
 ## Done
 
 - All nine pages, the 404 page and both thank-you pages, with the approved copy. The design round changed no approved wording: it only added photo captions and the "Read the full review" button.
-- Photos prepared and placed (see "What's on the pages now"), house numbers covered, every client face listed.
-- PCS guide: two-page PDF, request form (`pcs-guide`), automatic download at `/thanks/pcs-guide/`, and a direct link under the form.
+- Photos prepared and placed (see "What's on the pages now"), house numbers covered except the one the audit found (below), every client face listed.
+- PCS guide: two-page PDF, request form (`pcs-guide`), a thank-you page at `/thanks/pcs-guide/` with a download button, and a direct link under the form. The download is **not** automatic; an earlier version of this file said it was.
 - Six forms coded for Netlify, each with a hidden spam trap: `home-value`, `lets-talk`, `contact`, `pcs-guide`, `k-state`, `first-time-buyer`.
-- Every page checked at 390, 768 and 1440: no sideways scrolling, readable contrast (measured on the photos too), text sizes, the 2x KW rule, noindex. The video, menus, hover photos and review buttons were tested in Chrome.
-- Mobile Lighthouse on a local production build: Home 100, K-State 100, Community 99, About 99 for Performance, and 100 for everything else.
+- Every page checked at 390, 768 and 1440: no sideways scrolling, text sizes, the 2x KW rule, noindex. The audit found a few contrast misses on Home and in the PDF (below). The video, menus, hover photos and review buttons were tested in Chrome.
+- Mobile Lighthouse on a local production build: Home 100, K-State 100, Community 99, About 99 for Performance, and 100 for everything else. The audit ran it again on the staging build: Home, Fort Riley, K-State and Reviews 100, About 99. SEO showed 66, only because of noindex.
+
+## Audit findings (2026-12-15)
+
+A separate session audited `main` at `81a91d3` in Chrome at 390, 768 and 1440. It only reported; **nothing here is fixed, and Avi hasn't said yet which ones to fix**. Copy changes need his or the coach's wording.
+
+**Blockers**
+
+1. **Fair housing:** "family friendly community" is still in Lindsey B.'s review (`src/data/reviews.ts:17`), on Home, Fort Riley and Reviews. Swapping the review is cleaner than trimming it (checklist section 4).
+2. **House number:** readable on a stake by the garage in `sold-brick-ranch.jpg` (Home and Sell). It's a blur at the sizes shown, but the full-size file is public. Cover it in `scripts/prep-photos.mjs`.
+3. **PDF footer has no license number** (`guide/pcs-guide.html:103`). The site footer has it: SP00235824.
+4. **Home's page title** has Lauren's name without KW (`src/pages/index.astro:29`). Every other title includes it.
+
+**Should fix**
+
+5. Dogs, against the "no dog photos" rule: `closing-brick-dogs` (Home, Reviews) and `session-girl-lab` (Community).
+6. A "4th St" sign is readable in the full-size `town-poyntz` (Community).
+7. Wording for the broker: "family resales" (`index.astro:124`, `SoldStrip.astro:7`), "Most family homes" (`sell.astro:45`), and "Start With Your Gate, Then Pick Your Town" in the PDF (`pcs-guide.html:28`). All are in the approved copy.
+8. "#5 of 466 agents" lacks "by sales volume" (`Proof.astro:7`, `pcs-guide.html:95`).
+9. The PDF says the monthly escrow payment is "exact" (`pcs-guide.html:73`).
+10. Sell has a LATITUDE THIRTY NINE° film section with no film, only a title panel (`sell.astro:43`).
+11. The PDF and the share card still use the old cream. The PDF also uses the old blush and brass (`guide/pcs-guide.css:9`).
+12. Contrast under 4.5:1 on Home: "REALTOR®" over the hero at 390 and 768 (3.5 to 4.1), the "Manhattan from above" caption at 1440 (3.5), and step numbers 01 to 04 (4.0). In the PDF, the section numbers (3.2).
+13. At 390, About's headline ends with "follow-through." alone on a line (`about.astro:29`).
+
+**Small things**
+
+- Reviews called "full, unedited" have a space added between run-on sentences (Dakota M., Monique E., Linnea R.).
+- Linnea R.'s "sold quickly" is close to the no-fast-sales rule.
+- Section order differs from the copy file on Home, Fort Riley and Contact.
+- Visible patches where details were covered in `closing-covered-porch` and `closing-long-porch`.
+- The main photos on Fort Riley, First-time buyers and Contact are slightly soft on high-resolution desktop screens.
+- Single words left alone in small headings on First-time buyers ("assessments)") and Community ("REALTORS®", "PTO").
+
+**Passed:** the homepage video (plays once, holds on a smiling frame, doesn't load with reduced motion), all six forms' setup, internal links, PDF page count and fonts, noindex settings. Her name is at most 1.95x the KW lettering, so there's almost no room to make it bigger.
+
+**Couldn't be checked:** the Zillow and KW home search links block automated checks, so click both by hand.
 
 ## Open
+
+First, the **4 audit blockers** above, then the rest of that list, once Avi says which to fix. Also open:
 
 1. **Netlify setup with Lauren** (below). Avi was asked whether she's ready and hasn't answered yet.
 2. **After staging is live**, check:
@@ -143,7 +200,7 @@ Two directions were built, `design-a` (Night Prairie, dark) and `design-b` (Home
    - one test form; ask Avi to confirm it reached laurenfarwell8@gmail.com
    - then report the URL, scores, checklist and assumptions, and stop. No form has ever been submitted for real.
 3. **Lauren's and her broker's confirmations:** checklist section 4. The main ones are the PDF drive times, the new promises, "family friendly community" in Lindsey B.'s review, and the "Verified review on Zillow" captions.
-4. **Photo sign-offs:** checklist section 1, plus the photographers' permission and the condo owner's OK for the film stills. Lauren doesn't need a credit and is fine showing client faces. That's her own OK: each client's yes is still open.
+4. **Photo sign-offs:** checklist section 1, plus the photographers' permission. The film stills are approved. Lauren doesn't need a credit and is fine showing client faces. That's her own OK: each client's yes is still open.
 5. **Films:** the homepage video is in. Lauren hasn't approved it yet. The About film doesn't exist yet. The site has stills from Avi's LATITUDE THIRTY NINE° film, but not the film itself: ask him for the file.
 6. **Official KW logo files, and Lauren's new logo.** The site uses rebuilt KW SVGs and a typeset name. The coach said to leave the typeset name for staging.
 7. **Domain and launch:** checklist section 5. Not before Avi says so.
