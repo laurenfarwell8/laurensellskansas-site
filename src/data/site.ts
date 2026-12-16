@@ -24,7 +24,6 @@ export const pcsGuide = '/guides/Fort-Riley-PCS-Home-Buying-Guide.pdf';
 // Until the file exists, its slot shows the poster image only.
 const film = (file: string) => (existsSync(join(process.cwd(), 'public/films', file)) ? `/films/${file}` : null);
 export const films = {
-  homeHero: film('home-hero.mp4'),
   about: film('about-film.mp4'),
   latitude: film('latitude-thirty-nine.mp4'),
   latitudeSmall: film('latitude-thirty-nine-720.mp4'),

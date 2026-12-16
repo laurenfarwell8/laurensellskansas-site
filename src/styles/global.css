@@ -85,7 +85,7 @@ p{text-wrap:pretty}
 .hero-copy .eyebrow{margin:0}
 .hero h1,.page-title{font-size:clamp(40px,4.7vw,68px);line-height:1.04}
 .hero-media{position:relative;overflow:hidden;background:var(--sand);border-radius:var(--r) 0 0 var(--r);height:min(80vh,760px);min-height:560px}
-.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%)}
 
 /* numbers */
 .proof{background:#141210;color:#F4EFE6}

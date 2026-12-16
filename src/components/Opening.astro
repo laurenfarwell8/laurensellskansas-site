@@ -1,16 +1,16 @@
 ---
-// Full-screen opening: a photo or clip fills the screen, with the words on its dark side.
+// Full-screen opening: a photo fills the screen, with the words on its dark side.
 // The same picture, out of focus, carries on behind the words. Use it with <Base over>.
 // pos and phonePos say which part of the picture stays in view. dusk: the photo is dark already, so cover less of it.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import HeroMedia from './HeroMedia.astro';
-interface Props { src: ImageMetadata; alt: string; pos?: string; phonePos?: string; clip?: string | null; sizes?: string; widths?: number[]; cap?: string; dusk?: boolean; phoneH?: string }
-const { src, alt, pos = '50% 27%', phonePos = '50% 30%', clip, sizes = '(max-width:1000px) 100vw, 74vw', widths, cap, dusk = false, phoneH } = Astro.props;
+interface Props { src: ImageMetadata; alt: string; pos?: string; phonePos?: string; sizes?: string; widths?: number[]; cap?: string; dusk?: boolean; phoneH?: string }
+const { src, alt, pos = '50% 27%', phonePos = '50% 30%', sizes = '(max-width:1000px) 100vw, 74vw', widths, cap, dusk = false, phoneH } = Astro.props;
 ---
 <section class:list={['opening', 'dark', { dusk }]} style={`--wide:${pos};--phone:${phonePos}${phoneH ? `;--phoneH:${phoneH}` : ''}`}>
   <Image class="spill" src={src} alt="" width={48} quality={50} loading="eager" />
-  <HeroMedia src={src} alt={alt} clip={clip} sizes={sizes} widths={widths} />
+  <HeroMedia src={src} alt={alt} sizes={sizes} widths={widths} />
   <div class="words"><slot /></div>
   {cap && <p class="cap">{cap}</p>}
 </section>

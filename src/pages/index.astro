@@ -6,7 +6,7 @@ import Photo from '../components/Photo.astro';
 import Featured from '../components/Featured.astro';
 import HomeValueForm from '../components/HomeValueForm.astro';
 import TalkForm from '../components/TalkForm.astro';
-import { films, zillow } from '../data/site';
+import { zillow } from '../data/site';
 import { closings, homes, recent } from '../data/sold';
 import { reviews } from '../data/reviews';
 import kitchen from '../assets/photos/lauren-kitchen.jpg';
@@ -28,7 +28,7 @@ const paths = [
 const album = [closings.dogs, closings.sign, closings.tan, closings.long];
 ---
 <Base title="Lauren Farwell, REALTOR® | Keller Williams One Legacy Partners, Manhattan & Fort Riley, KS" description="Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews." over>
-  <Opening src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" clip={films.homeHero}>
+  <Opening src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen">
       <p class="eyebrow">Manhattan · Fort Riley · <span class="keep">Junction City ·</span> <span class="keep">Flint Hills, KS</span></p>
       <h1 class="lines"><span>Manhattan native.</span> <span>Former Fort <span class="keep">Riley teacher.</span></span> <span><span class="keep">500+ homes</span> across <span class="keep">the Flint Hills.</span></span></h1>
       <p class="lead">Whether you’re PCSing to Fort Riley, buying your first house, weighing a <span style="white-space:nowrap">K-State</span> property, or ready to sell—you get straight answers, calm execution, and a neighbor who actually knows these streets. Most of my business comes from past clients and the friends they send my way.</p>

@@ -50,7 +50,7 @@ npm run film -- "/path/to/film.mov"   # remakes the full Sell film files; needs 
 | `src/styles/global.css` | All shared styles and the palette. `.dark` turns any section into a dark band |
 | `src/assets/photos/` | Prepared photos. Astro makes the AVIF and WebP sizes at build time |
 | `scripts/prep-photos.mjs` | Crops, grades and covers house numbers. **Reads the originals in `.../LF/Site Photos/` and never changes them** |
-| `public/films/` | Holds `home-hero.mp4`, the homepage video, and the Sell film in two sizes. Add `about-film.mp4`, rebuild, and that slot switches on |
+| `public/films/` | Holds the Sell film in two sizes and its silent teaser. Add `about-film.mp4`, rebuild, and that slot switches on |
 | `guide/` | HTML, CSS and fonts for the PDF |
 | `public/guides/Fort-Riley-PCS-Home-Buying-Guide.pdf` | The finished PDF. It's committed, because Netlify doesn't rebuild it |
 | `scripts/social-card.html`, `public/social-card.jpg` | Share card, saved by `npm run guide`. It carries the homepage headline, so update them together |
@@ -108,7 +108,7 @@ npm run film -- "/path/to/film.mov"   # remakes the full Sell film files; needs 
 
 | Page | Opens with | Manhattan photos | Other photos |
 | --- | --- | --- | --- |
-| Home | `home-hero.mp4` over the still `lauren-kitchen` | Four moves: `town-ks-hill` (Fort Riley), `town-anderson-wide` (K-State), `closing-covered-porch` (first home; so the photo strip below uses `closing-tan-house`, never the same photo twice on a page) | `lauren-prairie` in Meet Lauren; `family-sunflare` with `ranch-herd-tall`; `living-western-hills` (Sell move); `woodridge-exterior`; four closing photos, four sold homes; `lauren-front-door` by the form |
+| Home | `lauren-kitchen`, a still | Four moves: `town-ks-hill` (Fort Riley), `town-anderson-wide` (K-State), `closing-covered-porch` (first home; so the photo strip below uses `closing-tan-house`, never the same photo twice on a page) | `lauren-prairie` in Meet Lauren; `family-sunflare` with `ranch-herd-tall`; `living-western-hills` (Sell move); `woodridge-exterior`; four closing photos, four sold homes; `lauren-front-door` by the form |
 | Sell | `lauren-front-door` | | Three interiors; the film panel (the teaser behind its button, poster `film-teaser-poster`); four sold homes |
 | Fort Riley | `balcony-flint-hills` | `town-ks-hill`, above the drive times | |
 | K-State | `town-anderson-wide`, full screen | `town-stadium` | |
@@ -120,7 +120,7 @@ npm run film -- "/path/to/film.mov"   # remakes the full Sell film files; needs 
 
 - **Ear tags:** the herd photos are cropped in on the one cow whose tag reads "L&F AA". At full frame it's too small to read.
 - **Film portrait:** `lauren_film_entry_b` was picked because it's the only one of the four where her mouth is fully closed. It's cropped so the building's street number is out.
-- **Homepage video:** `home-hero.mp4` comes from `.../LF/Site Photos/From Lauren/lauren-hero-higgsfield.mp4`, an AI-made push-in on her kitchen portrait. It plays **once**, with no reverse, and holds on a smiling frame. It's skipped for visitors who ask for reduced motion or data saving.
+- **No homepage video.** Lauren said the AI-made push-in clip doesn't look like her, so it was removed with all its code. The top of Home is her real kitchen photo, `lauren-kitchen` (from `Lauren Pictures/LaurenF_1.jpg`), with no motion or zoom. Don't bring the clip, or any frame of it, back.
 - Prepared but not used now: `bedroom-western-hills`, `fire-table` (Avi didn't like it), `sold-front-porch`, `sold-long-ranch`, `white-two-story`.
 
 ### The Manhattan film stills

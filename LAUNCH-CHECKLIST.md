@@ -39,7 +39,7 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 | `lauren-prairie.jpg` | Lauren | About (main photo), Home (Meet Lauren) | [ ] Lauren |
 | `lauren-front-door.jpg` | Lauren | Sell (main photo), Home and Contact (by the form) | [ ] Lauren |
 | `lauren-film.jpg` (from `Manhattan Frames/From Film/lauren_film_entry_b.jpg`) | Lauren, a still from the LATITUDE THIRTY NINE° film | About | [ ] Lauren |
-| `home-hero.mp4` (from `lauren-hero-higgsfield.mp4`) | Lauren. An AI-made moving version of her kitchen portrait. Plays once, slowed down, and holds on a smiling frame | Home (main video) | [ ] Lauren |
+| `lauren-kitchen.jpg` | Lauren in a kitchen. Her own photo, unedited | Home (top of the page; the video was removed because she said it doesn't look like her) | [ ] Lauren |
 | `family-sunflare.jpg` | Lauren, Eric, Easton, Kendall, Lucas (children's faces) | Home | [ ] Lauren |
 | `family-closeup.jpg` | The same five (children's faces, close up) | About | [ ] Lauren |
 | `family-sunset-road.jpg` | The same five (children's faces) | About | [ ] Lauren |
