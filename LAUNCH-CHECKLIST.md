@@ -158,7 +158,7 @@ Also worth a look, found while building:
 
 ## 6. Where the copy comes from
 
-All nine pages use `LF-SITE-COPY-revised.md` (2026-12-15), and the PDF uses `Fort-Riley-PCS-Guide.md`. A line-by-line check found every line present. The coach's final hit list (2026-12-15) then changed a few lines and the reviews on each page. Where they differ, the hit list wins, and the site is right. The only lines in that file that are no longer on the site are three photo captions, *Raven*, *Bailey* and *Client trivia*, which went when their photos did. The copy before that, with its own line list, is in git history.
+All nine pages use `LF-SITE-COPY-revised.md` (2026-12-15), and the PDF uses `Fort-Riley-PCS-Guide.md`. A line-by-line check found every line present. The coach's final hit list (2026-12-15) then changed a few lines and the reviews on each page. Where they differ, the hit list wins, and the site is right. The only lines in that file that are no longer on the site are a photo caption, *Client trivia*, which went when its photo did. Lauren's dogs were also removed from the bio and the ranch line (no dogs on the site). The copy before that, with its own line list, is in git history.
 
 These are the only words on the site that aren't in that file:
 
