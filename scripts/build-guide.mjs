@@ -1,8 +1,10 @@
-// npm run guide: prints guide/pcs-guide.html to public/guides/. Needs Google Chrome on this computer.
+// npm run guide: prints guide/pcs-guide.html to public/guides/, and saves scripts/social-card.html as
+// public/social-card.jpg. Needs Google Chrome on this computer.
 // Stops without saving if the text no longer fits on exactly two pages.
 import { chromium } from 'playwright-core';
 import { PDFDocument } from 'pdf-lib';
 import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 const source = new URL('../guide/pcs-guide.html', import.meta.url);
 const out = new URL('../public/guides/Fort-Riley-PCS-Home-Buying-Guide.pdf', import.meta.url);
@@ -48,6 +50,12 @@ try {
   const bytes = await pdf.save();
   await writeFile(out, bytes);
   console.log(`Saved public/guides/Fort-Riley-PCS-Home-Buying-Guide.pdf (2 pages, ${Math.round(bytes.length / 1024)} KB)`);
+
+  const card = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await card.goto(new URL('social-card.html', import.meta.url).href, { waitUntil: 'load' });
+  await card.evaluate(() => document.fonts.ready);
+  await card.screenshot({ path: fileURLToPath(new URL('../public/social-card.jpg', import.meta.url)), type: 'jpeg', quality: 88 });
+  console.log('Saved public/social-card.jpg (1200x630)');
 } finally {
   await browser.close();
 }
