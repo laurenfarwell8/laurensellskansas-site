@@ -113,6 +113,7 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 - [ ] **Drive times in the PCS guide:** the gate-by-gate minutes for Ogden, Junction City, Manhattan, and Wamego & St. George.
 - [ ] **Promises added in the new copy:** final walk-through on camera, coordinating repair quotes, remote closing / power of attorney, an "annual" pumpkin patch day, "fall" mini sessions.
 - [x] **Fair housing:** resolved 2026-12-15. Lindsey B.'s review ("family friendly community") was removed from the whole site.
+- [ ] **About subline quote:** "It's still the best training I ever had for this job." (and "five years teaching kindergarten on Fort Riley"). Confirm both are accurate and in Lauren's voice.
 - [ ] **Linnea R.'s "our home sold quickly" (Lauren and broker):** on About and Reviews. It's her client's sentence, not a claim by Lauren, but check it against the rule of never claiming fast sales.
 - [ ] **"Verified review on Zillow" captions:** confirm each review shows Zillow's verified badge, or change the caption to "Review on Zillow". The 10 reviews: Ashley B., Blake W., Chelsey W., Dakota M., Jacob M., Josh E., Kyle K., Linnea R., Monique E., Zac S.
 - [ ] **Zillow's terms** on reusing full review text.
