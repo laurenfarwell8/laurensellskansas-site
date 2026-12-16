@@ -1,25 +1,38 @@
 ---
-// A poster with a play button. The film sits behind it with preload="none", so nothing downloads until someone
-// presses play. Phones get the smaller file, if there is one.
-import type { ImageMetadata } from 'astro';
-import Photo from './Photo.astro';
-interface Props { src: string | null; small?: string | null; title: string; poster: ImageMetadata; posterAlt?: string; pos?: string }
-const { src, small, title, poster, posterAlt = '', pos } = Astro.props;
+// The film panel. Behind the button a short silent teaser loops, but only while the panel is on screen. The full film
+// sits behind it with preload="none", so nothing of it downloads until someone presses play. Phones get the smaller files.
+// With reduced motion, or before the teaser has started, the poster shows alone.
+interface Props { src: string | null; small?: string | null; title: string; teaser?: string | null; teaserSmall?: string | null; posterWebp?: string | null; posterJpg?: string | null; posterAlt?: string }
+const { src, small, title, teaser, teaserSmall, posterWebp, posterJpg, posterAlt = '' } = Astro.props;
 ---
-<div class="film" data-film={src ? '' : undefined} style={pos && `--pos:${pos}`}>
-  {src && <video controls preload="none" playsinline aria-label={title}>
+<div class="film" data-film={src ? '' : undefined}>
+  {src && <video class="full" controls preload="none" playsinline aria-label={title}>
     {small && <source src={small} type="video/mp4" media="(max-width:767px)" />}
     <source src={src} type="video/mp4" />
   </video>}
   <div class="cover">
-    <Photo src={poster} alt={posterAlt} sizes="(max-width:1480px) 100vw, 1368px" widths={[480, 800, 1200, 1600, 2200]} />
-    {src && <button class="play" type="button" aria-label={`Play the film: ${title}`}><span>Play the film</span></button>}
+    {posterJpg && <picture>
+      {posterWebp && <source srcset={posterWebp} type="image/webp" />}
+      <img src={posterJpg} alt={posterAlt} width="1280" height="720" decoding="async" />
+    </picture>}
+    {teaser && <video class="teaser" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      {teaserSmall && <source src={teaserSmall} type="video/mp4" media="(max-width:767px)" />}
+      <source src={teaser} type="video/mp4" />
+    </video>}
+    {src && <button class="play" type="button"><span class="btn-in">Play the film</span><span class="note">The film · 2 min · Sound on</span></button>}
   </div>
 </div>
 {src && <script>
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   document.querySelectorAll<HTMLElement>('[data-film]').forEach((box) => {
-    const v = box.querySelector('video')!;
+    const v = box.querySelector<HTMLVideoElement>('.full')!;
+    const t = box.querySelector<HTMLVideoElement>('.teaser');
     v.tabIndex = -1; // until the cover is gone
+    if (t && !still) {
+      // Plays only while at least a third of the panel is on screen.
+      t.addEventListener('playing', () => t.classList.add('live'), { once: true });
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) t.play().catch(() => {}); else t.pause(); }, { threshold: 0.35 }).observe(box);
+    }
     box.querySelector('button')!.addEventListener('click', () => {
       box.querySelector('.cover')!.remove();
       v.removeAttribute('tabindex');

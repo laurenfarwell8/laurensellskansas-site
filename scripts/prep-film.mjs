@@ -1,4 +1,4 @@
-// npm run film: makes the web versions of the LATITUDE THIRTY NINE film, and its poster. Needs ffmpeg.
+// npm run film: makes the web versions of the LATITUDE THIRTY NINE film. The silent teaser behind the panel comes from the LATITUDE THIRTY NINE site (site/assets/video/film-teaser*) and is copied into public/films by hand. Needs ffmpeg.
 // The original is only read. Usage: npm run film -- "/path/to/the film.mov"
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -20,6 +20,4 @@ const encode = (height, kbps, audio, name) => {
 };
 encode(1080, 1250, 128, 'latitude-thirty-nine.mp4');
 encode(720, 620, 96, 'latitude-thirty-nine-720.mp4');
-// The building at dusk, with its windows lit.
-ff('-ss', process.argv[3] ?? '105.6', '-i', src, '-frames:v', '1', '-vf', 'scale=2200:-2:flags=lanczos', '-q:v', '3', path.join(root, 'src/assets/photos/latitude-poster.jpg'));
 rmSync(tmp, { recursive: true });

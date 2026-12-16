@@ -28,6 +28,11 @@ export const films = {
   about: film('about-film.mp4'),
   latitude: film('latitude-thirty-nine.mp4'),
   latitudeSmall: film('latitude-thirty-nine-720.mp4'),
+  // The 23-second teaser montage from the LATITUDE THIRTY NINE° site. It loops silently behind the Sell film panel.
+  teaser: film('film-teaser.mp4'),
+  teaserSmall: film('film-teaser-720.mp4'),
+  teaserPosterWebp: film('film-teaser-poster.webp'),
+  teaserPosterJpg: film('film-teaser-poster.jpg'),
 };
 
 export const buyLinks = [
