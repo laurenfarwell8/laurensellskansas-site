@@ -4,7 +4,10 @@
 import type { ImageMetadata } from 'astro';
 import Photo from './Photo.astro';
 interface Props { src: ImageMetadata; alt: string; pos?: string; clip?: string | null; sizes?: string; widths?: number[] }
-const { src, alt, pos, clip, sizes = '(max-width:1000px) 100vw, 50vw', widths = [480, 640, 760, 960, 1280] } = Astro.props;
+const { src, alt, pos, clip, widths = [480, 640, 760, 960, 1280, 1600, 2200] } = Astro.props;
+// The photo fills a box 56vh tall on phones and up to 760px tall on desktop, so a wide one is drawn wider than its box.
+const ar = src.width / src.height;
+const sizes = Astro.props.sizes ?? `(max-width:1000px) max(100vw, ${Math.round(56 * ar)}vh), max(53vw, min(${Math.round(80 * ar)}vh, ${Math.round(760 * ar)}px))`;
 ---
 <div class="hero-media" style={pos && `--pos:${pos}`} data-clip={clip ?? undefined}>
   <Photo src={src} alt={alt} eager widths={widths} sizes={sizes} quality={52} />
