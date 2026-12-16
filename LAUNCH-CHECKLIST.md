@@ -15,9 +15,9 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 | --- | --- | --- | --- | --- |
 | `closing-brick-dogs.jpg` | `closing_brick_porch_dogs.jpg` | Two clients, two dogs | Home, Reviews | [ ] |
 | `closing-sold-sign.jpg` | `closing_stucco_sold_sign.jpg` | Two clients | Home, Reviews | [ ] |
-| `closing-covered-porch.jpg` | `closing_200_covered_porch.jpg` | Two clients | Home, First-time buyers | [ ] |
+| `closing-covered-porch.jpg` | `closing_200_covered_porch.jpg` | Two clients with the big key (real faces: Lauren confirms their consent before launch) | Home ("Your first home" tile), First-time buyers | [ ] |
 | `closing-long-porch.jpg` | `closing_2105_porch.jpg` | Two clients | Home, Reviews | [ ] |
-| `closing-tan-house.jpg` | `closing_2508_tan_house.jpg` | Two clients | Reviews | [ ] |
+| `closing-tan-house.jpg` | `closing_2508_tan_house.jpg` | Two clients | Home (photo strip), Reviews | [ ] |
 
 **Client events**
 
@@ -54,16 +54,14 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 
 | Image | Film still | Where | Caption |
 | --- | --- | --- | --- |
-| `town-manhattan-aerial.jpg` | `manhattan_town_aerial.jpg` | Home (Fort Riley move) | Manhattan from above |
-| `town-anderson-hall.jpg` | `anderson_hall_sunset.jpg` | K-State (main photo), Home (K-State move) | Anderson Hall, K-State |
-| `town-courthouse-tower.jpg` | `downtown_historic_building.jpg` | Home (first home move) | Downtown Manhattan |
+| `town-ks-hill.jpg` | `ks_hill_river_aerial.jpg` | Home (Fort Riley move), Fort Riley | The Kansas River and the KS hill, Manhattan (Home) |
+| `town-anderson-wide.jpg` | `anderson_campus_wide.jpg` | K-State (main photo), Home (K-State move) | Anderson Hall, K-State |
 | `town-stadium.jpg` | `kstate_stadium_west.jpg` | K-State | None |
 | `town-manhattan-sign.jpg` | `manhattan_hillside_sign_b.jpg` | Community (main photo) | None |
 | `town-poyntz.jpg` | `poyntz_downtown_aerial.jpg` | Community | None |
 | `town-aggieville-arch.jpg` | `aggieville_arch.jpg` | Community | Aggieville |
 | `town-courthouse.jpg` | `downtown_courthouse_aerial.jpg` | Community | Downtown Manhattan |
 | `town-city-park-pool.jpg` | `city_park_pool_aerial.jpg` | Community | City Park |
-| `town-ks-hill.jpg` | `ks_hill_river_aerial.jpg` | Fort Riley (above the drive times) | Manhattan from above |
 
 **Also confirm**
 
@@ -105,7 +103,7 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 
 - [ ] KW's official One Legacy Partners logo files (from KWConnect or the office). The site uses the rebuilt SVGs.
 - [ ] Lauren's new logo. The site uses the mockup's typeset wordmark; she needs to approve it or have one designed.
-- [ ] Films: the homepage video is in. The LATITUDE THIRTY NINE° film is on Sell (2026-12-15), and plays only when someone presses play. The About film doesn't exist yet: its slot is built, and shows nothing until the file is there.
+- [ ] Films: the homepage video is in. The LATITUDE THIRTY NINE° film is on Sell (2026-12-15), and plays only when someone presses play. Behind its button, a silent 23-second teaser (copied from the LATITUDE THIRTY NINE° site) loops while the panel is on screen. The About film doesn't exist yet: its slot is built, and shows nothing until the file is there.
 
 ## 4. Things to confirm (assumed or written by the builder)
 
@@ -125,6 +123,7 @@ Also worth a look, found while building:
 - [x] **"#5 of 466 agents"** says "by sales volume" everywhere again (2026-12-15).
 - [ ] **Zillow and KW search links** (Read all 87 on Zillow; Search homes): click both by hand. Those sites block automated checks.
 - [ ] **LATITUDE THIRTY NINE° as "12-residence"** is new in this copy. Confirm the number.
+- [ ] **The Sell teaser** ends on the building's own street number, "1207" (a plaque and a post), and shows the LATITUDE THIRTY NINE° name. It's the same teaser as on the building's own site, so the number is already public. Confirm Lauren is fine with it, or ask Avi for a version that ends earlier.
 - [ ] **The LATITUDE THIRTY NINE° film on Sell** shows K-State stadium shots with logos (about 1:27 to 1:29, briefly at 1:30) and people swimming and playing in City Park (about 0:13 to 0:15). Both are in the original film. Confirm Lauren and her broker are fine with them on her site.
 
 **Reviews**

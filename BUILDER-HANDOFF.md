@@ -33,7 +33,7 @@ npm run build      # builds to dist/, staging mode (noindex)
 npm run preview    # serves dist/; see "Local preview" below
 npm run photos     # re-prepares photos from ../Site Photos; add a name to do only some: npm run photos -- closing
 npm run guide      # rebuilds the PCS guide PDF and the share card; needs Google Chrome
-npm run film -- "/path/to/film.mov"   # remakes the Sell film files and poster; needs ffmpeg
+npm run film -- "/path/to/film.mov"   # remakes the full Sell film files; needs ffmpeg
 ```
 
 `SITE_ENV=production npm run build` is the launch build: it removes noindex and adds the sitemap. Don't set it on staging.
@@ -81,6 +81,7 @@ npm run film -- "/path/to/film.mov"   # remakes the Sell film files and poster; 
 - Lauren's professional photos are in `.../LF/Site Photos/From Lauren/Pro/`. Use at most one of the two older family photos there (the kids are much younger), never beside the recent ones; none is used now. No photos of her own dogs (clients' dogs are fine). For Kendall use `kendall_heifer_bokeh.jpg`, not the `_original` or `_clean` versions. Don't use anything in `_to_delete`.
 
 **Photos**
+- **Never use these again:** the drone shot of the LATITUDE THIRTY NINE° building and its parking lot (`l39_lot_aerial_unused.jpg`; it was once mislabeled "Manhattan from above"), and the dusk shot of the building that was the Sell film's poster (it looks like a render). Neither is on the site, and none of their files were kept.
 - **Never add a color grade** to Lauren's professional photos or to the film stills. They're only cropped, resized and compressed.
 - Film stills come from `.../LF/Site Photos/Manhattan Frames/From Film/`. Skip every `*_unused.jpg` and everything in `AI guide frames - do not use`: those are AI-made and must never go on the site. Both folders have a KS hill picture with nearly the same view. The site's `town-ks-hill` comes from `From Film/ks_hill_river_aerial.jpg`, not from the AI `KS_Hill_Push.jpg`.
 - **Don't use `kstate_stadium_golden`,** because K-State logos could read as an official endorsement. `kstate_stadium_west` also shows a large Powercat and the university's name, so the site uses a crop of the towers. Don't widen it.
@@ -107,10 +108,10 @@ npm run film -- "/path/to/film.mov"   # remakes the Sell film files and poster; 
 
 | Page | Opens with | Manhattan photos | Other photos |
 | --- | --- | --- | --- |
-| Home | `home-hero.mp4` over the still `lauren-kitchen` | Four moves: `town-manhattan-aerial` (Fort Riley), `town-anderson-hall` (K-State), `town-courthouse-tower` (first home) | `lauren-prairie` in Meet Lauren; `family-sunflare` with `ranch-herd-tall`; `living-western-hills` (Sell move); `woodridge-exterior`; four closing photos, four sold homes; `lauren-front-door` by the form |
-| Sell | `lauren-front-door` | | Three interiors, `latitude-poster` (the film's poster), four sold homes |
+| Home | `home-hero.mp4` over the still `lauren-kitchen` | Four moves: `town-ks-hill` (Fort Riley), `town-anderson-wide` (K-State), `closing-covered-porch` (first home; so the photo strip below uses `closing-tan-house`, never the same photo twice on a page) | `lauren-prairie` in Meet Lauren; `family-sunflare` with `ranch-herd-tall`; `living-western-hills` (Sell move); `woodridge-exterior`; four closing photos, four sold homes; `lauren-front-door` by the form |
+| Sell | `lauren-front-door` | | Three interiors; the film panel (the teaser behind its button, poster `film-teaser-poster`); four sold homes |
 | Fort Riley | `balcony-flint-hills` | `town-ks-hill`, above the drive times | |
-| K-State | `town-anderson-hall`, full screen | `town-stadium` | |
+| K-State | `town-anderson-wide`, full screen | `town-stadium` | |
 | First-time buyers | `sold-split-level` | | `closing-covered-porch` |
 | About | `lauren-prairie` | | `family-closeup`; **`lauren-film`**, her film portrait; two mini-session photos; `ranch-prairie`, `kendall-heifer`, `ranch-herd`; `family-sunset-road` |
 | Community | `town-manhattan-sign`, full screen | `town-poyntz`, `town-aggieville-arch`, `town-courthouse`, `town-city-park-pool` | Six mini-session photos; `family-walking` |
@@ -129,13 +130,11 @@ All are from Avi's LATITUDE THIRTY NINE° film, prepared by `scripts/prep-photos
 | On the site | File in `From Film/` |
 | --- | --- |
 | `town-aggieville-arch` | `aggieville_arch.jpg` |
-| `town-anderson-hall` | `anderson_hall_sunset.jpg` |
+| `town-anderson-wide` | `anderson_campus_wide.jpg` (the whole hall; the old close crop is retired) |
 | `town-city-park-pool` | `city_park_pool_aerial.jpg` |
 | `town-courthouse` | `downtown_courthouse_aerial.jpg` |
-| `town-courthouse-tower` | `downtown_historic_building.jpg` |
 | `town-ks-hill` | `ks_hill_river_aerial.jpg` |
 | `town-manhattan-sign` | `manhattan_hillside_sign_b.jpg` |
-| `town-manhattan-aerial` | `manhattan_town_aerial.jpg` |
 | `town-poyntz` | `poyntz_downtown_aerial.jpg` |
 | `town-stadium` | `kstate_stadium_west.jpg`, cropped to the towers |
 | `lauren-film` | `lauren_film_entry_b.jpg`, cropped |
@@ -160,7 +159,7 @@ The coach sorted the audit and a copy review into one list, which wins over `LF-
 - **Reviews:** one set per page, and Home doesn't repeat the inner pages. Home: Ashley B. in the Fort Riley section, then Dakota M., Monique E., Josh E. Fort Riley: Zac S., Kyle K. First-time buyers: Blake W., Chelsey W. About: Linnea R. Sell: Jacob M. Reviews: all ten. **Never bring back Lindsey B.** (fair housing) **or James O.** (24-hour sale).
 - **Review button:** "Read more" / "Show less" everywhere, from `src/scripts/read-more.ts`. It measures each review and only shows on ones that are cut off. Reviews of 300 characters or fewer never fold.
 - **House numbers:** `prep-photos.mjs` has `clone`, `fill` and `bridge` for covering numbers without a visible patch. Check any new house photo at full size, not at the size shown.
-- **Sell film:** `npm run film -- "/path/to/film.mov"` makes the 1080p and 720p files and the poster. The original is in `/Users/avicohen/Code/LATITUDE-THIRTY-NINE-website/video/`; only read it. Nothing downloads until someone presses play.
+- **Sell film:** `npm run film -- "/path/to/film.mov"` makes the 1080p and 720p files. The silent teaser behind the panel (`film-teaser*.mp4` plus its poster, in `public/films/`) was copied from `LATITUDE-THIRTY-NINE-website/site/assets/video/`; it plays muted and looped only while the panel is on screen, and not at all with reduced motion. The original is in `/Users/avicohen/Code/LATITUDE-THIRTY-NINE-website/video/`; only read it. Nothing downloads until someone presses play.
 - **PDF and share card:** both use the site's colors, and `npm run guide` now makes both.
 - **Contact:** on desktop the form has the office details beside it, and the photo sits beside the opening words.
 - **Kept on purpose** (checklist section 1): client photos with dogs, the "4th St" sign, "Start With Your Gate", the KS hill photo, section order and captions.
