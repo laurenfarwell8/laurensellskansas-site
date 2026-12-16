@@ -17,12 +17,12 @@ import herd from '../assets/photos/ranch-herd-tall.jpg';
 import hill from '../assets/photos/town-ks-hill.jpg';
 import anderson from '../assets/photos/town-anderson-wide.jpg';
 import covered from '../assets/photos/closing-covered-porch.jpg';
-import living from '../assets/photos/living-western-hills.jpg';
+import phone from '../assets/photos/lauren-phone.jpg';
 const paths = [
   { href: '/fort-riley/', src: hill, alt: 'The Kansas River, a highway bridge and the KS letters on a green hillside in Manhattan, seen from the air', cap: 'The Kansas River and the KS hill, Manhattan', pos: '40% 50%', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
   { href: '/k-state/', src: anderson, alt: 'Anderson Hall and the Kansas State campus from the air at sunset', cap: 'Anderson Hall, K-State', pos: '58% 45%', h: 'K-State families', p: 'Compare buying near campus against four years of rent, with property management ready after graduation.', go: 'K-STATE' },
   { href: '/first-time-buyers/', src: covered, alt: 'A couple holding an oversized house key on the porch of their new home in Manhattan, Kansas', cap: 'Keys in hand, closing day', pos: '8% 50%', h: 'Your first home', p: 'Plain-English steps, real monthly numbers, and zero rushing—from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
-  { href: '/sell/', src: living, alt: 'Living room with tall windows looking out over the hills', h: 'Selling your home', p: 'Priced from real local sales, professionally photographed, and managed calmly from listing day to closing.', go: 'SELL' },
+  { href: '/sell/', src: door, alt: 'Lauren Farwell smiling as she holds open the front door of a home', cap: 'Lauren, opening the door', pos: '70% 38%', h: 'Selling your home', p: 'Priced from real local sales, professionally photographed, and managed calmly from listing day to closing.', go: 'SELL' },
 ];
 // The covered-porch couple is in the "first home" tile above, so the strip below uses a different closing photo.
 const album = [closings.dogs, closings.sign, closings.tan, closings.long];
@@ -133,8 +133,8 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     </div>
   </section>
 
-  <section class="talk" id="contact">
-    <Photo src={door} alt="Lauren Farwell holding open the front door of a home" sizes="(max-width:1000px) 100vw, 46vw" />
+  <section class="talk island" id="contact">
+    <Photo src={phone} alt="Lauren Farwell smiling on a phone call, sitting on a kitchen island" sizes="(max-width:1000px) 100vw, 46vw" />
     <div class="txt rv-in">
       <TalkForm>
         <p class="eyebrow">Let’s talk</p>
@@ -154,6 +154,9 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
 </script>
 <style>
 .keep{white-space:nowrap}
+
+/* the phone photo is tall: keep her face, smile and phone in the frame */
+.talk.island :global(picture img){object-position:50% 8%}
 
 /* the headline breaks by sentence, and never leaves one short word on a line */
 .lines{text-wrap:wrap}

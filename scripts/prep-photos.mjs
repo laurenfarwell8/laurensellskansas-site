@@ -27,6 +27,7 @@ const tones = {
 const selects = [
   { out: 'lauren-prairie', src: `${PRO}/pro_lauren_prairie_golden_portrait.jpg` },
   { out: 'lauren-front-door', src: `${PRO}/pro_lauren_front_door_welcome.jpg`, max: 3000 },
+  { out: 'lauren-phone', src: 'Lauren Pictures/LaurenF_3.jpg', max: 3000 },
   { out: 'lauren-kitchen', src: 'Lauren Pictures/LaurenF_1.jpg', max: 3000 },
   { out: 'kendall-heifer', src: 'From Lauren/kendall_heifer_bokeh.jpg' },
 

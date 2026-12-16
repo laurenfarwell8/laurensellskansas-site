@@ -37,7 +37,8 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 | Image | Who is in it | Where | OK'd |
 | --- | --- | --- | --- |
 | `lauren-prairie.jpg` | Lauren | About (main photo), Home (Meet Lauren) | [ ] Lauren |
-| `lauren-front-door.jpg` | Lauren | Sell (main photo), Home and Contact (by the form) | [ ] Lauren |
+| `lauren-front-door.jpg` | Lauren | Sell (main photo), Home ("Selling your home" tile), Contact (by the form) | [ ] Lauren |
+| `lauren-phone.jpg` (from `Lauren Pictures/LaurenF_3.jpg`) | Lauren, on a phone call at a kitchen island | Home (by the form) | [ ] Lauren |
 | `lauren-film.jpg` (from `Manhattan Frames/From Film/lauren_film_entry_b.jpg`) | Lauren, a still from the LATITUDE THIRTY NINE° film | About | [ ] Lauren |
 | `lauren-kitchen.jpg` | Lauren in a kitchen. Her own photo, unedited | Home (top of the page; the video was removed because she said it doesn't look like her) | [ ] Lauren |
 | `family-sunflare.jpg` | Lauren, Eric, Easton, Kendall, Lucas (children's faces) | Home | [ ] Lauren |

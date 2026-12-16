@@ -108,7 +108,7 @@ npm run film -- "/path/to/film.mov"   # remakes the full Sell film files; needs 
 
 | Page | Opens with | Manhattan photos | Other photos |
 | --- | --- | --- | --- |
-| Home | `lauren-kitchen`, a still | Four moves: `town-ks-hill` (Fort Riley), `town-anderson-wide` (K-State), `closing-covered-porch` (first home; so the photo strip below uses `closing-tan-house`, never the same photo twice on a page) | `lauren-prairie` in Meet Lauren; `family-sunflare` with `ranch-herd-tall`; `living-western-hills` (Sell move); `woodridge-exterior`; four closing photos, four sold homes; `lauren-front-door` by the form |
+| Home | `lauren-kitchen`, a still | Four moves: `town-ks-hill` (Fort Riley), `town-anderson-wide` (K-State), `closing-covered-porch` (first home; so the photo strip below uses `closing-tan-house`), `lauren-front-door` (selling). `lauren-phone` sits beside the form. Never the same photo twice on a page. The couch interior (`living-western-hills`) is off Home for good and stays on Sell | `lauren-prairie` in Meet Lauren; `family-sunflare` with `ranch-herd-tall`; `living-western-hills` (Sell move); `woodridge-exterior`; four closing photos, four sold homes; `lauren-front-door` by the form |
 | Sell | `lauren-front-door` | | Three interiors; the film panel (the teaser behind its button, poster `film-teaser-poster`); four sold homes |
 | Fort Riley | `balcony-flint-hills` | `town-ks-hill`, above the drive times | |
 | K-State | `town-anderson-wide`, full screen | `town-stadium` | |
