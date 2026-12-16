@@ -14,17 +14,18 @@ import prairie from '../assets/photos/lauren-prairie.jpg';
 import door from '../assets/photos/lauren-front-door.jpg';
 import family from '../assets/photos/family-sunflare.jpg';
 import herd from '../assets/photos/ranch-herd-tall.jpg';
-import aerial from '../assets/photos/town-manhattan-aerial.jpg';
-import anderson from '../assets/photos/town-anderson-hall.jpg';
-import courthouse from '../assets/photos/town-courthouse-tower.jpg';
+import hill from '../assets/photos/town-ks-hill.jpg';
+import anderson from '../assets/photos/town-anderson-wide.jpg';
+import covered from '../assets/photos/closing-covered-porch.jpg';
 import living from '../assets/photos/living-western-hills.jpg';
 const paths = [
-  { href: '/fort-riley/', src: aerial, alt: 'Manhattan, Kansas from the air, with trees, rooftops and the city park', cap: 'Manhattan from above', pos: '58% 50%', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
-  { href: '/k-state/', src: anderson, alt: 'Anderson Hall and its lawn at sunset', cap: 'Anderson Hall, K-State', pos: '54% 50%', h: 'K-State families', p: 'Compare buying near campus against four years of rent, with property management ready after graduation.', go: 'K-STATE' },
-  { href: '/first-time-buyers/', src: courthouse, alt: 'Limestone courthouse with a clock tower in downtown Manhattan', cap: 'Downtown Manhattan', pos: '52% 50%', h: 'Your first home', p: 'Plain-English steps, real monthly numbers, and zero rushing—from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
+  { href: '/fort-riley/', src: hill, alt: 'The Kansas River, a highway bridge and the KS letters on a green hillside in Manhattan, seen from the air', cap: 'The Kansas River and the KS hill, Manhattan', pos: '40% 50%', h: 'Moving to Fort Riley', p: 'Tour on live video, get honest eyes on every house, and often close before your moving truck arrives.', go: 'PCS MOVES' },
+  { href: '/k-state/', src: anderson, alt: 'Anderson Hall and the Kansas State campus from the air at sunset', cap: 'Anderson Hall, K-State', pos: '58% 45%', h: 'K-State families', p: 'Compare buying near campus against four years of rent, with property management ready after graduation.', go: 'K-STATE' },
+  { href: '/first-time-buyers/', src: covered, alt: 'A couple holding an oversized house key on the porch of their new home in Manhattan, Kansas', cap: 'Keys in hand, closing day', pos: '8% 50%', h: 'Your first home', p: 'Plain-English steps, real monthly numbers, and zero rushing—from your first lender call to the keys.', go: 'FIRST-TIME BUYERS' },
   { href: '/sell/', src: living, alt: 'Living room with tall windows looking out over the hills', h: 'Selling your home', p: 'Priced from real local sales, professionally photographed, and managed calmly from listing day to closing.', go: 'SELL' },
 ];
-const album = [closings.dogs, closings.sign, closings.covered, closings.long];
+// The covered-porch couple is in the "first home" tile above, so the strip below uses a different closing photo.
+const album = [closings.dogs, closings.sign, closings.tan, closings.long];
 ---
 <Base title="Lauren Farwell, REALTOR® | Keller Williams One Legacy Partners, Manhattan & Fort Riley, KS" description="Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews." over>
   <Opening src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" clip={films.homeHero}>

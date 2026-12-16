@@ -81,13 +81,12 @@ const selects = [
 
   // Stills from the LATITUDE THIRTY NINE film. Already graded: never add a grade or tone here.
   { out: 'town-aggieville-arch', src: `${FILM}/aggieville_arch.jpg` },
-  { out: 'town-anderson-hall', src: `${FILM}/anderson_hall_sunset.jpg` },
+  // Anderson Hall: a high, wide drone shot, so the whole hall (tower and both wings) fits. The tower sits at about 53% across. No grade.
+  { out: 'town-anderson-wide', src: `${FILM}/anderson_campus_wide.jpg` },
   { out: 'town-city-park-pool', src: `${FILM}/city_park_pool_aerial.jpg` },
   { out: 'town-courthouse', src: `${FILM}/downtown_courthouse_aerial.jpg` },
-  { out: 'town-courthouse-tower', src: `${FILM}/downtown_historic_building.jpg` },
   { out: 'town-ks-hill', src: `${FILM}/ks_hill_river_aerial.jpg` },
   { out: 'town-manhattan-sign', src: `${FILM}/manhattan_hillside_sign_b.jpg` },
-  { out: 'town-manhattan-aerial', src: `${FILM}/manhattan_town_aerial.jpg` },
   { out: 'town-poyntz', src: `${FILM}/poyntz_downtown_aerial.jpg` },
   // Cropped to the towers: the university wordmark and the large Powercat on the ends of the building could read as an endorsement.
   { out: 'town-stadium', src: `${FILM}/kstate_stadium_west.jpg`, crop: [0.2865, 0.165, 0.4233, 0.344] },
