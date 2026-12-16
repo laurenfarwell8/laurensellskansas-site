@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "photos": "node scripts/prep-photos.mjs",
     "hero-video": "node scripts/prep-hero-video.mjs",
+    "film": "node scripts/prep-film.mjs",
     "guide": "node scripts/build-guide.mjs"
   },
   "dependencies": {

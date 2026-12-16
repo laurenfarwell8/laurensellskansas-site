@@ -1,19 +1,29 @@
 ---
+// A poster with a play button. The film sits behind it with preload="none", so nothing downloads until someone
+// presses play. Phones get the smaller file, if there is one.
 import type { ImageMetadata } from 'astro';
 import Photo from './Photo.astro';
-interface Props { src: string | null; title: string; poster?: ImageMetadata; posterAlt?: string; pos?: string; eager?: boolean }
-const { src, title, poster, posterAlt = '', pos, eager } = Astro.props;
+interface Props { src: string | null; small?: string | null; title: string; poster: ImageMetadata; posterAlt?: string; pos?: string }
+const { src, small, title, poster, posterAlt = '', pos } = Astro.props;
 ---
-<div class:list={['film', { still: !src && !poster }]} data-film={src ?? undefined} style={pos && `--pos:${pos}`}>
-  {poster ? <Photo src={poster} alt={posterAlt} sizes="(max-width:1240px) 100vw, 1176px" widths={[480, 800, 1200, 1800]} eager={eager} /> : <div class="type"><slot /></div>}
-  {src && <button class="play" type="button" aria-label={`Play ${title}`}><span>Play the film</span></button>}
+<div class="film" data-film={src ? '' : undefined} style={pos && `--pos:${pos}`}>
+  {src && <video controls preload="none" playsinline aria-label={title}>
+    {small && <source src={small} type="video/mp4" media="(max-width:767px)" />}
+    <source src={src} type="video/mp4" />
+  </video>}
+  <div class="cover">
+    <Photo src={poster} alt={posterAlt} sizes="(max-width:1480px) 100vw, 1368px" widths={[480, 800, 1200, 1600, 2200]} />
+    {src && <button class="play" type="button" aria-label={`Play the film: ${title}`}><span>Play the film</span></button>}
+  </div>
 </div>
 {src && <script>
   document.querySelectorAll<HTMLElement>('[data-film]').forEach((box) => {
+    const v = box.querySelector('video')!;
+    v.tabIndex = -1; // until the cover is gone
     box.querySelector('button')!.addEventListener('click', () => {
-      const v = document.createElement('video');
-      Object.assign(v, { src: box.dataset.film, controls: true, autoplay: true, playsInline: true });
-      box.replaceChildren(v);
+      box.querySelector('.cover')!.remove();
+      v.removeAttribute('tabindex');
+      v.play().catch(() => {});
       v.focus();
     });
   });
