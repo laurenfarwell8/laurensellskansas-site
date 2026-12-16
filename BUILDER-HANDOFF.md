@@ -1,12 +1,12 @@
 # Builder handoff
 
-Updated 2026-12-15, after the design merge and the pre-review audit, for a builder starting with no context.
+Updated 2026-12-15, after the coach's final hit list, for a builder starting with no context.
 
 ## The project in brief
 
 This is the new website for **Lauren Farwell**, REALTOR®, Keller Williams One Legacy Partners, LLC, Manhattan, Kansas. It replaces her Wix site at laurensellskansas.com. **Avi Cohen** (her brother, he/him) is the client contact and the person you'll be talking to. A separate **coach** thread plans the work and writes the copy; Avi pastes its instructions to you. You build, check, push and report back.
 
-**Where it stands:** the design round is finished. Avi approved a **mix** of the two directions, and it's merged to `main` on every page, with real Manhattan photos from Avi's LATITUDE THIRTY NINE° film. All nine pages have the approved copy, and the PCS guide PDF is done. A separate audit then found **4 blockers, so the site isn't ready for Lauren to review**. None of its findings are fixed yet: see "Audit findings" below. **Nothing is online yet:** Netlify is still waiting on Lauren.
+**Where it stands:** the design round is finished. Avi approved a **mix** of the two directions, and it's merged to `main` on every page, with real Manhattan photos from Avi's LATITUDE THIRTY NINE° film. All nine pages have the approved copy, and the PCS guide PDF is done. A separate audit found 4 blockers; they and the rest of the coach's final hit list are **fixed** (see "Final hit list" below). Lauren can review it once Avi has looked. **Nothing is online yet:** Netlify is still waiting on Lauren.
 
 ## Read these
 
@@ -32,7 +32,8 @@ npm run dev        # live-reloading local site
 npm run build      # builds to dist/, staging mode (noindex)
 npm run preview    # serves dist/; see "Local preview" below
 npm run photos     # re-prepares photos from ../Site Photos; add a name to do only some: npm run photos -- closing
-npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
+npm run guide      # rebuilds the PCS guide PDF and the share card; needs Google Chrome
+npm run film -- "/path/to/film.mov"   # remakes the Sell film files and poster; needs ffmpeg
 ```
 
 `SITE_ENV=production npm run build` is the launch build: it removes noindex and adds the sitemap. Don't set it on staging.
@@ -42,17 +43,17 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 | Path | Contents |
 | --- | --- |
 | `src/pages/` | The nine pages, `404.astro`, and `thanks/` (general, and the PCS guide download page) |
-| `src/components/` | Shared pieces. `Opening.astro` is the full-screen dark opening (K-State, Community, Home); `PageHero.astro` is the light split one; `Featured.astro` shows one large review with "Read the full review" (`cut={3}` shows three whole sentences first, `center` is for a single quote); `HeroMedia.astro` is the photo or video behind an opening. `Brand.astro` keeps the KW logo beside Lauren's name; `ClosingCta.astro` is the one closing call to action; `NetlifyForm.astro` wraps every form; `Quote.astro` folds long reviews on phones |
+| `src/components/` | Shared pieces. `Opening.astro` is the full-screen dark opening (K-State, Community, Home); `PageHero.astro` is the light split one; `Featured.astro` shows one large review with "Read more" (`cut={3}` shows three whole sentences first, `center` is for a single quote); `HeroMedia.astro` is the photo or video behind an opening. `Brand.astro` keeps the KW logo beside Lauren's name; `ClosingCta.astro` is the one closing call to action; `NetlifyForm.astro` wraps every form; `Quote.astro` folds long reviews on phones |
 | `src/data/site.ts` | Phone, email, links, film slots, guide path |
 | `src/data/sold.ts` | Sold homes and closing photos. `recent` is the "Recently sold" list; Woodridge has no date on file, so it stays out of it |
-| `src/data/reviews.ts` | The 11 full Zillow reviews, word for word |
+| `src/data/reviews.ts` | The 10 full Zillow reviews, word for word |
 | `src/styles/global.css` | All shared styles and the palette. `.dark` turns any section into a dark band |
 | `src/assets/photos/` | Prepared photos. Astro makes the AVIF and WebP sizes at build time |
 | `scripts/prep-photos.mjs` | Crops, grades and covers house numbers. **Reads the originals in `.../LF/Site Photos/` and never changes them** |
-| `public/films/` | Holds `home-hero.mp4`, the homepage video. Add `about-film.mp4` or `latitude-thirty-nine.mp4`, rebuild, and that slot switches on |
+| `public/films/` | Holds `home-hero.mp4`, the homepage video, and the Sell film in two sizes. Add `about-film.mp4`, rebuild, and that slot switches on |
 | `guide/` | HTML, CSS and fonts for the PDF |
 | `public/guides/Fort-Riley-PCS-Home-Buying-Guide.pdf` | The finished PDF. It's committed, because Netlify doesn't rebuild it |
-| `scripts/social-card.html`, `public/social-card.jpg` | Share card. There's no build script: open the HTML at 1200×630 in headless Chrome and save a JPEG. It carries the homepage headline, so update them together |
+| `scripts/social-card.html`, `public/social-card.jpg` | Share card, saved by `npm run guide`. It carries the homepage headline, so update them together |
 | `astro.config.mjs` | Staging/production switch; writes `_headers` and `robots.txt` |
 | `netlify.toml` | Build settings, and redirects from old Wix addresses |
 
@@ -77,7 +78,7 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 - Don't name the charities she supports, or any lender.
 - Client faces are fine on staging. Every one is listed in checklist section 1 and needs a sign-off before launch. Add any new one to the list.
 - Keep house numbers and street signs out of client photos.
-- Lauren's professional photos are in `.../LF/Site Photos/From Lauren/Pro/`. Use at most one of the two older family photos there (the kids are much younger), never beside the recent ones; none is used now. No dog photos. For Kendall use `kendall_heifer_bokeh.jpg`, not the `_original` or `_clean` versions. Don't use anything in `_to_delete`.
+- Lauren's professional photos are in `.../LF/Site Photos/From Lauren/Pro/`. Use at most one of the two older family photos there (the kids are much younger), never beside the recent ones; none is used now. No photos of her own dogs (clients' dogs are fine). For Kendall use `kendall_heifer_bokeh.jpg`, not the `_original` or `_clean` versions. Don't use anything in `_to_delete`.
 
 **Photos**
 - **Never add a color grade** to Lauren's professional photos or to the film stills. They're only cropped, resized and compressed.
@@ -107,7 +108,7 @@ npm run guide      # rebuilds the PCS guide PDF; needs Google Chrome
 | Page | Opens with | Manhattan photos | Other photos |
 | --- | --- | --- | --- |
 | Home | `home-hero.mp4` over the still `lauren-kitchen` | Four moves: `town-manhattan-aerial` (Fort Riley), `town-anderson-hall` (K-State), `town-courthouse-tower` (first home) | `lauren-prairie` in Meet Lauren; `family-sunflare` with `ranch-herd-tall`; `living-western-hills` (Sell move); `woodridge-exterior`; four closing photos, four sold homes; `lauren-front-door` by the form |
-| Sell | `lauren-front-door` | | Three interiors, four sold homes |
+| Sell | `lauren-front-door` | | Three interiors, `latitude-poster` (the film's poster), four sold homes |
 | Fort Riley | `balcony-flint-hills` | `town-ks-hill`, above the drive times | |
 | K-State | `town-anderson-hall`, full screen | `town-stadium` | |
 | First-time buyers | `sold-split-level` | | `closing-covered-porch` |
@@ -145,52 +146,28 @@ Two directions were built, `design-a` (Night Prairie, dark) and `design-b` (Home
 
 ## Done
 
-- All nine pages, the 404 page and both thank-you pages, with the approved copy. The design round changed no approved wording: it only added photo captions and the "Read the full review" button.
-- Photos prepared and placed (see "What's on the pages now"), house numbers covered except the one the audit found (below), every client face listed.
-- PCS guide: two-page PDF, request form (`pcs-guide`), a thank-you page at `/thanks/pcs-guide/` with a download button, and a direct link under the form. The download is **not** automatic; an earlier version of this file said it was.
+- All nine pages, the 404 page and both thank-you pages, with the approved copy. The design round changed no approved wording: it only added photo captions and the review button.
+- Photos prepared and placed (see "What's on the pages now"), house numbers covered, every client face listed.
+- PCS guide: two-page PDF, request form (`pcs-guide`), a thank-you page at `/thanks/pcs-guide/` with a download button, and a direct link under the form. The download starts by itself when the page opens, and the button is the fallback.
 - Six forms coded for Netlify, each with a hidden spam trap: `home-value`, `lets-talk`, `contact`, `pcs-guide`, `k-state`, `first-time-buyer`.
-- Every page checked at 390, 768 and 1440: no sideways scrolling, text sizes, the 2x KW rule, noindex. The audit found a few contrast misses on Home and in the PDF (below). The video, menus, hover photos and review buttons were tested in Chrome.
-- Mobile Lighthouse on a local production build: Home 100, K-State 100, Community 99, About 99 for Performance, and 100 for everything else. The audit ran it again on the staging build: Home, Fort Riley, K-State and Reviews 100, About 99. SEO showed 66, only because of noindex.
+- Every page checked at 390, 768 and 1440: no sideways scrolling, text sizes, the 2x KW rule, noindex. The video, menus, hover photos and review buttons were tested in Chrome.
+- Mobile Lighthouse after the final hit list (2026-12-15, local): Home, Sell and Reviews 100, About 99 for Performance, and 100 for Accessibility and Best Practices. SEO is 100 on a production build, and 66 on staging only because of noindex.
 
-## Audit findings (2026-12-15)
+## Final hit list (2026-12-15), done
 
-A separate session audited `main` at `81a91d3` in Chrome at 390, 768 and 1440. It only reported; **nothing here is fixed, and Avi hasn't said yet which ones to fix**. Copy changes need his or the coach's wording.
+The coach sorted the audit and a copy review into one list, which wins over `LF-SITE-COPY-revised.md` where they differ. What a new builder needs to know from it:
 
-**Blockers**
-
-1. **Fair housing:** "family friendly community" is still in Lindsey B.'s review (`src/data/reviews.ts:17`), on Home, Fort Riley and Reviews. Swapping the review is cleaner than trimming it (checklist section 4).
-2. **House number:** readable on a stake by the garage in `sold-brick-ranch.jpg` (Home and Sell). It's a blur at the sizes shown, but the full-size file is public. Cover it in `scripts/prep-photos.mjs`.
-3. **PDF footer has no license number** (`guide/pcs-guide.html:103`). The site footer has it: SP00235824.
-4. **Home's page title** has Lauren's name without KW (`src/pages/index.astro:29`). Every other title includes it.
-
-**Should fix**
-
-5. Dogs, against the "no dog photos" rule: `closing-brick-dogs` (Home, Reviews) and `session-girl-lab` (Community).
-6. A "4th St" sign is readable in the full-size `town-poyntz` (Community).
-7. Wording for the broker: "family resales" (`index.astro:124`, `SoldStrip.astro:7`), "Most family homes" (`sell.astro:45`), and "Start With Your Gate, Then Pick Your Town" in the PDF (`pcs-guide.html:28`). All are in the approved copy.
-8. "#5 of 466 agents" lacks "by sales volume" (`Proof.astro:7`, `pcs-guide.html:95`).
-9. The PDF says the monthly escrow payment is "exact" (`pcs-guide.html:73`).
-10. Sell has a LATITUDE THIRTY NINE° film section with no film, only a title panel (`sell.astro:43`).
-11. The PDF and the share card still use the old cream. The PDF also uses the old blush and brass (`guide/pcs-guide.css:9`).
-12. Contrast under 4.5:1 on Home: "REALTOR®" over the hero at 390 and 768 (3.5 to 4.1), the "Manhattan from above" caption at 1440 (3.5), and step numbers 01 to 04 (4.0). In the PDF, the section numbers (3.2).
-13. At 390, About's headline ends with "follow-through." alone on a line (`about.astro:29`).
-
-**Small things**
-
-- Reviews called "full, unedited" have a space added between run-on sentences (Dakota M., Monique E., Linnea R.).
-- Linnea R.'s "sold quickly" is close to the no-fast-sales rule.
-- Section order differs from the copy file on Home, Fort Riley and Contact.
-- Visible patches where details were covered in `closing-covered-porch` and `closing-long-porch`.
-- The main photos on Fort Riley, First-time buyers and Contact are slightly soft on high-resolution desktop screens.
-- Single words left alone in small headings on First-time buyers ("assessments)") and Community ("REALTORS®", "PTO").
-
-**Passed:** the homepage video (plays once, holds on a smiling frame, doesn't load with reduced motion), all six forms' setup, internal links, PDF page count and fonts, noindex settings. Her name is at most 1.95x the KW lettering, so there's almost no room to make it bigger.
-
-**Couldn't be checked:** the Zillow and KW home search links block automated checks, so click both by hand.
+- **Reviews:** one set per page, and Home doesn't repeat the inner pages. Home: Ashley B. in the Fort Riley section, then Dakota M., Monique E., Josh E. Fort Riley: Zac S., Kyle K. First-time buyers: Blake W., Chelsey W. About: Linnea R. Sell: Jacob M. Reviews: all ten. **Never bring back Lindsey B.** (fair housing) **or James O.** (24-hour sale).
+- **Review button:** "Read more" / "Show less" everywhere, from `src/scripts/read-more.ts`. It measures each review and only shows on ones that are cut off. Reviews of 300 characters or fewer never fold.
+- **House numbers:** `prep-photos.mjs` has `clone`, `fill` and `bridge` for covering numbers without a visible patch. Check any new house photo at full size, not at the size shown.
+- **Sell film:** `npm run film -- "/path/to/film.mov"` makes the 1080p and 720p files and the poster. The original is in `/Users/avicohen/Code/LATITUDE-THIRTY-NINE-website/video/`; only read it. Nothing downloads until someone presses play.
+- **PDF and share card:** both use the site's colors, and `npm run guide` now makes both.
+- **Contact:** on desktop the form has the office details beside it, and the photo sits beside the opening words.
+- **Kept on purpose** (checklist section 1): client photos with dogs, the "4th St" sign, "Start With Your Gate", the KS hill photo, section order and captions.
+- **Still limited:** the Fort Riley main photo is only 1280px wide at the source, so it stays slightly soft on high-resolution desktop screens. A bigger original would fix it.
+- Her name is at most 1.95x the KW lettering, so there's almost no room to make it bigger.
 
 ## Open
-
-First, the **4 audit blockers** above, then the rest of that list, once Avi says which to fix. Also open:
 
 1. **Netlify setup with Lauren** (below). Avi was asked whether she's ready and hasn't answered yet.
 2. **After staging is live**, check:
@@ -199,9 +176,9 @@ First, the **4 audit blockers** above, then the rest of that list, once Avi says
    - Lighthouse on the staging URL (SEO will score lower because of noindex)
    - one test form; ask Avi to confirm it reached laurenfarwell8@gmail.com
    - then report the URL, scores, checklist and assumptions, and stop. No form has ever been submitted for real.
-3. **Lauren's and her broker's confirmations:** checklist section 4. The main ones are the PDF drive times, the new promises, "family friendly community" in Lindsey B.'s review, and the "Verified review on Zillow" captions.
+3. **Lauren's and her broker's confirmations:** checklist section 4. The main ones are the PDF drive times, the new promises, Linnea R.'s "sold quickly", and the "Verified review on Zillow" captions.
 4. **Photo sign-offs:** checklist section 1, plus the photographers' permission. The film stills are approved. Lauren doesn't need a credit and is fine showing client faces. That's her own OK: each client's yes is still open.
-5. **Films:** the homepage video is in. Lauren hasn't approved it yet. The About film doesn't exist yet. The site has stills from Avi's LATITUDE THIRTY NINE° film, but not the film itself: ask him for the file.
+5. **Films:** the homepage video is in. Lauren hasn't approved it yet. The About film doesn't exist yet. The LATITUDE THIRTY NINE° film is on Sell.
 6. **Official KW logo files, and Lauren's new logo.** The site uses rebuilt KW SVGs and a typeset name. The coach said to leave the typeset name for staging.
 7. **Domain and launch:** checklist section 5. Not before Avi says so.
 8. **A suggestion without an answer:** smoother wording for the Fort Riley Google description. The coach's exact wording is in place, so leave it unless Avi raises it.

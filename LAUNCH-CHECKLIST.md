@@ -81,6 +81,17 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 - The film stills have no color changes either. Two are cropped: the stadium (above), and Lauren's film portrait, to leave out the building's street number.
 - Of the listing photos, only `sold-front-porch`, `sold-long-ranch` and `sold-blue-gray` are toned down, picked side by side. The closing photos and client mini sessions still have a light grade.
 
+- House numbers found at full size on 2026-12-15 and covered in the image files: the numbered stake on `sold-brick-ranch`, the plaque over the garage on `sold-split-level`, and the garage plaque **and the owners' name stone** on `sold-blue-gray`. The other sold and closing photos on the site were checked at full size and have none left.
+- The wall patches on `closing-covered-porch` and `closing-long-porch` were redone, so the siding and the porch light look natural.
+
+**Reviewed and kept by the coach (2026-12-15)**
+
+- [x] Client photos with their own dogs (`closing-brick-dogs`, `session-girl-lab`). The "no dogs" rule meant Lauren's own dogs. Everyone in them still needs to say yes, above.
+- [x] The public "4th St" sign in the downtown aerial (`town-poyntz`).
+- [x] "Start With Your Gate, Then Pick Your Town" in the PCS guide.
+- [x] The KS hill photo (`town-ks-hill`). Verified real: it's in the film at about 0:28.
+- [x] The section order, and the added photo captions.
+
 ## 2. Accounts and forms
 
 - [x] Lauren has signed up for Netlify (confirmed 2026-12-15)
@@ -94,7 +105,7 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 
 - [ ] KW's official One Legacy Partners logo files (from KWConnect or the office). The site uses the rebuilt SVGs.
 - [ ] Lauren's new logo. The site uses the mockup's typeset wordmark; she needs to approve it or have one designed.
-- [ ] Films: the homepage video is in. The About film and LATITUDE THIRTY NINE° film are not. Their slots are built and switch on when the files exist: About shows nothing extra until then, and Sell shows a plain LATITUDE THIRTY NINE° title panel.
+- [ ] Films: the homepage video is in. The LATITUDE THIRTY NINE° film is on Sell (2026-12-15), and plays only when someone presses play. The About film doesn't exist yet: its slot is built, and shows nothing until the file is there.
 
 ## 4. Things to confirm (assumed or written by the builder)
 
@@ -102,18 +113,19 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 
 - [ ] **Drive times in the PCS guide:** the gate-by-gate minutes for Ogden, Junction City, Manhattan, and Wamego & St. George.
 - [ ] **Promises added in the new copy:** final walk-through on camera, coordinating repair quotes, remote closing / power of attorney, an "annual" pumpkin patch day, "fall" mini sessions.
-- [ ] **Fair housing (broker's call):** Lindsey B.'s review contains "family friendly community". Swap that review or trim the phrase before launch. It appears on Home, Fort Riley and Reviews. If it's trimmed, the Fort Riley and Reviews pages can no longer call the reviews "full, unedited", so a swap is cleaner.
-- [ ] **"Verified review on Zillow" captions:** confirm each review shows Zillow's verified badge, or change the caption to "Review on Zillow". The 11 reviews: Ashley B., Blake W., Chelsey W., Dakota M., Jacob M., Josh E., Kyle K., Lindsey B., Linnea R., Monique E., Zac S.
+- [x] **Fair housing:** resolved 2026-12-15. Lindsey B.'s review ("family friendly community") was removed from the whole site.
+- [ ] **Linnea R.'s "our home sold quickly" (Lauren and broker):** on About and Reviews. It's her client's sentence, not a claim by Lauren, but check it against the rule of never claiming fast sales.
+- [ ] **"Verified review on Zillow" captions:** confirm each review shows Zillow's verified badge, or change the caption to "Review on Zillow". The 10 reviews: Ashley B., Blake W., Chelsey W., Dakota M., Jacob M., Josh E., Kyle K., Linnea R., Monique E., Zac S.
 - [ ] **Zillow's terms** on reusing full review text.
-- [ ] **Specials (special assessments) wording:** First-time buyers page, K-State page, and the PCS guide. The guide says checking them makes the monthly escrow payment "exact"; escrow amounts can change from year to year.
+- [ ] **Specials (special assessments) wording:** First-time buyers page, K-State page, and the PCS guide. The guide now says checking them makes the monthly payment "estimate" accurate (it used to say "exact").
 - [ ] **Office address** still current: 2630 Farm Bureau Rd, Suite A, Manhattan, KS 66502 (site and PDF).
 
 Also worth a look, found while building:
 
-- [ ] **Lindsey or Lindsay B.?** The new copy says "Lindsey B."; our earlier notes from Zillow have the reviewer as "lindsay byers".
-- [ ] **"#5 of 466 agents"** now appears without "by sales volume" in the homepage strip and the PDF. The approved wording in the handoff includes it, and the About page still has it.
+- [x] **"#5 of 466 agents"** says "by sales volume" everywhere again (2026-12-15).
+- [ ] **Zillow and KW search links** (Read all 87 on Zillow; Search homes): click both by hand. Those sites block automated checks.
 - [ ] **LATITUDE THIRTY NINE° as "12-residence"** is new in this copy. Confirm the number.
-- [ ] Linnea R.'s review says "our home sold quickly". It's her client's sentence, not a claim by Lauren, but check it against the rule of never claiming fast sales.
+- [ ] **The LATITUDE THIRTY NINE° film on Sell** shows K-State stadium shots with logos (about 1:27 to 1:29, briefly at 1:30) and people swimming and playing in City Park (about 0:13 to 0:15). Both are in the original film. Confirm Lauren and her broker are fine with them on her site.
 
 **Reviews**
 - Full reviews, word for word from `LF-SITE-COPY-revised.md`. The only change is a space added where two sentences ran together (Dakota M., Monique E., Linnea R.).
@@ -145,7 +157,7 @@ Also worth a look, found while building:
 
 ## 6. Where the copy comes from
 
-All nine pages use `LF-SITE-COPY-revised.md` (2026-12-15), and the PDF uses `Fort-Riley-PCS-Guide.md`. A line-by-line check found every line present. The only lines in that file that are no longer on the site are three photo captions, *Raven*, *Bailey* and *Client trivia*, which went when their photos did. The copy before that, with its own line list, is in git history.
+All nine pages use `LF-SITE-COPY-revised.md` (2026-12-15), and the PDF uses `Fort-Riley-PCS-Guide.md`. A line-by-line check found every line present. The coach's final hit list (2026-12-15) then changed a few lines and the reviews on each page. Where they differ, the hit list wins, and the site is right. The only lines in that file that are no longer on the site are three photo captions, *Raven*, *Bailey* and *Client trivia*, which went when their photos did. The copy before that, with its own line list, is in git history.
 
 These are the only words on the site that aren't in that file:
 
@@ -157,15 +169,15 @@ These are the only words on the site that aren't in that file:
 | Page not found | This page moved without leaving a forwarding address. Try the menu above, or tell me what you were looking for. | [ ] |
 | Homepage cards: links | PCS moves · K-State · First-time buyers · Sell | [ ] |
 | Photo captions | Sold · Sold · Woodridge · #SoldWithLauren · Aggieville · Downtown Manhattan · City Park · Anderson Hall, K-State · Manhattan from above | [ ] |
-| Long reviews, on phones | Read more · Read less | [ ] |
-| Large reviews (Home, Fort Riley, First-time buyers, About): button | Read the full review · Read less | [ ] |
+| Reviews too long to show whole | Read more · Show less *(from the coach)* | [ ] |
+| Sell, on the film | Play the film | [ ] |
 | Form hints and menu choices | Examples inside form boxes, and the options in each drop-down | [ ] |
 
 ### Google titles and descriptions
 
 | Page | Title and description | Lauren |
 | --- | --- | --- |
-| Home | Lauren Farwell, REALTOR® · Manhattan, KS & Fort Riley<br>Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews. | [ ] |
+| Home | Lauren Farwell, REALTOR® · Keller Williams One Legacy Partners, Manhattan & Fort Riley, KS<br>Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews. | [ ] |
 | Sell | Sell Your Home in Manhattan, KS · Lauren Farwell, KW One Legacy Partners<br>Selling around Manhattan, KS? Pricing from real local sales, professional photography on every listing, and straight updates by text or call. | [ ] |
 | Fort Riley | Fort Riley PCS Home Buying · Lauren Farwell, KW One Legacy Partners<br>PCSing to Fort Riley? Tour on live video, get honest eyes on every house, and many close before their moving truck arrives, with a former Fort Riley teacher. | [ ] |
 | K-State | Buying Near K-State · Lauren Farwell, KW One Legacy Partners<br>Buying a house for a K-State student instead of paying four years of rent? Honest local numbers, and property management ready after graduation. | [ ] |
