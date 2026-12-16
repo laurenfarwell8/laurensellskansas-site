@@ -111,7 +111,7 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 ### Lauren to confirm before launch
 
 - [ ] **Drive times in the PCS guide:** the gate-by-gate minutes for Ogden, Junction City, Manhattan, and Wamego & St. George.
-- [ ] **Promises added in the new copy:** final walk-through on camera, coordinating repair quotes, remote closing / power of attorney, an "annual" pumpkin patch day, "fall" mini sessions.
+- [ ] **Promises added in the new copy:** final walk-through on video, coordinating repair quotes, remote closing / power of attorney, an "annual" pumpkin patch day, "fall" mini sessions.
 - [x] **Fair housing:** resolved 2026-12-15. Lindsey B.'s review ("family friendly community") was removed from the whole site.
 - [ ] **About subline quote:** "It's still the best training I ever had for this job." (and "five years teaching kindergarten on Fort Riley"). Confirm both are accurate and in Lauren's voice.
 - [ ] **Linnea R.'s "our home sold quickly" (Lauren and broker):** on About and Reviews. It's her client's sentence, not a claim by Lauren, but check it against the rule of never claiming fast sales.
@@ -124,7 +124,7 @@ Also worth a look, found while building:
 
 - [x] **"#5 of 466 agents"** says "by sales volume" everywhere again (2026-12-15).
 - [ ] **Zillow and KW search links** (Read all 87 on Zillow; Search homes): click both by hand. Those sites block automated checks.
-- [ ] **LATITUDE THIRTY NINE° as "12-residence"** is new in this copy. Confirm the number.
+- [ ] **LATITUDE THIRTY NINE° as a "12-unit" building** is new in this copy (it was "12-residence"). Confirm the number.
 - [ ] **The Sell teaser** ends on the building's own street number, "1207" (a plaque and a post), and shows the LATITUDE THIRTY NINE° name. It's the same teaser as on the building's own site, so the number is already public. Confirm Lauren is fine with it, or ask Avi for a version that ends earlier.
 - [ ] **The LATITUDE THIRTY NINE° film on Sell** shows K-State stadium shots with logos (about 1:27 to 1:29, briefly at 1:30) and people swimming and playing in City Park (about 0:13 to 0:15). Both are in the original film. Confirm Lauren and her broker are fine with them on her site.
 

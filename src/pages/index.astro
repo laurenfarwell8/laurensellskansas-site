@@ -31,7 +31,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
   <Opening src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen">
       <p class="eyebrow">Manhattan · Fort Riley · <span class="keep">Junction City ·</span> <span class="keep">Flint Hills, KS</span></p>
       <h1 class="lines"><span>Manhattan native.</span> <span>Former Fort <span class="keep">Riley teacher.</span></span> <span><span class="keep">500+ homes</span> across <span class="keep">the Flint Hills.</span></span></h1>
-      <p class="lead">Whether you’re PCSing to Fort Riley, buying your first house, weighing a <span style="white-space:nowrap">K-State</span> property, or ready to sell—you get straight answers, calm execution, and a neighbor who actually knows these streets. Most of my business comes from past clients and the friends they send my way.</p>
+      <p class="lead">Buying your first house, moving to Fort Riley, looking near <span style="white-space:nowrap">K-State</span>, or ready to sell—I’ll walk you through it plainly, tell you what I actually see, and keep the deal on track. Most of my business comes from past clients and the friends they send my way.</p>
       <div class="ctas"><a class="btn" href="#contact">Let’s talk</a><a class="btn ghost" href="#home-value">What’s my home worth?</a></div>
   </Opening>
   <Proof />
@@ -55,8 +55,8 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     <div class="wrap">
       <div class="intro rv-in">
         <p class="eyebrow">Start where you are</p>
-        <h2>Four common moves. One straight plan.</h2>
-        <p class="lead">Every move around here comes with its own clock and its own math. Pick the one that fits you, and I’ll show you how I handle it.</p>
+        <h2>Where are you starting from?</h2>
+        <p class="lead">Different moves, different timelines. Pick the one that fits yours.</p>
       </div>
       <div class="moves" data-moves>
         <div class="frame">{paths.map((x, i) => <figure class:list={[{ on: i === 0 }]} style={x.pos && `--pos:${x.pos}`}><Photo src={x.src} alt={x.alt} sizes="(max-width:1000px) 1px, 90vw" widths={[480, 800, 1200, 1600]} />{x.cap && <figcaption>{x.cap}</figcaption>}</figure>)}</div>
@@ -89,7 +89,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     <div class="wrap">
       <div class="rv-in">
         <p class="eyebrow">Selling</p>
-        <h2>Priced from real sales. Shown like it matters. Handled without the drama.</h2>
+        <h2>Priced from real sales. Photographed well. Handled without the mess.</h2>
       </div>
       <figure class="house shot rv-in"><Photo src={homes.woodridge.src} alt={homes.woodridge.alt} sizes="(max-width:1000px) 110vw, 1400px" widths={[640, 900, 1200, 1600, 2200]} /><figcaption>{homes.woodridge.cap}</figcaption></figure>
       <div class="under">
@@ -97,7 +97,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
         <li>Pricing built from your street, not an online estimate</li>
         <li>Professional photography on every listing, and video when it helps your home</li>
         <li>Staging and repair advice before you list</li>
-        <li>Problems handled behind the scenes, so you get solutions, not stress</li>
+        <li>When something comes up during inspection or closing, I deal with it and bring you options</li>
         <li>Updates by text or call at every step</li>
         </ul>
         <HomeValueForm />
