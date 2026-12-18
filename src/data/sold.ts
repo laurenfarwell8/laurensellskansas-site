@@ -6,6 +6,7 @@ import brickRanch from '../assets/photos/sold-brick-ranch.jpg';
 import dogs from '../assets/photos/closing-brick-dogs.jpg';
 import sign from '../assets/photos/closing-sold-sign.jpg';
 import covered from '../assets/photos/closing-covered-porch.jpg';
+import gray from '../assets/photos/closing-gray-ranch.jpg';
 import long from '../assets/photos/closing-long-porch.jpg';
 import tan from '../assets/photos/closing-tan-house.jpg';
 
@@ -25,6 +26,7 @@ export const closings = {
   dogs: { src: dogs, alt: 'Two clients and their two dogs with a #SoldWithLauren key on a brick front porch', cap: '#SoldWithLauren' },
   sign: { src: sign, alt: 'Two clients holding a red SOLD sign in front of a stucco home', cap: 'Sold' },
   covered: { src: covered, alt: 'Two clients holding a #SoldWithLauren key under a covered front porch', cap: '#SoldWithLauren' },
+  gray: { src: gray, alt: 'A couple holding their baby in front of their new gray ranch home', cap: '#SoldWithLauren' },
   long: { src: long, alt: 'Two clients holding a #SoldWithLauren key in front of a long white-railed porch', cap: '#SoldWithLauren' },
   tan: { src: tan, alt: 'Two clients holding a #SoldWithLauren key in front of a tan ranch home', cap: '#SoldWithLauren' },
 };

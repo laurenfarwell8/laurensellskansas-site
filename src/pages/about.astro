@@ -8,17 +8,14 @@ import ClosingCta from '../components/ClosingCta.astro';
 import { films } from '../data/site';
 import { reviews } from '../data/reviews';
 import closeup from '../assets/photos/family-closeup.jpg';
-import road from '../assets/photos/family-sunset-road.jpg';
+import blanket from '../assets/photos/family-fall-blanket.jpg';
 import land from '../assets/photos/ranch-prairie.jpg';
 import herd from '../assets/photos/ranch-herd.jpg';
-import sitting from '../assets/photos/session-sitting.jpg';
-import redDress from '../assets/photos/session-red-dress.jpg';
 import prairie from '../assets/photos/lauren-prairie.jpg';
-import film from '../assets/photos/lauren-film.jpg';
 import kendall from '../assets/photos/kendall-heifer.jpg';
 ---
-<Base title="About Lauren Farwell, REALTOR® | KW One Legacy Partners, Manhattan, KS" description="Manhattan native, K-State grad and former Fort Riley kindergarten teacher. 11 years and 500+ homes across the Flint Hills.">
-  <PageHero eyebrow="About Lauren" title={'From a Fort Riley classroom to 500+\u00a0homes across the\u00a0Flint\u00a0Hills.'} src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" pos="50% 40%">
+<Base title="About Lauren Farwell, REALTOR® | KW One Legacy Partners, Manhattan, KS" description="Manhattan native, K-State grad and former Fort Riley kindergarten teacher. 11 years and 500+ homes sold across the Flint Hills.">
+  <PageHero eyebrow="About Lauren" title={'From a Fort Riley classroom to 500+\u00a0homes sold across the\u00a0Flint\u00a0Hills.'} src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" pos="50% 40%">
     <p class="lead">Before I sold my first house, I spent five years teaching kindergarten on Fort Riley. It’s still the best training I ever had for this job.</p>
   </PageHero>
   {films.about && <div class="wrap" style="padding-top:110px"><Film src={films.about} title="Lauren’s story" poster={closeup} posterAlt="Lauren and Eric with their three kids in a prairie field at sunset" /></div>}
@@ -27,28 +24,29 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
     <div class="wrap">
       <div class="say rv-in">
         <h2>Rooted in Manhattan. Built on plain talk <span style="white-space:nowrap">and follow-through.</span></h2>
-        <p>I didn’t pick the Flint Hills out of a business plan. I grew up here.</p>
       </div>
       <figure class="shot rv-in"><Photo src={closeup} alt="Lauren and Eric with their three kids in a prairie field at sunset" sizes="(max-width:1000px) 110vw, 1250px" widths={[640, 900, 1200, 1600, 2200]} /></figure>
-      <div class="story">
-      <figure class="shot rv-in"><Photo src={film} alt="Lauren Farwell in a black blazer in front of a limestone wall" widths={[400, 640, 960]} sizes="(max-width:1000px) 100vw, 520px" /></figure>
+    </div>
+  </section>
+
+  <section class="bio">
+    <div class="wrap">
       <div class="prose rv-in">
-        <p>I was raised in Manhattan, graduated from Kansas State University with a degree in elementary education, and earned a Master of Education from Baker University. For five years I taught kindergarten at Jefferson Elementary on Fort Riley. Teaching military kids showed me what PCS orders do to a family. It also taught me how to keep twenty things moving at once without making anyone else feel the stress.</p>
-        <p>In 2015 I brought that same approach into real estate with Keller Williams One Legacy Partners, LLC. Since then I’ve helped clients buy and sell 500+ homes across Manhattan, Junction City, Fort Riley, Wamego, Ogden, St. George, and the surrounding Flint Hills—from starter homes to new construction. I ranked #5 of 466 agents by sales volume in the 2026 FHAR MLS, I’m rated 5.0 across 87 Zillow reviews (every one of them five stars), and I was named to the 2025 “20 Under 40” class by the Manhattan, Junction City, and Wamego chambers of commerce.</p>
-      </div>
+        <p>Born and raised in Manhattan, Kansas, Lauren Farwell has a lifelong love for the Flint Hills and the community she is proud to call home. With over 11 years of real estate experience, Lauren has built her business on genuine relationships, trust, and a passion for helping people navigate one of life’s biggest decisions.</p>
+        <p>Whether working with first-time homebuyers, growing families, military families relocating to or from Fort Riley, or seasoned investors, Lauren understands that every client and every transaction is unique. She prides herself on providing honest advice, strong communication, and the attention to detail needed to make buying or selling a home as smooth and enjoyable as possible. For Lauren, the greatest compliment is when past clients become lifelong friends and confidently refer their family and friends her way.</p>
+        <p>Before beginning her real estate career, Lauren earned her bachelor’s degree in Elementary Education from Kansas State University and her master’s degree from Baker University. She spent five years teaching kindergarten at Fort Riley, where she developed a special appreciation for military families and the challenges of relocation. Today, as a Military Relocation Professional, she continues to have a passion for serving those who serve our country. In 2024, Lauren was recognized among the top 5% of Keller Williams Military agents.</p>
+        <p>Giving back to her community is also incredibly important to Lauren. She currently serves as Board President of Wonder Workshop Children’s Museum and has been actively involved with the Flint Hills Association of Realtors Community Outreach Committee for more than a decade. She was also honored as a recipient of the area’s 20 Under 40 recognition.</p>
+        <p>Outside of real estate, Lauren’s favorite role is being a wife and mom. She and her husband, Eric, are raising their three children, Easton, Kendall, and Lucas, on their little piece of the Flint Hills, surrounded by cows, dogs, cats, and plenty of outdoor adventures. Whether they’re cheering on the Wildcats, traveling, or spending time with family and friends, they love making memories together.</p>
+        <p>Lauren truly believes real estate is about so much more than buying and selling houses. It’s about people, relationships, and helping others find their place in a community she loves. She would be honored to help you with your next chapter!</p>
       </div>
     </div>
   </section>
 
   <section class="since">
     <div class="wrap">
-      <div class="pics">
-        <figure class="shot rv-in"><Photo src={redDress} alt="Two clients hugging at sunset, one in a red dress" sizes="(max-width:1000px) 76vw, 420px" /></figure>
-        <figure class="shot rv-in"><Photo src={sitting} alt="A client family of six sitting together in the grass" sizes="(max-width:1000px) 100vw, 580px" /><figcaption>Client photo sessions</figcaption></figure>
-      </div>
       <div class="prose rv-in">
         <p>Most of my business comes from past clients and the friends they send my way—that means more to me than any ranking. I still love handing keys to a first-time buyer who thought the process would be overwhelming, or closing for a military family who chose their house on a video call. Because life here moves on orders and graduation dates, I also own Lux Group Property Management, so clients who relocate or finish at K-State have someone they already trust to look after their home.</p>
-        <p>Outside of real estate, I spent four years as board president of Wonder Workshop Children’s Museum and serve on the Community Outreach Committee of the Flint Hills Association of REALTORS® and the Riley County Grade School PTO. Home is L&amp;F Angus Acres with my husband Eric, a 6th grade teacher, our kids Easton, Kendall, and Lucas. If you’re buying, selling, or just trying to figure out what makes sense next, I’d be glad to talk it through.</p>
+        <p>I currently serve as Board President of Wonder Workshop Children’s Museum, and I’m on the Community Outreach Committee of the Flint Hills Association of REALTORS® and the Riley County Grade School PTO. If you’re buying, selling, or just trying to figure out what makes sense next, I’d be glad to talk it through.</p>
         <p class="more-link"><a class="link" href="/community/">More about the community work <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
@@ -60,7 +58,6 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
       <div class="wrap rv-in">
         <p class="eyebrow">Off the clock</p>
         <h2>Home is L&amp;F Angus Acres.</h2>
-        <p class="lead">It’s our family’s cattle ranch in northern Riley County, and it’s where you’ll find Eric, the kids, and me when I’m not showing houses.</p>
       </div>
     </div>
     <div class="wrap ranch">
@@ -68,7 +65,7 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
       <figure class="shot rv-in"><Photo src={herd} alt="Black Angus cow with a red L&F ear tag, standing in prairie grass" sizes="(max-width:1000px) 100vw, 900px" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
     </div>
   </section>
-  <figure class="band"><Photo src={road} alt="Lauren, Eric and their three kids holding hands on a gravel road at sunset" sizes="(max-width:1000px) 140vw, 100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
+  <figure class="band"><Photo src={blanket} alt="Lauren, Eric and their three kids sitting on a blanket among fall trees" sizes="100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
 
   <section class="s said">
     <div class="wrap rv-in"><Featured list={[reviews.linnea]} cut={2} center /></div>
@@ -78,15 +75,14 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
 <style>
 .say{text-align:center;display:grid;justify-items:center;gap:26px;margin-bottom:72px}
 .say h2{font-size:clamp(38px,5.4vw,76px);max-width:15em}
-.say p{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.1vw,30px);line-height:1.35;color:var(--rust-text)}
 .roots .wrap>figure :global(img){width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 40%}
-.story{display:grid;grid-template-columns:.8fr 1.1fr;gap:88px;align-items:center;margin-top:88px}
-.story :global(img){width:100%}
-.since .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:88px;align-items:center}
-.pics{display:grid;grid-template-columns:repeat(6,1fr);row-gap:28px}
-.pics figure{grid-column:1/-1}
-.pics figure:first-child{grid-column:1/5}
-.pics :global(img){width:100%}
+/* the full bio: one wide, readable column */
+.bio{padding:96px 0 0}
+.bio .prose,.since .prose{max-width:70ch;margin:0 auto}
+.bio .prose p{font-size:clamp(18px,1.35vw,21px);line-height:1.7}
+.bio .prose p+p,.since .prose p+p{margin-top:1.3em}
+.since{padding:72px 0 0}
+.since .prose{border-top:1px solid var(--line);padding-top:56px}
 .more-link{padding-top:6px}
 /* the ranch: one dark band, then the family on the road, edge to edge */
 .acres{margin-top:140px}
@@ -103,9 +99,10 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
 @media (max-width:1000px){
   .say{text-align:left;justify-items:start;margin-bottom:44px;gap:20px}
   .roots .wrap>figure :global(img){aspect-ratio:4/3;object-position:46% 40%}
-  .story{grid-template-columns:1fr;gap:40px;margin-top:44px}
-  .since .wrap{grid-template-columns:1fr;gap:48px}
-  .pics{row-gap:20px}
+  .bio{padding-top:56px}
+  .bio .prose,.since .prose{max-width:none}
+  .since{padding-top:48px}
+  .since .prose{padding-top:40px}
   .acres{margin-top:84px}
   .land{height:clamp(620px,90vw,820px)}
   .land .wrap{padding-top:60px}
@@ -114,9 +111,10 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
   .land :global(img){inset:0 0 auto;height:132%}
   .ranch{grid-template-columns:1fr;gap:26px;padding-top:24px;padding-bottom:76px}
 }
-/* tablets: portrait beside the story, Kendall beside the cow, so neither fills the screen */
+/* tablets: Kendall beside the cow, so neither fills the screen */
 @media (min-width:640px) and (max-width:1000px){
-  .story{grid-template-columns:.8fr 1.1fr;gap:40px;align-items:start}
   .ranch{grid-template-columns:.8fr 1.1fr}
 }
+/* the family photo is shown whole on phones, so all five faces stay in frame */
+@media (max-width:1000px){.band :global(img){height:auto;aspect-ratio:3/2}}
 </style>

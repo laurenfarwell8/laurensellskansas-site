@@ -274,6 +274,7 @@ html:not(.js) .film .cover{display:none}
   .hero-copy{padding:40px 0 0;gap:22px}
 
   .proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+  .stat b.long{font-size:min(34px,calc((100vw - 2*var(--pad) - 24px) / 2 / 5.9))}
   .split{grid-template-columns:1fr;gap:48px}
   .voices .wrap{grid-template-columns:1fr;gap:44px}
   .talk{display:flex;flex-direction:column;border:0}
@@ -334,5 +335,5 @@ html:not(.js) .film .cover{display:none}
 @media (max-width:359px){
   .brand img{height:32px}.wordmark{font-size:17px}.brand{gap:9px}
   .fbrand img{height:38px}.fbrand .wordmark{font-size:19px}
-  .stat b{font-size:40px}.stat b.long{font-size:28px}
+  .stat b{font-size:40px}
 }

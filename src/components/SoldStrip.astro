@@ -4,7 +4,7 @@ import { recent } from '../data/sold';
 ---
 <section class="s tight-top">
   <div class="wrap">
-    <div class="head rv-in"><div><p class="eyebrow">Recently sold</p><h2>500+ homes across the Flint Hills. Here are a few recent ones.</h2></div><p>Starter homes, resales, and new builds from Manhattan to Junction City.</p></div>
+    <div class="head rv-in"><div><p class="eyebrow">Recently sold</p><h2>500+ homes sold across the Flint Hills. Here are a few recent ones.</h2></div><p>Starter homes, resales, and new builds from Manhattan to Junction City.</p></div>
     <div class="strip">
       {recent.map((h) => <figure class="shot rv-in"><Photo src={h.src} alt={h.alt} widths={[320, 480, 640]} sizes="(max-width:1000px) 50vw, 320px" /><figcaption>{h.cap}</figcaption></figure>)}
     </div>

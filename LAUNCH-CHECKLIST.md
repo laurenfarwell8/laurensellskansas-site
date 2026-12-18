@@ -16,8 +16,9 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 | `closing-brick-dogs.jpg` | `closing_brick_porch_dogs.jpg` | Two clients, two dogs | Home, Reviews | [ ] |
 | `closing-sold-sign.jpg` | `closing_stucco_sold_sign.jpg` | Two clients | Home, Reviews | [ ] |
 | `closing-covered-porch.jpg` | `closing_200_covered_porch.jpg` | Two clients with the big key (real faces: Lauren confirms their consent before launch) | Home ("Your first home" tile), First-time buyers | [ ] |
-| `closing-long-porch.jpg` | `closing_2105_porch.jpg` | Two clients | Home, Reviews | [ ] |
+| `closing-long-porch.jpg` | `closing_2105_porch.jpg` | Two clients | Home | [ ] |
 | `closing-tan-house.jpg` | `closing_2508_tan_house.jpg` | Two clients | Home (photo strip), Reviews | [ ] |
+| `closing-gray-ranch.jpg` | `closing_2909_gray_ranch_baby.jpg` | A couple holding their baby (the baby's face is visible) | Reviews (second photo) | [ ] |
 
 **Client events**
 
@@ -29,8 +30,6 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 | `session-parents-boy.jpg` | `minisession_parents_boy.jpg` | Two adults, **one child** | Community | [ ] |
 | `session-sunlight.jpg` | `minisession_family_sunlight.jpg` | Two adults, **two children** | Community | [ ] |
 | `session-parents-toddler.jpg` | `minisession_parents_toddler.jpg` | Two adults, **one child** | Community | [ ] |
-| `session-sitting.jpg` | `minisession_family_sitting.jpg` | Two adults, **four children** | About | [ ] |
-| `session-red-dress.jpg` | `minisession_couple_red_dress.jpg` | Two adults | About | [ ] |
 
 **Lauren and her family** (professional photos, from `From Lauren/Pro/` unless noted)
 
@@ -39,17 +38,16 @@ That is Lauren's own OK. **Each client photo below still needs a yes from everyo
 | `lauren-prairie.jpg` | Lauren | About (main photo), Home (Meet Lauren) | [ ] Lauren |
 | `lauren-front-door.jpg` | Lauren | Sell (main photo), Home ("Selling your home" tile), Contact (by the form) | [ ] Lauren |
 | `lauren-phone.jpg` (from `Lauren Pictures/LaurenF_3.jpg`) | Lauren, on a phone call at a kitchen island | Home (by the form) | [ ] Lauren |
-| `lauren-film.jpg` (from `Manhattan Frames/From Film/lauren_film_entry_b.jpg`) | Lauren, a still from the LATITUDE THIRTY NINE° film | About | [ ] Lauren |
 | `lauren-kitchen.jpg` | Lauren in a kitchen. Her own photo, unedited | Home (top of the page; the video was removed because she said it doesn't look like her) | [ ] Lauren |
 | `family-sunflare.jpg` | Lauren, Eric, Easton, Kendall, Lucas (children's faces) | Home | [ ] Lauren |
 | `family-closeup.jpg` | The same five (children's faces, close up) | About | [ ] Lauren |
-| `family-sunset-road.jpg` | The same five (children's faces) | About | [ ] Lauren |
+| `family-fall-blanket.jpg` (from `From Lauren/family_fall_blanket_2026.jpg`) | The same five, sitting on a striped blanket among fall trees (children's faces) | About (last photo) | [ ] Lauren |
 | `family-walking.jpg` | The same five (children's faces) | Community | [ ] Lauren |
 | `kendall-heifer.jpg` (from `kendall_heifer_bokeh.jpg`) | Kendall (child's face) | About | [ ] Lauren |
 | `ranch-prairie.jpg` | Eric, from behind, with two cattle | About | [ ] Lauren |
-| `ranch-herd.jpg`, `ranch-herd-tall.jpg` | Cattle only. The ear tag reads "L&F AA" | About, Home | [ ] Lauren |
+| `ranch-herd.jpg` | Cattle only. The ear tag reads "L&F AA" | About | [ ] Lauren |
 
-Not used: the two older family photos with the herd (`pro_older_family_with_herd.jpg`, `pro_older_family_swing_herd.jpg`), because every page with ranch photos already has recent family photos. Taken off the site: the dog photos, the old cow snapshot, both trivia photos, and the earlier seated family portrait.
+Not used: the two older family photos with the herd (`pro_older_family_with_herd.jpg`, `pro_older_family_swing_herd.jpg`), because every page with ranch photos already has recent family photos. Taken off the site: the dog photos, the old cow snapshot, both trivia photos, the earlier seated family portrait, and (2026-12-17, Lauren's review notes) the film portrait of Lauren (`lauren-film`), the two client session photos on About (`session-red-dress`, `session-sitting`), the tall cow photo on Home (`ranch-herd-tall`) and the gravel-road sunset family photo (`family-sunset-road`).
 
 **Manhattan photos** (stills from Avi's LATITUDE THIRTY NINE° film; no one is recognizable)
 
@@ -58,8 +56,8 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 | `town-ks-hill.jpg` | `ks_hill_river_aerial.jpg` | Home (Fort Riley move), Fort Riley | The Kansas River and the KS hill, Manhattan (Home) |
 | `town-anderson-wide.jpg` | `anderson_campus_wide.jpg` | K-State (main photo), Home (K-State move) | Anderson Hall, K-State |
 | `town-stadium.jpg` | `kstate_stadium_west.jpg` | K-State | None |
-| `town-manhattan-sign.jpg` | `manhattan_hillside_sign_b.jpg` | Community (main photo) | None |
-| `town-poyntz.jpg` | `poyntz_downtown_aerial.jpg` | Community | None |
+| `town-manhattan-sign.jpg` | `manhattan_hillside_sign_b.jpg` | Not used now (Lauren didn't like it as the Community main photo; swapped for `town-poyntz` on 2026-12-17) | None |
+| `town-poyntz.jpg` | `poyntz_downtown_aerial.jpg` | Community (main photo) | None |
 | `town-aggieville-arch.jpg` | `aggieville_arch.jpg` | Community | Aggieville |
 | `town-courthouse.jpg` | `downtown_courthouse_aerial.jpg` | Community | Downtown Manhattan |
 | `town-city-park-pool.jpg` | `city_park_pool_aerial.jpg` | Community | City Park |
@@ -74,10 +72,10 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 
 **What was edited**
 
-- House numbers: covered on `closing-covered-porch` and `closing-long-porch` (filled with matching siding or blurred). On `closing-tan-house` they are covered and then cropped out of the picture.
+- House numbers: covered on `closing-covered-porch` and `closing-long-porch` (filled with matching siding or blurred). The large "2909" on the wall of `closing-gray-ranch` is covered with a smooth siding-colored patch (no blur box), repainted row by row from the clean wall beside it; no digits are readable at full size. That photo has no color grade. On `closing-tan-house` they are covered and then cropped out of the picture.
 - `closing-covered-porch` is also cropped to remove a street sign that was readable, in mirror image, in a window reflection.
 - Lauren's professional photos (`Pro/`, her portraits and Kendall's) have no color changes: they are only resized and compressed. The herd photos are cropped.
-- The film stills have no color changes either. Two are cropped: the stadium (above), and Lauren's film portrait, to leave out the building's street number.
+- The film stills have no color changes either. One is cropped: the stadium (above).
 - Of the listing photos, only `sold-front-porch`, `sold-long-ranch` and `sold-blue-gray` are toned down, picked side by side. The closing photos and client mini sessions still have a light grade.
 
 - House numbers found at full size on 2026-12-15 and covered in the image files: the numbered stake on `sold-brick-ranch`, the plaque over the garage on `sold-split-level`, and the garage plaque **and the owners' name stone** on `sold-blue-gray`. The other sold and closing photos on the site were checked at full size and have none left.
@@ -111,7 +109,7 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 ### Lauren to confirm before launch
 
 - [ ] **Drive times in the PCS guide:** the gate-by-gate minutes for Ogden, Junction City, Manhattan, and Wamego & St. George.
-- [ ] **Promises added in the new copy:** final walk-through on video, coordinating repair quotes, remote closing / power of attorney, an "annual" pumpkin patch day, "fall" mini sessions.
+- [ ] **Promises added in the new copy:** final walk-through on video, coordinating repair quotes, remote closing / power of attorney, "fall" mini sessions. (The "annual pumpkin patch day" was removed on 2026-12-17.)
 - [x] **Fair housing:** resolved 2026-12-15. Lindsey B.'s review ("family friendly community") was removed from the whole site.
 - [ ] **About subline quote:** "It's still the best training I ever had for this job." (and "five years teaching kindergarten on Fort Riley"). Confirm both are accurate and in Lauren's voice.
 - [ ] **Linnea R.'s "our home sold quickly" (Lauren and broker):** on About and Reviews. It's her client's sentence, not a claim by Lauren, but check it against the rule of never claiming fast sales.
@@ -119,6 +117,11 @@ Not used: the two older family photos with the herd (`pro_older_family_with_herd
 - [ ] **Zillow's terms** on reusing full review text.
 - [ ] **Specials (special assessments) wording:** First-time buyers page, K-State page, and the PCS guide. The guide now says checking them makes the monthly payment "estimate" accurate (it used to say "exact").
 - [ ] **Office address** still current: 2630 Farm Bureau Rd, Suite A, Manhattan, KS 66502 (site and PDF).
+
+### Broker to check
+
+- [ ] **"Growing families"** in Lauren's bio (About page): "first-time homebuyers, growing families, military families relocating to or from Fort Riley, or seasoned investors". Confirm the phrase is fine under fair housing rules.
+- [ ] **"20 Under 40"** award name and wording: the Home proof strip says "20 Under 40 honoree, 2025", and the About bio says "honored as a recipient of the area's 20 Under 40 recognition". Confirm the award's exact name and the year.
 
 Also worth a look, found while building:
 
@@ -183,7 +186,7 @@ These are the only words on the site that aren't in that file:
 | Fort Riley | Fort Riley PCS Home Buying · Lauren Farwell, KW One Legacy Partners<br>PCSing to Fort Riley? Tour on live video, get honest eyes on every house, and many close before their moving truck arrives, with a former Fort Riley teacher. | [ ] |
 | K-State | Buying Near K-State · Lauren Farwell, KW One Legacy Partners<br>Buying a house for a K-State student instead of paying four years of rent? Honest local numbers, and property management ready after graduation. | [ ] |
 | First-time buyers | First-Time Home Buyers in Manhattan, KS · Lauren Farwell, KW One Legacy Partners<br>Buying your first home around Manhattan, KS? Straight answers on down payments, closing costs and inspections from a former kindergarten teacher. | [ ] |
-| About | About Lauren Farwell, REALTOR® · KW One Legacy Partners, Manhattan, KS<br>Manhattan native, K-State grad and former Fort Riley kindergarten teacher. 11 years and 500+ homes across the Flint Hills. | [ ] |
+| About | About Lauren Farwell, REALTOR® · KW One Legacy Partners, Manhattan, KS<br>Manhattan native, K-State grad and former Fort Riley kindergarten teacher. 11 years and 500+ homes sold across the Flint Hills. | [ ] |
 | Community | Community · Lauren Farwell, KW One Legacy Partners, Manhattan, KS<br>The boards, committees and client get-togethers Lauren gives her time to around Manhattan, Fort Riley and the Flint Hills. | [ ] |
 | Reviews | 87 Five-Star Reviews · Lauren Farwell, KW One Legacy Partners<br>87 Zillow reviews, every one five stars. Read what first-time buyers, sellers and Fort Riley military families say about working with Lauren. | [ ] |
 | Contact | Contact Lauren Farwell, REALTOR® · KW One Legacy Partners, Manhattan, KS<br>Call, text or send a note about buying or selling around Manhattan, Fort Riley and the Flint Hills. I reply quickly, usually the same day. | [ ] |

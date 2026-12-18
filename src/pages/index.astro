@@ -13,7 +13,6 @@ import kitchen from '../assets/photos/lauren-kitchen.jpg';
 import prairie from '../assets/photos/lauren-prairie.jpg';
 import door from '../assets/photos/lauren-front-door.jpg';
 import family from '../assets/photos/family-sunflare.jpg';
-import herd from '../assets/photos/ranch-herd-tall.jpg';
 import hill from '../assets/photos/town-ks-hill.jpg';
 import anderson from '../assets/photos/town-anderson-wide.jpg';
 import covered from '../assets/photos/closing-covered-porch.jpg';
@@ -29,9 +28,9 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
 ---
 <Base title="Lauren Farwell, REALTOR® | Keller Williams One Legacy Partners, Manhattan & Fort Riley, KS" description="Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews." over>
   <Opening src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen">
-      <p class="eyebrow">Manhattan · Fort Riley · <span class="keep">Junction City ·</span> <span class="keep">Flint Hills, KS</span></p>
-      <h1 class="lines"><span>Manhattan native.</span> <span>Former Fort <span class="keep">Riley teacher.</span></span> <span><span class="keep">500+ homes</span> across <span class="keep">the Flint Hills.</span></span></h1>
-      <p class="lead">Buying your first house, moving to Fort Riley, looking near <span style="white-space:nowrap">K-State</span>, or ready to sell—I’ll walk you through it plainly, tell you what I actually see, and keep the deal on track. Most of my business comes from past clients and the friends they send my way.</p>
+      <p class="eyebrow">Manhattan · Fort Riley · <span class="keep">Junction City ·</span> <span class="keep">Ogden ·</span> <span class="keep">Riley ·</span> <span class="keep">St. George ·</span> <span class="keep">Wamego</span></p>
+      <h1 class="lines"><span>Manhattan native.</span> <span>Former Fort <span class="keep">Riley teacher.</span></span> <span><span class="keep">500+ homes sold</span> <span class="keep">across the</span> <span class="keep">Flint Hills.</span></span></h1>
+      <p class="lead">Buying your first home, PCS’ing to Fort Riley, looking near <span style="white-space:nowrap">K-State</span>, or ready to sell—I’ll walk you through every step, tell you exactly what I see, and keep the deal on track. Whether you’re searching for your perfect home or looking to sell with confidence, I provide expert guidance, local market knowledge, and a commitment to making <span class="keep">the process stress-free.</span></p>
       <div class="ctas"><a class="btn" href="#contact">Let’s talk</a><a class="btn ghost" href="#home-value">What’s my home worth?</a></div>
   </Opening>
   <Proof />
@@ -41,14 +40,12 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     <div class="txt rv-in">
       <p class="eyebrow">Meet Lauren</p>
       <h2><span>I didn’t move here to sell real estate.</span> <span>I grew up here.</span></h2>
-      <p>K-State grad, Master of Education from Baker University, and five years teaching kindergarten at Jefferson Elementary on Fort Riley. I’ve been licensed since 2015, and served four years as board president of Wonder Workshop Children’s Museum.</p>
-      <p>Home is L&amp;F Angus Acres, our cattle ranch in northern Riley County, with my husband Eric, a 6th grade teacher, our kids Easton, Kendall, and Lucas.</p>
+      <p>Born and raised in Manhattan, I’ve spent more than 11 years in real estate, after five years teaching kindergarten at Fort Riley. Today I’m a Military Relocation Professional, and I love helping military families moving to or from Fort Riley.</p>
       <a class="btn light" href="/about/">More about Lauren</a>
     </div>
   </section>
-  <section class="acres" aria-label="Life at L&F Angus Acres">
+  <section class="acres" aria-label="The Farwell family">
     <figure class="big"><Photo src={family} alt="Lauren, Eric and their three kids holding hands in a field as the sun sets behind them" sizes="(max-width:1000px) 150vw, 100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
-    <figure class="inset shot rv-in"><Photo src={herd} alt="Black Angus cow with a red L&F ear tag, standing in prairie grass" widths={[400, 640, 900]} sizes="(max-width:1000px) 46vw, 24vw" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
   </section>
 
   <section class="s paths">
@@ -80,7 +77,6 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
           <p style="margin-top:32px"><a class="btn" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
         </div>
       </div>
-      <ol class="steps rv-in"><li><b>01</b>Orders &amp; a clear timeline</li><li><b>02</b>Live video tours</li><li><b>03</b>Offer &amp; inspection</li><li><b>04</b>Keys at closing</li></ol>
       <div class="said rv-in"><Featured list={[reviews.ashley]} cut={3} center /></div>
     </div>
   </section>
@@ -121,7 +117,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     <div class="wrap">
       <div class="rv-in say">
         <p class="eyebrow">Recently sold</p>
-        <h2>500+ homes across the Flint Hills. Here are a few recent ones.</h2>
+        <h2>500+ homes sold across the Flint Hills. Here are a few recent ones.</h2>
         <p class="lead">Starter homes, resales, and new builds from Manhattan to Junction City.</p>
       </div>
       <div class="people">
@@ -173,11 +169,9 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
 .meet p:not(.eyebrow)+p{margin-top:24px}
 .meet .btn{margin-top:40px}
 
-/* family and herd */
-.acres{position:relative;margin-bottom:min(11vw,180px)}
+/* family */
+.acres{position:relative}
 .acres .big :global(img){width:100%;height:min(62vw,96vh);object-fit:cover;object-position:50% 46%}
-.acres .inset{position:absolute;right:var(--edge);bottom:calc(min(11vw,180px)*-1);width:min(23vw,340px)}
-.acres .inset :global(img){width:100%;aspect-ratio:4/5;object-fit:cover}
 
 /* four moves */
 .paths{padding-top:40px}
@@ -202,10 +196,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
 .lead-in{display:grid;grid-template-columns:1.15fr 1fr;gap:88px;align-items:start}
 .post h2{font-size:clamp(36px,4.6vw,66px)}
 .lead-in>:last-child{padding-top:44px}
-.post .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px}
-.post .steps li{font-size:19px;font-weight:600;padding-right:20px}
-.post .steps b{font-size:clamp(44px,5vw,72px);font-weight:400;line-height:1.1;margin-bottom:8px;color:var(--rust-text)}
-.said{margin-top:110px}
+.said{margin-top:96px}
 
 /* selling */
 .selling h2{font-size:clamp(38px,5.6vw,84px);max-width:14em;letter-spacing:-.024em}
@@ -234,9 +225,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
   .meet .txt{padding:20px var(--pad) 76px}
   .meet h2{font-size:clamp(36px,9.6vw,72px);margin-bottom:26px}
   .meet p:not(.eyebrow){font-size:18px}
-  .acres{margin-bottom:24px}
   .acres .big :global(img){height:86vw;object-position:44% 46%}
-  .acres .inset{position:relative;right:auto;bottom:auto;width:46vw;margin:-22vw var(--pad) 0 auto}
   .paths{padding-top:40px}
   .moves{display:block;margin-top:44px}
   .frame{display:none}
@@ -248,7 +237,6 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
   .lead-in,.under{grid-template-columns:1fr;gap:44px}
   .lead-in{gap:28px}
   .lead-in>:last-child{padding-top:0}
-  .post .steps{grid-template-columns:1fr 1fr;gap:32px 20px;margin-top:56px}
   .said{margin-top:72px}
   .house{margin-top:40px}
   .house :global(img){aspect-ratio:4/3;object-position:44% 45%}

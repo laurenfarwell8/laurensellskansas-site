@@ -1,8 +1,9 @@
 ---
 import Photo from './Photo.astro';
 import { closings } from '../data/sold';
-interface Props { show: (keyof typeof closings)[] }
+interface Props { show: (keyof typeof closings)[]; captions?: boolean }
+const { captions = true } = Astro.props;
 ---
 <div class="strip closings">
-  {Astro.props.show.map((k) => closings[k]).map((c) => <figure class="shot rv-in"><Photo src={c.src} alt={c.alt} widths={[320, 480, 640, 900]} sizes="(max-width:1000px) 50vw, 320px" /><figcaption>{c.cap}</figcaption></figure>)}
+  {Astro.props.show.map((k) => closings[k]).map((c) => <figure class="shot rv-in"><Photo src={c.src} alt={c.alt} widths={[320, 480, 640, 900]} sizes="(max-width:1000px) 50vw, 320px" />{captions && <figcaption>{c.cap}</figcaption>}</figure>)}
 </div>

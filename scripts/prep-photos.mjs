@@ -59,6 +59,8 @@ const selects = [
   { out: 'closing-covered-porch', src: 'From Lauren/closing_200_covered_porch.jpg', tone: 'snap', bridge: [[1817, 1374, 138, 84, 0.024, 92]], crop: px(300, 330, 860, 645) },
   { out: 'closing-long-porch', src: 'From Lauren/closing_2105_porch.jpg', tone: 'snap', bright: 1.12, clone: [[2378, 1400, 31, 54, -31, -1], [2458, 1476, 40, 54, 90, 1], [2502, 1514, 36, 54, 50, 1]], crop: px(540, 380, 540, 405) },
   { out: 'closing-brick-dogs', src: 'From Lauren/closing_brick_porch_dogs.jpg', tone: 'snap', crop: px(440, 280, 640, 480) },
+  // The house number "2909" is covered by smooth siding (rows), colored row by row from the clean wall on each side, so no digits survive and the panel's light-to-dark gradient carries through. No grade.
+  { out: 'closing-gray-ranch', src: 'From Lauren/closing_2909_gray_ranch_baby.jpg', rows: [[1546, 1295, 190, 320, 12]], crop: [0.23, 0.3, 0.6, 0.6] },
   { out: 'closing-sold-sign', src: 'From Lauren/closing_stucco_sold_sign.jpg', tone: 'snap', crop: px(500, 380, 620, 465) },
 
 
@@ -68,16 +70,13 @@ const selects = [
   { out: 'session-sunlight', src: 'From Lauren/minisession_family_sunlight.jpg', tone: 'session', crop: [0.13, 0.27, 0.61, 0.61] },
   { out: 'session-parents-boy', src: 'From Lauren/minisession_parents_boy.jpg', tone: 'session' },
   { out: 'session-parents-toddler', src: 'From Lauren/minisession_parents_toddler.jpg', tone: 'session' },
-  { out: 'session-sitting', src: 'From Lauren/minisession_family_sitting.jpg', tone: 'session' },
-  { out: 'session-red-dress', src: 'From Lauren/minisession_couple_red_dress.jpg', tone: 'session', crop: [0.11, 0.14, 0.78, 0.69] },
 
   { out: 'family-sunflare', src: `${PRO}/pro_family_field_sunflare.jpg` },
-  { out: 'family-sunset-road', src: `${PRO}/pro_family_gravel_road_sunset.jpg` },
+  { out: 'family-fall-blanket', src: 'From Lauren/family_fall_blanket_2026.jpg' },
   { out: 'family-walking', src: `${PRO}/pro_family_gravel_road_walking.jpg` },
   { out: 'family-closeup', src: `${PRO}/pro_family_closeup_golden.jpg` },
   // Cropped in on the cow whose ear tag reads "L&F AA", so the tag stays readable on the page.
   { out: 'ranch-herd', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, crop: [0.33, 0.27, 0.54, 0.54] },
-  { out: 'ranch-herd-tall', src: `${PRO}/pro_older_angus_herd_closeup.jpg`, crop: [0.345, 0.26, 0.31, 0.58] },
   { out: 'ranch-prairie', src: `${PRO}/pro_older_feeding_cattle_prairie.jpg` },
 
   // Stills from the LATITUDE THIRTY NINE film. Already graded: never add a grade or tone here.
@@ -91,8 +90,6 @@ const selects = [
   { out: 'town-poyntz', src: `${FILM}/poyntz_downtown_aerial.jpg` },
   // Cropped to the towers: the university wordmark and the large Powercat on the ends of the building could read as an endorsement.
   { out: 'town-stadium', src: `${FILM}/kstate_stadium_west.jpg`, crop: [0.2865, 0.165, 0.4233, 0.344] },
-  // Cropped in so the street number on the plaque behind her is out of the frame.
-  { out: 'lauren-film', src: `${FILM}/lauren_film_entry_b.jpg`, crop: [0.395, 0.168, 0.25, 0.5556] },
 ];
 
 await mkdir(OUT, { recursive: true });
@@ -129,6 +126,38 @@ async function fillArea(buf, [left, top, width, height, l, t, w, h]) {
   return lay(buf, await sharp({ create: { width, height, channels: 3, background: { r, g, b } } }).png().toBuffer(), left, top, width, height);
 }
 
+// rows: [left, top, width, height, margin] repaints the area one row at a time, blending the average color of the clean
+// margin pixels just left of it into the margin just right of it, with a little fine noise so it keeps the photo's grain.
+async function rowsArea(buf, [left, top, w, h, m]) {
+  const P = 16; // extra rows read above and below the area, to match the wall's brightness at both ends
+  const { data, info } = await sharp(buf).extract({ left: left - m, top: top - P, width: w + m * 2, height: h + P * 2 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const px = (x, y, c) => data[(y * info.width + x) * 3 + c];
+  const side = (x0, y, c) => { let t = 0, n = 0; for (let yy = Math.max(0, y - 3); yy <= Math.min(info.height - 1, y + 3); yy++) for (let x = x0; x < x0 + m; x++) { t += px(x, yy, c); n++; } return t / n; };
+  // the wall's real cross-section just above and just below the area, relative to the straight blend of its two edges,
+  // so the shading across the panel (darker near the trim) carries on through the patch
+  const shape = (y0, c) => {
+    const row = new Float64Array(w);
+    for (let x = 0; x < w; x++) {
+      let act = 0, lin = 0;
+      for (let y = y0; y < y0 + 10; y++) { act += px(m + x, y, c) / 10; lin += (side(0, y, c) + (side(w + m, y, c) - side(0, y, c)) * ((x + 0.5) / w)) / 10; }
+      row[x] = act / lin;
+    }
+    const sm = new Float64Array(w);
+    for (let x = 0; x < w; x++) { let t = 0, n = 0; for (let i = Math.max(0, x - 6); i <= Math.min(w - 1, x + 6); i++) { t += row[i]; n++; } sm[x] = t / n; }
+    return sm;
+  };
+  const out = Buffer.alloc(w * h * 3);
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 2.4;
+  for (let c = 0; c < 3; c++) {
+    const up = shape(2, c), down = shape(P + h + 2, c);
+    for (let y = 0; y < h; y++) {
+      const a = side(0, y + P, c), b = side(w + m, y + P, c), t = y / h;
+      for (let x = 0; x < w; x++) out[(y * w + x) * 3 + c] = Math.max(0, Math.min(255, Math.round((a + (b - a) * ((x + 0.5) / w)) * (up[x] + (down[x] - up[x]) * t) + rnd())));
+    }
+  }
+  return lay(buf, await sharp(out, { raw: { width: w, height: h, channels: 3 } }).png().toBuffer(), left, top, w, h);
+}
+
 async function bridgeArea(buf, [left, top, w, h, slope, dx]) {
   const pad = 10, band = { left: left - pad, top: top - pad, width: w + pad * 2 + dx, height: h + pad * 2 };
   const { data, info } = await sharp(buf).extract(band).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -148,11 +177,12 @@ async function bridgeArea(buf, [left, top, w, h, slope, dx]) {
 }
 
 const only = process.argv.slice(2); // npm run photos -- closing  (only outputs starting with that)
-for (const { out, src, grade, tone, hide = [], from, clone = [], fill = [], bridge = [], crop, bright, max = 2200 } of selects.filter((x) => !only.length || only.some((o) => x.out.startsWith(o)))) {
+for (const { out, src, grade, tone, hide = [], from, clone = [], fill = [], rows = [], bridge = [], crop, bright, max = 2200 } of selects.filter((x) => !only.length || only.some((o) => x.out.startsWith(o)))) {
   let buf = await sharp(path.join(PHOTOS, src)).rotate().toColourspace('srgb').png({ compressionLevel: 1 }).toBuffer();
   const { width: W, height: H } = await sharp(buf).metadata();
   for (const [i, h] of hide.entries()) buf = await hideArea(buf, box(h, W, H), from?.[i] && box(from[i], W, H));
   for (const f of fill) buf = await fillArea(buf, f);
+  for (const r of rows) buf = await rowsArea(buf, r);
   for (const b of bridge) buf = await bridgeArea(buf, b);
   for (const c of clone) buf = await cloneArea(buf, c);
   if (crop) buf = await sharp(buf).extract(box(crop, W, H)).png({ compressionLevel: 1 }).toBuffer();
