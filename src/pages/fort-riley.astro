@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
+import Dots from '../components/Dots.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import NetlifyForm from '../components/NetlifyForm.astro';
 import ClosingCta from '../components/ClosingCta.astro';
@@ -12,11 +13,11 @@ import balcony from '../assets/photos/balcony-flint-hills.jpg';
 ---
 <Base title="Fort Riley PCS Home Buying | Lauren Farwell, KW One Legacy Partners" description="PCSing to Fort Riley? Tour on live video, get honest eyes on every house, and many close before their moving truck arrives, with a former Fort Riley teacher.">
   <PageHero eyebrow="Fort Riley moves" title="Buying around Fort Riley before you ever get to Kansas." src={balcony} alt="Wide balcony overlooking the Flint Hills at sunset" pos="22% 50%">
-    <p class="lead">I taught kindergarten at Jefferson Elementary on Fort Riley for five years, so I know what PCS orders do to a family’s calendar. Nearly half my clients are military. Many buy on a live video tour before their moving truck arrives—I’ll show you what listing photos leave out, go to the inspection in person if you’d like me there, and give you real drive times to your gate. If new orders come later, Lux Group Property Management can rent it out.</p>
+    <p class="lead">I taught kindergarten at Jefferson Elementary on Fort Riley for five years, so I know what PCS orders do to a family’s calendar.<span class="brk"></span> Nearly half my clients are military. Many buy on a live video tour before their moving truck arrives—I’ll show you what listing photos leave out, go to the inspection in person if you’d like me there, and give you real drive times to your gate.<span class="brk"></span> If new orders come later, Lux Group Property Management can rent it out.</p>
     <div class="ctas"><a class="btn" href="/fort-riley/#pcs-guide">Get the PCS guide</a><a class="btn ghost" href={contact.sms}>Text me</a><a class="btn ghost" href={contact.tel}>Call</a></div>
   </PageHero>
 
-  <section class="s">
+  <section class="s alt">
     <div class="wrap">
       <div class="head rv-in"><div><p class="eyebrow">How it works from far away</p><h2>Orders move on their own clock. You need someone on the ground who tells you the truth.</h2></div></div>
       <ol class="steps big">
@@ -42,7 +43,8 @@ import balcony from '../assets/photos/balcony-flint-hills.jpg';
   <section class="s">
     <div class="wrap">
       <div class="head rv-in"><div><p class="eyebrow">Military families and long-distance buyers</p><h2>They bought from far away, too.</h2></div><p>Every one of these is a full, unedited Zillow review. Read all 87 on <a class="link" href={zillow}>Zillow</a>.</p></div>
-      <div class="rv two"><ReviewCard r={reviews.zac} /><ReviewCard r={reviews.kyle} /></div>
+      <div class="rv two swipe"><ReviewCard r={reviews.zac} /><ReviewCard r={reviews.kyle} /></div>
+      <Dots n={2} label="Reviews from military and long-distance buyers" />
     </div>
   </section>
 
@@ -71,4 +73,5 @@ import balcony from '../assets/photos/balcony-flint-hills.jpg';
 .ground figcaption{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.35;margin-top:-34px;position:relative}
 .ground>.wrap{padding-top:56px;padding-bottom:120px}
 @media (max-width:1000px){.ground figure :global(img){height:92vw;object-position:46% 50%}.ground figcaption{margin-top:-20px}.ground>.wrap{padding-top:36px;padding-bottom:80px}}
+@media (max-width:699px){.ground figure :global(img){height:62vw}.ground figcaption{font-size:16px;margin-top:-26px}.ground>.wrap{padding-top:16px;padding-bottom:var(--gap)}}
 </style>

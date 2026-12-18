@@ -21,11 +21,11 @@ const words = [
 ---
 <Base title="First-Time Home Buyers in Manhattan, KS | Lauren Farwell, KW One Legacy Partners" description="Buying your first home around Manhattan, KS? Straight answers on down payments, closing costs and inspections from a former kindergarten teacher.">
   <PageHero eyebrow="First-time buyers" title="Your first home shouldn’t require a translator." src={split} alt="Split-level home with a two-car garage" pos="52% 50%">
-    <p class="lead">There are no dumb questions when you’re buying your first house—especially about down payments, closing costs, inspections, and what a payment really looks like each month. Before real estate, I taught kindergarten for five years; turning big, unfamiliar steps into clear ones is how I work. We’ll move at your pace, and I’ll keep every deadline and detail on track so you always know what comes next.</p>
+    <p class="lead">There are no dumb questions when you’re buying your first house—especially about down payments, closing costs, inspections, and what a payment really looks like each month.<span class="brk"></span> Before real estate, I taught kindergarten for five years; turning big, unfamiliar steps into clear ones is how I work.<span class="brk"></span> We’ll move at your pace, and I’ll keep every deadline and detail on track so you always know what comes next.</p>
     <div class="ctas"><a class="btn" href="#ask">Ask me anything</a><a class="btn ghost" href={contact.sms}>Text me</a></div>
   </PageHero>
 
-  <section class="s">
+  <section class="s alt">
     <div class="wrap">
       <div class="head rv-in"><div><p class="eyebrow">What happens, in order</p><h2>First-time buyer? Start with straight answers, not a sales pitch.</h2></div></div>
       <ol class="steps big">
@@ -34,11 +34,11 @@ const words = [
         <li class="rv-in"><b>03</b><h3>Looking and offering</h3>We look at houses at your pace. When one fits, I explain the offer line by line before you sign it.</li>
         <li class="rv-in"><b>04</b><h3>Inspection to keys</h3>I keep the dates and details moving and tell you what’s next. We do a final walk-through, and you get the keys at closing.</li>
       </ol>
-      <p class="soft rv-in" style="margin-top:40px;max-width:44em">Sometimes lenders offer grants for first-time buyers; I’ll connect you when they’re available.</p>
+      <p class="soft rv-in grants" style="max-width:44em">Sometimes lenders offer grants for first-time buyers; I’ll connect you when they’re available.</p>
     </div>
   </section>
 
-  <section class="s sand">
+  <section class="s sand plain">
     <div class="wrap">
       <div class="head rv-in"><div><p class="eyebrow">The translation</p><h2>Words you’ll hear, in plain English.</h2></div></div>
       <dl class="rows words rv-in">{words.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
@@ -52,7 +52,7 @@ const words = [
     </div>
   </section>
 
-  <section class="s">
+  <section class="s alt">
     <div class="wrap split top">
       <div class="rv-in stack">
         <p class="eyebrow" style="margin-bottom:-10px">Your turn</p>
@@ -66,9 +66,10 @@ const words = [
   </section>
 </Base>
 <style>
+.grants{margin-top:40px}
 /* room for the longest term, "Specials (special assessments)", on one line */
 .words dt{white-space:nowrap}
 .words>div{grid-template-columns:minmax(390px,.8fr) minmax(0,1.6fr)}
 @media (max-width:1000px){.words>div{grid-template-columns:320px minmax(0,1fr);gap:24px}.words dt{font-size:22px}}
-@media (max-width:640px){.words>div{grid-template-columns:minmax(0,1fr);gap:8px}.words dt{font-size:clamp(17px,5.9vw,24px)}}
+@media (max-width:699px){.words>div{grid-template-columns:minmax(0,1fr);gap:8px}.words dt{font-size:clamp(17px,5.6vw,21px)}.words>div{gap:2px;padding:12px 0}.words dd{font-size:17px;line-height:1.5}.grants{margin-top:20px}.closings{margin-top:16px!important}}
 </style>

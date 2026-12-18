@@ -8,10 +8,10 @@ import anderson from '../assets/photos/town-anderson-wide.jpg';
 import stadium from '../assets/photos/town-stadium.jpg';
 ---
 <Base title="Buying Near K-State | Lauren Farwell, KW One Legacy Partners" description="Buying a house for a K-State student instead of paying four years of rent? Honest local numbers, and property management ready after graduation." over>
-  <Opening src={anderson} alt="Anderson Hall and the Kansas State campus from the air at sunset" pos="53% 45%" phonePos="56% 50%" phoneH="min(56svh, 480px)" sizes="(max-width:1000px) 72vh, max(74vw, 160vh)" widths={[640, 960, 1280, 1600, 2200]} cap="Anderson Hall, K-State">
+  <Opening src={anderson} alt="Anderson Hall and the Kansas State campus from the air at sunset" pos="53% 45%" phonePos="56% 50%" phoneH="min(44svh, 400px)" sizes="(max-width:1000px) 72vh, max(74vw, 160vh)" widths={[640, 960, 1280, 1600, 2200]} cap="Anderson Hall, K-State">
     <p class="eyebrow">K-State families</p>
     <h1>Four years of college rent adds up. Let’s check the other option.</h1>
-    <p class="lead">Buying a home for a K-State student can make real financial sense—if the purchase price, upkeep, and exit plan actually pencil out. I help parents do this often, and I’ll walk you through honest local numbers without pushing you either way. Because I also own Lux Group Property Management, you won’t be forced to sell on graduation weekend if keeping it as a rental makes more sense.</p>
+    <p class="lead">Buying a home for a K-State student can make real financial sense—if the purchase price, upkeep, and exit plan actually pencil out.<span class="brk"></span> I help parents do this often, and I’ll walk you through honest local numbers without pushing you either way.<span class="brk"></span> Because I also own Lux Group Property Management, you won’t be forced to sell on graduation weekend if keeping it as a rental makes more sense.</p>
     <div class="ctas"><a class="btn" href="#ask">Run the numbers with me</a><a class="btn ghost" href={contact.sms}>Text me</a></div>
   </Opening>
 
@@ -57,4 +57,5 @@ import stadium from '../assets/photos/town-stadium.jpg';
 .exits :global(picture){display:block;height:100%}
 .exits :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 @media (max-width:1000px){.exits{grid-template-columns:1fr;gap:36px}.exits :global(img){aspect-ratio:4/3}}
+@media (max-width:699px){.exits{gap:14px}.exits :global(img){aspect-ratio:3/2}}
 </style>

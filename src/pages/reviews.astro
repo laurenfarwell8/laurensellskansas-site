@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import Closings from '../components/Closings.astro';
 import Star from '../components/Star.astro';
+import Dots from '../components/Dots.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { zillow } from '../data/site';
 import { reviews as r } from '../data/reviews';
@@ -28,7 +29,7 @@ const groups = [
 
   <section class="s ruled">
     <div class="wrap">
-      {groups.map((g) => <div class="group"><h2 class="rv-in">{g.h}</h2><div class="rv flow">{g.list.map((x) => <ReviewCard r={x} />)}</div></div>)}
+      {groups.map((g) => <div class="group"><h2 class="rv-in">{g.h}</h2><div class="rv flow swipe">{g.list.map((x) => <ReviewCard r={x} />)}</div><Dots n={g.list.length} label={g.h} /></div>)}
     </div>
   </section>
 
@@ -39,4 +40,5 @@ const groups = [
 .top{padding-bottom:230px}
 .faces{margin-top:-130px;position:relative;padding-bottom:20px}
 @media (max-width:1000px){.top{padding-bottom:140px}.faces{margin-top:-76px}}
+@media (max-width:699px){.top{padding-bottom:110px}.faces{margin-top:-80px;padding-bottom:0}}
 .stars.big{gap:8px}.stars.big :global(svg){width:30px;height:30px}</style>

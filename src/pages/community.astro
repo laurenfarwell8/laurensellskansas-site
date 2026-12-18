@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Opening from '../components/Opening.astro';
 import Photo from '../components/Photo.astro';
+import Dots from '../components/Dots.astro';
 import PhotoRow from '../components/PhotoRow.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import blue from '../assets/photos/session-blue.jpg';
@@ -38,11 +39,11 @@ import walk from '../assets/photos/family-walking.jpg';
   </section>
 
   <section class="town dark" aria-label="Around Manhattan">
-    <div class="wrap places">
+    <div class="wrap"><div class="places swipe">
       <figure class="shot rv-in"><Photo src={arch} alt="The Aggieville arch over the street at dusk" sizes="(max-width:1000px) 120vw, 1000px" /><figcaption>Aggieville</figcaption></figure>
       <figure class="shot rv-in"><Photo src={courthouse} alt="Limestone courthouse with a clock tower among trees and brick walks" sizes="(max-width:1000px) 100vw, 560px" /><figcaption>Downtown Manhattan</figcaption></figure>
       <figure class="shot rv-in"><Photo src={pool} alt="Swimming pool and water slides in the city park, seen from the air" sizes="(max-width:1000px) 100vw, 560px" /><figcaption>City Park</figcaption></figure>
-    </div>
+    </div><Dots n={3} label="Around Manhattan" /></div>
   </section>
 
   <section class="s sand">
@@ -82,6 +83,10 @@ import walk from '../assets/photos/family-walking.jpg';
   .places{grid-template-columns:1fr;gap:26px;padding-top:64px;padding-bottom:76px}
   .places figure:first-child :global(img){aspect-ratio:4/3}
 }
-.events-photos{margin-top:72px;display:grid;gap:14px}@media (max-width:640px){.events-photos{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.events-photos :global(.prow){display:contents}.events-photos :global(.tall){grid-column:auto;aspect-ratio:3/4}}
+@media (max-width:999px){.places.places{padding-top:0;padding-bottom:0}.town{padding:56px 0}.places figure :global(img),.places figure:first-child :global(img){aspect-ratio:4/3}}
+@media (max-width:699px){.town{padding:var(--gap) 0}}
+.events-photos{margin-top:72px;display:grid;gap:14px}@media (max-width:699px){.events-photos{grid-template-columns:1fr 1fr;grid-auto-flow:dense}.events-photos :global(.prow){display:contents}.events-photos :global(.tall){grid-column:auto;aspect-ratio:3/4}}
+@media (max-width:699px){.events-photos{margin-top:20px;gap:10px}}
 .band{--pos:50% 62%}
-.events{list-style:none;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.2}.events li{padding:22px 0;border-top:1px solid rgba(31,27,23,.28)}.events li:last-child{border-bottom:1px solid rgba(31,27,23,.28)}</style>
+.events{list-style:none;font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.2}.events li{padding:22px 0;border-top:1px solid rgba(31,27,23,.28)}.events li:last-child{border-bottom:1px solid rgba(31,27,23,.28)}
+@media (max-width:699px){.events{font-size:22px}.events li{padding:11px 0}}</style>
