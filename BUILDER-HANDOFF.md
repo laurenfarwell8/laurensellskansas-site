@@ -95,6 +95,11 @@ npm run film -- "/path/to/film.mov"   # remakes the full Sell film files; needs 
 **Technical**
 - Every phone number is tap-to-call and every email is a mailto link.
 - No sideways scrolling at any width. Check 390, 768 and 1440.
+- Phones (below 700px) have their own layout, at the end of `global.css` and in a `max-width:699px` block in each page. Targets at 390x844: Home 9 screens or fewer, every other page 7 or fewer. Nothing in those blocks may change 1000px and up.
+- Rows of cards or photos swipe sideways below 1000px: class `swipe` on the row, then `<Dots n={count} label="..." />` right after it. Plain CSS scroll-snap; `scripts/swipe.ts` only moves the dots and adds arrow keys.
+- `<span class="brk"></span>` inside a long paragraph is a paragraph break on phones only. Use it instead of splitting or rewording Lauren's copy.
+- The phone Call / Text bar shows after the opening scrolls away, and hides while the menu is open or a form field is in use (script in `Footer.astro`).
+- On About, phones fold the bio after two paragraphs ("Read Lauren's full story"). The whole text stays in the HTML.
 - The footer keeps the current year, brokerage disclosure, Equal Housing Opportunity logo and correct REALTOR® mark.
 - Mobile Lighthouse stays at 90+.
 - **Staging stays noindex** (meta tag, `X-Robots-Tag` header, robots.txt). Don't connect laurensellskansas.com until Avi says to launch.
