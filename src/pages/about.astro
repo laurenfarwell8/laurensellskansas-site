@@ -32,21 +32,24 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
   <section class="bio">
     <div class="wrap">
       <div class="prose rv-in">
-        <p>Born and raised in Manhattan, Kansas, Lauren Farwell has a lifelong love for the Flint Hills and the community she is proud to call home. With over 11 years of real estate experience, Lauren has built her business on genuine relationships, trust, and a passion for helping people navigate one of life’s biggest decisions.</p>
-        <p>Whether working with first-time homebuyers, growing families, military families relocating to or from Fort Riley, or seasoned investors, Lauren understands that every client and every transaction is unique. She prides herself on providing honest advice, strong communication, and the attention to detail needed to make buying or selling a home as smooth and enjoyable as possible. For Lauren, the greatest compliment is when past clients become lifelong friends and confidently refer their family and friends her way.</p>
-        <p>Before beginning her real estate career, Lauren earned her bachelor’s degree in Elementary Education from Kansas State University and her master’s degree from Baker University. She spent five years teaching kindergarten at Fort Riley, where she developed a special appreciation for military families and the challenges of relocation. Today, as a Military Relocation Professional, she continues to have a passion for serving those who serve our country. In 2024, Lauren was recognized among the top 5% of Keller Williams Military agents.</p>
-        <p>Giving back to her community is also incredibly important to Lauren. She currently serves as Board President of Wonder Workshop Children’s Museum and has been actively involved with the Flint Hills Association of Realtors Community Outreach Committee for more than a decade. She was also honored as a recipient of the area’s 20 Under 40 recognition.</p>
-        <p>Outside of real estate, Lauren’s favorite role is being a wife and mom. She and her husband, Eric, are raising their three children, Easton, Kendall, and Lucas, on their little piece of the Flint Hills, surrounded by cows, dogs, cats, and plenty of outdoor adventures. Whether they’re cheering on the Wildcats, traveling, or spending time with family and friends, they love making memories together.</p>
-        <p>Lauren truly believes real estate is about so much more than buying and selling houses. It’s about people, relationships, and helping others find their place in a community she loves. She would be honored to help you with your next chapter!</p>
+        <p>Born and raised in Manhattan, Kansas, Lauren Farwell has a lifelong love for the Flint Hills and the community she is proud to call home.<span class="brk"></span> With over 11 years of real estate experience, Lauren has built her business on genuine relationships, trust, and a passion for helping people navigate one of life’s biggest decisions.</p>
+        <p>Whether working with first-time homebuyers, growing families, military families relocating to or from Fort Riley, or seasoned investors, Lauren understands that every client and every transaction is unique.<span class="brk"></span> She prides herself on providing honest advice, strong communication, and the attention to detail needed to make buying or selling a home as smooth and enjoyable as possible. <span class="say-it">For Lauren, the greatest compliment is when past clients become lifelong friends and confidently refer their family and friends her way.</span></p>
+        <button class="btn ghost story-more" type="button" aria-expanded="false" aria-controls="full-story">Read Lauren’s full story</button>
+        <div class="rest-of-story" id="full-story">
+        <p>Before beginning her real estate career, Lauren earned her bachelor’s degree in Elementary Education from Kansas State University and her master’s degree from Baker University.<span class="brk"></span> She spent five years teaching kindergarten at Fort Riley, where she developed a special appreciation for military families and the challenges of relocation.<span class="brk"></span> Today, as a Military Relocation Professional, she continues to have a passion for serving those who serve our country. In 2024, Lauren was recognized among the top 5% of Keller Williams Military agents.</p>
+        <p>Giving back to her community is also incredibly important to Lauren. She currently serves as Board President of Wonder Workshop Children’s Museum and has been actively involved with the Flint Hills Association of Realtors Community Outreach Committee for more than a decade.<span class="brk"></span> She was also honored as a recipient of the area’s 20 Under 40 recognition.</p>
+        <p>Outside of real estate, Lauren’s favorite role is being a wife and mom. She and her husband, Eric, are raising their three children, Easton, Kendall, and Lucas, on their little piece of the Flint Hills, surrounded by cows, dogs, cats, and plenty of outdoor adventures.<span class="brk"></span> Whether they’re cheering on the Wildcats, traveling, or spending time with family and friends, they love making memories together.</p>
+        <p><span class="say-it">Lauren truly believes real estate is about so much more than buying and selling houses.</span> It’s about people, relationships, and helping others find their place in a community she loves. She would be honored to help you with your next chapter!</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="since">
+  <section class="since alt">
     <div class="wrap">
       <div class="prose rv-in">
-        <p>Most of my business comes from past clients and the friends they send my way—that means more to me than any ranking. I still love handing keys to a first-time buyer who thought the process would be overwhelming, or closing for a military family who chose their house on a video call. Because life here moves on orders and graduation dates, I also own Lux Group Property Management, so clients who relocate or finish at K-State have someone they already trust to look after their home.</p>
-        <p>I currently serve as Board President of Wonder Workshop Children’s Museum, and I’m on the Community Outreach Committee of the Flint Hills Association of REALTORS® and the Riley County Grade School PTO. If you’re buying, selling, or just trying to figure out what makes sense next, I’d be glad to talk it through.</p>
+        <p>Most of my business comes from past clients and the friends they send my way—that means more to me than any ranking.<span class="brk"></span> I still love handing keys to a first-time buyer who thought the process would be overwhelming, or closing for a military family who chose their house on a video call.<span class="brk"></span> Because life here moves on orders and graduation dates, I also own Lux Group Property Management, so clients who relocate or finish at K-State have someone they already trust to look after their home.</p>
+        <p>I currently serve as Board President of Wonder Workshop Children’s Museum, and I’m on the Community Outreach Committee of the Flint Hills Association of REALTORS® and the Riley County Grade School PTO.<span class="brk"></span> If you’re buying, selling, or just trying to figure out what makes sense next, I’d be glad to talk it through.</p>
         <p class="more-link"><a class="link" href="/community/">More about the community work <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
@@ -72,6 +75,19 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
   </section>
   <ClosingCta />
 </Base>
+<script>
+  // Phones: the bio shows two paragraphs, and this button opens the rest. Larger screens always show it all.
+  const b = document.querySelector<HTMLButtonElement>('.story-more')!;
+  const rest = document.getElementById('full-story')!;
+  b.addEventListener('click', () => {
+    const open = rest.classList.toggle('open');
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? 'Show less' : 'Read Lauren’s full story';
+    if (open) rest.parentElement!.append(b);
+    else { rest.before(b); b.scrollIntoView({ block: 'center' }); }
+    b.focus({ preventScroll: true });
+  });
+</script>
 <style>
 .say{text-align:center;display:grid;justify-items:center;gap:26px;margin-bottom:72px}
 .say h2{font-size:clamp(38px,5.4vw,76px);max-width:15em}
@@ -80,7 +96,9 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
 .bio{padding:96px 0 0}
 .bio .prose,.since .prose{max-width:70ch;margin:0 auto}
 .bio .prose p{font-size:clamp(18px,1.35vw,21px);line-height:1.7}
-.bio .prose p+p,.since .prose p+p{margin-top:1.3em}
+.bio .prose p+p,.since .prose p+p,.rest-of-story p:first-child{margin-top:1.3em}
+.rest-of-story{display:contents}
+.story-more{display:none}
 .since{padding:72px 0 0}
 .since .prose{border-top:1px solid var(--line);padding-top:56px}
 .more-link{padding-top:6px}
@@ -117,4 +135,30 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
 }
 /* the family photo is shown whole on phones, so all five faces stay in frame */
 @media (max-width:1000px){.band :global(img){height:auto;aspect-ratio:3/2}}
+@media (max-width:699px){
+  .say{margin-bottom:18px}
+  .say h2{font-size:clamp(26px,7.2vw,33px);text-wrap:wrap}
+  .roots.roots{padding-bottom:20px}
+  .roots .wrap>figure :global(img){aspect-ratio:3/2}
+  .bio{padding:0 0 var(--gap)}
+  .bio .prose p{font-size:17px;line-height:1.6}
+  .rest-of-story{display:block}
+  .bio .prose p+p,.since .prose p+p,.rest-of-story p:first-child{margin-top:14px}
+  .since{padding:var(--gap) 0}
+  .since .prose{border:0;padding-top:0}
+  .story-more{display:flex;width:100%;margin-top:18px}
+  :global(.js) .rest-of-story:not(.open){display:none}
+  :global(html:not(.js)) .story-more{display:none}
+  .say-it{display:block;font-family:var(--serif);font-size:21px;line-height:1.36;letter-spacing:-.01em;border-left:3px solid var(--rust);padding-left:16px;margin:16px 0}
+  .say-it:last-child{margin-bottom:0}
+  .rest-of-story .say-it{margin:0 0 14px}
+  .acres{margin-top:0}
+  .land{height:88vw}
+  .land .wrap{padding-top:28px}
+  .land h2{font-size:clamp(29px,8.4vw,38px)}
+  .land :global(img){height:118%}
+  .ranch{grid-template-columns:1fr 1fr;gap:12px;padding-top:12px;padding-bottom:var(--gap)}
+  .ranch :global(img){aspect-ratio:3/4}
+  .ranch :global(picture){flex:none}
+}
 </style>
