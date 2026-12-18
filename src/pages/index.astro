@@ -40,7 +40,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     <Photo src={prairie} alt="Lauren Farwell standing in tall prairie grass at golden hour" sizes="(max-width:1000px) 100vw, 54vw" widths={[480, 640, 900, 1200, 1600]} />
     <div class="txt rv-in">
       <h2>Meet Lauren.</h2>
-      <p>Born and raised in Manhattan, I’ve spent more than 11 years in real estate, after five years teaching kindergarten at Fort Riley. Today I’m a Military Relocation Professional, and I love helping military families moving to or from Fort Riley.</p>
+      <p>Born and raised in Manhattan, I’ve spent more than 11 years helping people buy and sell across the Flint Hills. As a Military Relocation Professional, I work with a lot of families moving to and from Fort Riley.</p>
       <a class="btn light" href="/about/">More about Lauren</a>
     </div>
   </section>
@@ -69,12 +69,10 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     <div class="wrap">
       <div class="lead-in">
         <div class="rv-in">
-          <p class="eyebrow">Fort Riley moves</p>
-          <h2>I taught kindergarten on post for five years. I know what a PCS asks of a family.</h2>
+          <h2>Fort Riley moves</h2>
         </div>
         <div class="rv-in stack">
-          <p class="lead">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives.<span class="brk"></span> That only works when the person holding the camera tells you the truth about the street, the basement, and the drive to your gate.<span class="brk"></span> When you can’t be in Kansas yet, I’ll attend the inspection in person if you’d like, and walk you through what turns up.</p>
-          <p class="soft">Reassigned in a few years? You don’t have to rush a sale. I also own Lux Group Property Management, so we can lease and care for your home while you’re stationed elsewhere.</p>
+          <p class="lead">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives.<span class="brk"></span> That only works when the person holding the camera tells you the truth about the street, the basement, and the drive to your gate.</p>
           <p style="margin-top:32px"><a class="btn" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
         </div>
       </div>
@@ -86,17 +84,14 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     <div class="wrap">
       <div class="rv-in">
         <p class="eyebrow">Selling</p>
-        <h2>Priced from real sales. Photographed well. Handled without the mess.</h2>
+        <h2>Thinking about selling?</h2>
       </div>
       <figure class="house shot rv-in"><Photo src={homes.woodridge.src} alt={homes.woodridge.alt} sizes="(max-width:699px) 95vw, (max-width:1000px) 110vw, 1400px" widths={[640, 900, 1200, 1600, 2200]} /><figcaption>{homes.woodridge.cap}</figcaption></figure>
       <div class="under">
-        <ul class="dash rv-in">
-        <li>Pricing built from your street, not an online estimate</li>
-        <li>Professional photography on every listing, and video when it helps your home</li>
-        <li>Staging and repair advice before you list</li>
-        <li>When something comes up during inspection or closing, I deal with it and bring you options</li>
-        <li>Updates by text or call at every step</li>
-        </ul>
+        <div class="rv-in">
+          <p class="lead">I’ll tell you what your home will realistically sell for, what’s worth fixing first, and how I’d market it.</p>
+          <p class="more-link"><a class="link" href="/sell/">How I sell a home <span aria-hidden="true">→</span></a></p>
+        </div>
         <HomeValueForm />
       </div>
     </div>
@@ -106,7 +101,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     <div class="wrap">
       <div class="rv-in side">
         <p class="eyebrow">Reviews</p>
-        <h2>87 Zillow reviews. Every single one is five stars.</h2>
+        <h2>What clients say.</h2>
         <p class="soft">First-time buyers, sellers, and military families—some of whom didn’t step inside their house until after closing.</p>
         <p class="zline"><a class="link" href={zillow}>Read all 87 on Zillow</a></p>
       </div>
@@ -136,9 +131,8 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     <Photo src={phone} alt="Lauren Farwell smiling on a phone call, sitting on a kitchen island" sizes="(max-width:1000px) 100vw, 46vw" />
     <div class="txt rv-in">
       <TalkForm>
-        <p class="eyebrow">Let’s talk</p>
         <h2>Six days out or six months out, let’s talk.</h2>
-        <p class="soft" style="margin-top:20px">Send a quick note and tell me whether you’d like a text or a call. I reply quickly—usually the same day.</p>
+        <p class="soft" style="margin-top:20px">Send a quick note and tell me whether you’d like a text or a call.</p>
       </TalkForm>
     </div>
   </section>
@@ -198,16 +192,13 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
 /* Fort Riley: words only */
 .lead-in{display:grid;grid-template-columns:1.15fr 1fr;gap:88px;align-items:start}
 .post h2{font-size:clamp(36px,4.6vw,66px)}
-.lead-in>:last-child{padding-top:44px}
+.lead-in>:last-child{padding-top:14px}
 .said{margin-top:96px}
 
 /* selling */
 .selling h2{font-size:clamp(38px,5.6vw,84px);max-width:14em;letter-spacing:-.024em}
 .under{display:grid;grid-template-columns:1fr 1.05fr;gap:88px;align-items:start;margin-top:72px}
-.under .dash{gap:0}
-.under .dash li{padding:20px 0;border-top:1px solid var(--line);font-size:19px}
-.under .dash li:last-child{border-bottom:1px solid var(--line)}
-.under .dash li:before{display:none}
+.under .more-link{margin-top:24px}
 
 .house{margin-top:64px}
 .house :global(img){width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 45%}
@@ -285,7 +276,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
   .house{margin-top:14px}
   .house :global(img){aspect-ratio:16/9}
   .under{margin-top:14px;gap:22px}
-  .under .dash li{padding:6px 0;font-size:16px;line-height:1.45}
+  .under .more-link{margin-top:12px}
   .say .lead{margin-top:8px}
   .people{margin-top:18px}
   .sold .strip{margin-top:14px}

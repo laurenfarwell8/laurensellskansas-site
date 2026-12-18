@@ -6,7 +6,7 @@ const { intro = true } = Astro.props;
 ---
 <NetlifyForm name="home-value" subject="Website: home value request" class="card rv-in" id="home-value">
   {intro && <Fragment><h3>Curious what your home could sell for?</h3>
-  <p class="small">No automated ballpark and no sales pitch. Send your address and I’ll put together a realistic price range based on recent sales near you.</p></Fragment>}
+  <p class="small">No automated ballpark. Send your address and I’ll put together a realistic price range based on recent sales near you.</p></Fragment>}
   <label for="hv-address">Home address</label><input id="hv-address" name="address" placeholder="Street, city" autocomplete="street-address" required />
   <label for="hv-when">When might you sell?</label>
   <select id="hv-when" name="timeline"><option>Just curious</option><option>In the next 3 months</option><option>3–6 months</option><option>6–12 months</option></select>

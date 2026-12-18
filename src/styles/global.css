@@ -125,9 +125,7 @@ p{text-wrap:pretty}
 .rows.one>div{grid-template-columns:1fr;gap:6px}
 .rows dt,.rows h3{font-family:var(--serif);font-weight:480;font-size:26px;line-height:1.2}
 .rows dd,.rows p{max-width:37em}
-.dash{list-style:none;display:grid;gap:14px}
-.dash li{padding-left:30px;position:relative}
-.dash li:before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--rust)}
+
 
 /* forms */
 .card{background:#fff;padding:44px;border-radius:var(--r);box-shadow:0 24px 60px -34px rgba(31,27,23,.38)}
@@ -297,6 +295,9 @@ html:not(.js) .film .cover{display:none}
   .phonebar a{color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:17px;padding:15px 4px;border-left:1px solid rgba(255,255,255,.35)}
   .phonebar a:first-child{border-left:0}
 }
+/* no single word alone on the last line */
+dd,.steps li{text-wrap:pretty}
+
 /* swipe rows: below 1000px these rows scroll sideways, with part of the next card showing. Components/Dots.astro adds
    the dots, and scripts/swipe.ts moves them. The doubled class wins over the desktop grids set in each component. */
 .dots{display:none}
@@ -414,7 +415,6 @@ html:not(.js) .film .cover{display:none}
   .rows>div{grid-template-columns:1fr;gap:4px;padding:16px 0}
   .rows.one>div{gap:4px}
   .rows dt,.rows h3{font-size:22px}
-  .dash{gap:10px}
 
   /* forms: 48px fields, text at 17px so iPhones don't zoom in */
   label{font-size:15.5px;line-height:1.4;margin:11px 0 4px}
