@@ -45,7 +45,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
     </div>
   </section>
   <section class="acres" aria-label="The Farwell family">
-    <figure class="big"><Photo src={family} alt="Lauren, Eric and their three kids holding hands in a field as the sun sets behind them" sizes="(max-width:1000px) 150vw, 100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
+    <figure class="big"><Photo src={family} alt="Lauren, Eric and their three kids holding hands in a field as the sun sets behind them" sizes="(max-width:699px) 100vw, (max-width:1000px) 150vw, 100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
   </section>
 
   <section class="s paths">
@@ -58,7 +58,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
       <div class="moves" data-moves>
         <div class="frame">{paths.map((x, i) => <figure class:list={[{ on: i === 0 }]} style={x.pos && `--pos:${x.pos}`}><Photo src={x.src} alt={x.alt} sizes="(max-width:1000px) 1px, 90vw" widths={[480, 800, 1200, 1600]} />{x.cap && <figcaption>{x.cap}</figcaption>}</figure>)}</div>
         <div class="list swipe">
-          {paths.map((x, i) => <a class:list={[{ on: i === 0 }]} href={x.href}><div class="own" style={x.pos && `--pos:${x.pos}`}><Photo src={x.src} alt="" sizes="(max-width:1000px) 115vw, 1px" widths={[480, 800, 1200]} /></div><h3>{x.h}</h3><p>{x.p}</p><span class="go">{x.go} <span aria-hidden="true">→</span></span></a>)}
+          {paths.map((x, i) => <a class:list={[{ on: i === 0 }]} href={x.href}><div class="own" style={x.pos && `--pos:${x.pos}`}><Photo src={x.src} alt="" sizes="(max-width:699px) 90vw, (max-width:1000px) 50vw, 1px" widths={[480, 800, 1200]} /></div><h3>{x.h}</h3><p>{x.p}</p><span class="go">{x.go} <span aria-hidden="true">→</span></span></a>)}
         </div>
         <Dots n={paths.length} label="Where are you starting from?" />
       </div>
@@ -88,7 +88,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
         <p class="eyebrow">Selling</p>
         <h2>Priced from real sales. Photographed well. Handled without the mess.</h2>
       </div>
-      <figure class="house shot rv-in"><Photo src={homes.woodridge.src} alt={homes.woodridge.alt} sizes="(max-width:1000px) 110vw, 1400px" widths={[640, 900, 1200, 1600, 2200]} /><figcaption>{homes.woodridge.cap}</figcaption></figure>
+      <figure class="house shot rv-in"><Photo src={homes.woodridge.src} alt={homes.woodridge.alt} sizes="(max-width:699px) 95vw, (max-width:1000px) 110vw, 1400px" widths={[640, 900, 1200, 1600, 2200]} /><figcaption>{homes.woodridge.cap}</figcaption></figure>
       <div class="under">
         <ul class="dash rv-in">
         <li>Pricing built from your street, not an online estimate</li>
@@ -122,7 +122,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
         <p class="lead">Starter homes, resales, and new builds from Manhattan to Junction City.</p>
       </div>
       <div class="people swipe">
-        {album.map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[400, 640, 900, 1200]} sizes="(max-width:1000px) 100vw, 700px" /><figcaption>{x.cap}</figcaption></figure>)}
+        {album.map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[400, 640, 900, 1200]} sizes="(max-width:699px) 81vw, (max-width:1000px) 50vw, 700px" /><figcaption>{x.cap}</figcaption></figure>)}
       </div>
       <Dots n={album.length} label="Closing day photos" />
       <div class="strip swipe homes">

@@ -25,7 +25,7 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
       <div class="say rv-in">
         <h2>Rooted in Manhattan. Built on plain talk <span style="white-space:nowrap">and follow-through.</span></h2>
       </div>
-      <figure class="shot rv-in"><Photo src={closeup} alt="Lauren and Eric with their three kids in a prairie field at sunset" sizes="(max-width:1000px) 110vw, 1250px" widths={[640, 900, 1200, 1600, 2200]} /></figure>
+      <figure class="shot rv-in"><Photo src={closeup} alt="Lauren and Eric with their three kids in a prairie field at sunset" sizes="(max-width:699px) 92vw, (max-width:1000px) 110vw, 1250px" widths={[640, 900, 1200, 1600, 2200]} /></figure>
     </div>
   </section>
 
@@ -57,15 +57,15 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
 
   <section class="acres dark">
     <div class="land">
-      <Photo src={land} alt="Eric walking two Angus cattle across open prairie under a wide evening sky" sizes="(max-width:1000px) 260vw, 100vw" widths={[800, 1200, 1600, 2200]} />
+      <Photo src={land} alt="Eric walking two Angus cattle across open prairie under a wide evening sky" sizes="(max-width:699px) 156vw, (max-width:1000px) 260vw, 100vw" widths={[800, 1200, 1600, 2200]} />
       <div class="wrap rv-in">
         <p class="eyebrow">Off the clock</p>
         <h2>Home is L&amp;F Angus Acres.</h2>
       </div>
     </div>
     <div class="wrap ranch">
-      <figure class="shot rv-in"><Photo src={kendall} alt="Kendall, in a teal shirt, smiling beside a black heifer" sizes="(max-width:1000px) 100vw, 480px" /><figcaption>Kendall and a heifer</figcaption></figure>
-      <figure class="shot rv-in"><Photo src={herd} alt="Black Angus cow with a red L&F ear tag, standing in prairie grass" sizes="(max-width:1000px) 100vw, 900px" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
+      <figure class="shot rv-in"><Photo src={kendall} alt="Kendall, in a teal shirt, smiling beside a black heifer" sizes="(max-width:699px) 46vw, (max-width:1000px) 100vw, 480px" /><figcaption>Kendall and a heifer</figcaption></figure>
+      <figure class="shot rv-in"><Photo src={herd} alt="Black Angus cow with a red L&F ear tag, standing in prairie grass" sizes="(max-width:699px) 88vw, (max-width:1000px) 100vw, 900px" /><figcaption>L&amp;F Angus Acres, northern Riley County</figcaption></figure>
     </div>
   </section>
   <figure class="band"><Photo src={blanket} alt="Lauren, Eric and their three kids sitting on a blanket among fall trees" sizes="100vw" widths={[640, 900, 1200, 1600, 2200]} /></figure>
@@ -152,6 +152,9 @@ import kendall from '../assets/photos/kendall-heifer.jpg';
   .say-it{display:block;font-family:var(--serif);font-size:21px;line-height:1.36;letter-spacing:-.01em;border-left:3px solid var(--rust);padding-left:16px;margin:16px 0}
   .say-it:last-child{margin-bottom:0}
   .rest-of-story .say-it{margin:0 0 14px}
+  /* the page is short enough on phones that these photos would load along with the portrait; wait until they're near */
+  .acres,.band{content-visibility:auto;contain-intrinsic-size:auto 664px}
+  .band{contain-intrinsic-size:auto 67vw}
   .acres{margin-top:0}
   .land{height:88vw}
   .land .wrap{padding-top:28px}
