@@ -326,6 +326,10 @@ html:not(.js) .film .cover{display:none}
   .phonebar{transition:transform .25s ease,visibility .25s}
   .js .phonebar:not(.show){transform:translateY(105%);visibility:hidden}
   .site-foot{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  /* Netlify's free-plan badge (temporary): keep it above the bar, off the Text button, and clear of the license line.
+     Both rules do nothing once the badge is gone. */
+  body:has(.phonebar.show) #nl-badge-frame{bottom:calc(34px + env(safe-area-inset-bottom))!important}
+  body:has(#nl-badge-frame) .site-foot{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 }
 
 /* phones and tablets: review cards fold at six lines */
