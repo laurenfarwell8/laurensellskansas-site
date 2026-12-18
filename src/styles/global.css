@@ -297,43 +297,176 @@ html:not(.js) .film .cover{display:none}
   .phonebar a{color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:17px;padding:15px 4px;border-left:1px solid rgba(255,255,255,.35)}
   .phonebar a:first-child{border-left:0}
 }
-@media (max-width:640px){
-  :root{--pad:20px;--nav:78px}
-  body{font-size:17px}
-  .eyebrow{font-size:19px}
-  .lead{font-size:18px}
-  .prose{font-size:17.5px}
-  .hero h1,.page-title{font-size:clamp(32px,9.4vw,42px)}
-  .s{padding:76px 0}
-  .s.first{padding-top:calc(var(--nav) + 44px)}
+/* swipe rows: below 1000px these rows scroll sideways, with part of the next card showing. Components/Dots.astro adds
+   the dots, and scripts/swipe.ts moves them. The doubled class wins over the desktop grids set in each component. */
+.dots{display:none}
+@media (max-width:999px){
+  .swipe.swipe.swipe{--card:44%;position:relative;display:flex;align-items:flex-start;gap:14px;margin-inline:calc(var(--pad)*-1);padding:4px var(--pad);columns:auto;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .swipe.swipe.swipe::-webkit-scrollbar{display:none}
+  .swipe.swipe.swipe>*{flex:0 0 var(--card);min-width:0;margin:0;scroll-snap-align:start}
+  .swipe:focus-visible{outline-offset:-2px}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .dots[hidden]{display:none}
+  .dots i{width:7px;height:7px;border-radius:4px;background:var(--ink);opacity:.28;transition:width .25s,opacity .25s}
+  .dots i.on{width:20px;background:var(--rust);opacity:1}
+}
+
+/* touch screens: no fade-in, so nothing is ever seen half faded */
+@media (max-width:999px),(hover:none){.js .rv-in{opacity:1;transform:none;transition:none}}
+
+/* a tapped outline button must not stay dark */
+@media (hover:none){
+  .btn.ghost:hover,.btn.light:hover{background:transparent;color:inherit}
+  .dark .btn.ghost:hover,.dark .btn.light:hover{color:var(--ink)}
+}
+
+/* sticky Call / Text bar: scripts in Footer.astro show it once the opening has scrolled away */
+@media (max-width:999px){
+  .phonebar a{padding:0 4px;font-size:16px;line-height:46px}
+  .phonebar{transition:transform .25s ease,visibility .25s}
+  .js .phonebar:not(.show){transform:translateY(105%);visibility:hidden}
+  .site-foot{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+
+/* phones and tablets: review cards fold at six lines */
+@media (max-width:999px){
+  .js figure:not(.open)>.long p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+  .rv.swipe figure{padding:28px;gap:14px;box-shadow:none;border:1px solid var(--line)}
+}
+
+/* phones and tablets: links that stand alone get a 44px touch area */
+@media (max-width:999px){
+  .zline a,.more-link a,.social a{position:relative}
+  .zline a:after,.more-link a:after,.social a:after{content:"";position:absolute;inset:-12px 0}
+  .more{min-height:44px;padding:13px 0 2px}
+  .form-note a{display:inline-block;padding:10px 0}
+  .cols li a{padding:0;line-height:44px}
+}
+
+/* phone-only helpers. brk: a paragraph break inside one long paragraph. alt: a sand band. plain: no band. */
+.brk,.narrow{display:none}
+
+/* PHONES, below 700px. Section padding is 28px, so 56px sits between one section's words and the next. */
+@media (max-width:699px){
+  :root{--pad:20px;--nav:64px;--gap:28px;--note:#4A4139}
+  html{scroll-padding-top:80px}
+  body{font-size:17px;line-height:1.6}
+  .wide{display:none!important}
+  .narrow{display:revert}
+  .brk{display:block;height:.7em}
+  .alt{background:var(--sand)}
+  .s.sand.plain{background:var(--bg)}
+  .alt + .closing{background:var(--bg)}
+  .eyebrow{font-size:17px;margin-bottom:8px}
+  .lead{font-size:17px;line-height:1.6}
+  .prose{font-size:17px;line-height:1.6}
+  h2{font-size:clamp(26px,7.2vw,33px);line-height:1.12;max-width:none;text-wrap:balance}
+  p,dd{text-wrap:pretty}
+  h3{font-size:22px}
+  .s{padding:var(--gap) 0}
+  .s.first{padding-top:calc(var(--nav) + 24px)}
   .s.tight-top{padding-top:0}
-  .wordmark{font-size:20px}
-  .wordmark small{font-size:10.5px;margin-top:5px}
-  .brand{gap:12px}
-  .brand img{height:37px}
-  .brand .rule{height:32px}
-  .stat span{font-size:16px}
-  .prow{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:16px}
+  .alt + .tight-top:not(.alt){padding-top:var(--gap)}
+  .stack>*+*{margin-top:14px}
+  .head{gap:12px;margin-bottom:20px}
+  .split{gap:24px}
+
+  /* buttons share the width, 48px tall */
+  .btn{font-size:16px;min-height:48px;padding:10px 18px}
+  .ctas{gap:10px}
+  .ctas .btn{flex:1 1 auto;padding-inline:14px}
+
+  /* header: her name is still under twice the KW lettering (18px beside a 34px logo) */
+  .wordmark{font-size:18px}
+  .wordmark small{font-size:10px;margin-top:4px}
+  .brand{gap:11px;min-height:44px}
+  .brand img{height:34px}
+  .brand .rule{height:28px}
+
+  .hero-media{height:min(40vh,340px);height:min(40svh,340px)}
+  .hero.hero{padding-bottom:var(--gap)}
+  .hero-copy{padding:20px 0 0;gap:12px}
+  .hero h1,.page-title{font-size:clamp(29px,8.4vw,38px);line-height:1.08}
+
+  /* numbers: a tight two by two */
+  .proof .wrap{gap:18px 20px;padding-top:20px;padding-bottom:24px}
+  .stat b{font-size:34px;height:34px}
+  .stat b.long{font-size:min(28px,calc((100vw - 2*var(--pad) - 20px) / 2 / 5.9));height:34px}
+  .stat span{font-size:15px;line-height:1.35;margin-top:6px}
+
+  .swipe.swipe.swipe{--card:80%;gap:12px}
+  .prow{display:grid;grid-template-columns:1.2fr 1fr;grid-auto-flow:dense;gap:12px}
   .prow figure{grid-column:1/-1}
-  .gallery{grid-template-columns:1fr 1fr;gap:14px}
+  .gallery{grid-template-columns:1fr 1fr;gap:10px}
   .gallery figure:first-child{grid-column:1/-1;grid-row:auto}
   .gallery figure:first-child img{aspect-ratio:3/2}
-  .steps.big{grid-template-columns:1fr;gap:30px}
-  .rows>div{grid-template-columns:1fr;gap:8px}
+  .band img{height:auto;aspect-ratio:3/2}
+
+  .steps.big{grid-template-columns:1fr!important;gap:20px}
+  .steps.big li{position:relative}
+  .steps.big li:has(>b){padding-left:44px}
+  .steps.big b{position:absolute;left:0;top:0;margin:0;font-size:22px;line-height:1.18}
+  .steps.big h3{margin:0 0 4px}
+  .rows>div{grid-template-columns:1fr;gap:4px;padding:16px 0}
+  .rows.one>div{gap:4px}
+  .rows dt,.rows h3{font-size:22px}
+  .dash{gap:10px}
+
+  /* forms: 48px fields, text at 17px so iPhones don't zoom in */
+  label{font-size:15.5px;line-height:1.4;margin:11px 0 4px}
+  input,select{height:48px;padding:0 14px}
+  textarea{padding:11px 14px;min-height:0;height:92px}
   .row2{grid-template-columns:1fr}
-  .card{padding:30px 22px}
-  .rv figure{padding:28px 24px}
-  .js figure:not(.open)>.long p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
-  .shot figcaption{font-size:17px;margin-top:10px}
-  .cols{grid-template-columns:1fr;gap:30px}
-  .fbrand{gap:15px}
-  .fbrand .wordmark{font-size:23px}
-  .fbrand img{height:46px}
-  .fbrand .rule{height:40px}
-  .legal{grid-template-columns:1fr}
+  .card{padding:20px 18px 24px;box-shadow:0 10px 30px -22px rgba(31,27,23,.45)}
+  .card>label:first-of-type{margin-top:0}
+  .card h2,.card h3{font-size:25px;margin-bottom:8px}
+  .card .small{font-size:16px;line-height:1.5;margin-bottom:16px}
+  form .btn,.card .btn{width:100%;margin-top:18px}
+  .ctas .btn{width:auto;margin-top:0}
+  .byline{font-size:14px;line-height:1.45;margin-top:12px;text-wrap:balance}
+  .form-note{margin-top:4px;font-size:16px}
+
+  .rv.swipe figure{padding:20px 18px;gap:10px}
+  .rv blockquote{font-size:17px;line-height:1.55}
+  .rv figcaption{font-size:15px;line-height:1.45}
+  .rv figcaption b{font-size:17px}
+  .group+.group{margin-top:36px}
+  .group h2{font-size:25px;margin-bottom:14px}
+  .pull blockquote{font-size:20px;line-height:1.4}
+  .pull figcaption{margin-top:10px;font-size:15px}
+  .shot figcaption{font-size:16px;margin-top:8px}
+  .voices .wrap{gap:20px}
+  .voices h2{font-size:clamp(26px,7.2vw,33px)}
+  .voices .soft{margin:10px 0}
+  .talk>picture img{height:76vw}
+  .talk .txt{padding:24px var(--pad) var(--gap)}
+  .closing .wrap{gap:18px}
+  .closing h2{font-size:clamp(29px,8.4vw,38px)}
+
+  /* footer: five short groups, the page list folded */
+  .site-foot{padding-top:28px;font-size:15.5px;line-height:1.5}
+  .site-foot .top{padding-bottom:14px}
+  .fbrand{gap:12px}
+  .fbrand .wordmark{font-size:20px}
+  .fbrand .wordmark small{font-size:10.5px;margin-top:5px}
+  .fbrand img{height:38px}
+  .fbrand .rule{height:32px}
+  .cols{grid-template-columns:1.12fr 1fr;gap:14px 20px;padding-bottom:16px}
+  .cols>:first-child,.cols>nav{grid-column:1/-1}
+  .cols h2{font-size:17px;margin-bottom:2px}
+  .cols>:first-child{display:grid;grid-template-columns:1fr auto;align-items:center}
+  .cols>:first-child ul{grid-column:1/-1;grid-row:2}
+  .cols ul{display:flex;flex-wrap:wrap;gap:0 20px}
+  .site-foot .social{margin-top:0!important;line-height:44px}
+  .fold{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;background:none;border:solid var(--line);border-width:1px 0;font:inherit;color:inherit;cursor:pointer}
+  .fold:after{content:"";width:8px;height:8px;margin:0 6px 4px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+  .fold[aria-expanded=true]:after{transform:translateY(4px) rotate(-135deg)}
+  .cols nav ul{display:grid;grid-template-columns:1fr 1fr;padding-top:6px}
+  .js .cols nav ul:not(.open){display:none}
+  .legal{grid-template-columns:auto 1fr;gap:14px;align-items:start;font-size:13.5px;line-height:1.5;border-top:0;padding-top:0}
+  .legal svg{width:46px}
 }
 @media (max-width:359px){
-  .brand img{height:32px}.wordmark{font-size:17px}.brand{gap:9px}
-  .fbrand img{height:38px}.fbrand .wordmark{font-size:19px}
-  .stat b{font-size:40px}
+  .brand img{height:31px}.wordmark{font-size:16.5px}.brand{gap:8px}
+  .fbrand img{height:35px}.fbrand .wordmark{font-size:18.5px}
 }

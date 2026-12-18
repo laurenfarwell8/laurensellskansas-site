@@ -1,0 +1,10 @@
+---
+// Dots under a swipe row (class "swipe"), one per card. Put it straight after the row. It shows below 1000px only,
+// and hides itself when every card already fits. label names the row for screen readers.
+interface Props { n: number; label: string }
+const { n, label } = Astro.props;
+---
+<div class="dots" data-label={label} aria-hidden="true">{Array.from({ length: n }, (_, i) => <i class:list={[{ on: i === 0 }]}></i>)}</div>
+<script>
+  import '../scripts/swipe';
+</script>

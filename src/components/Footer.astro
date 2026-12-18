@@ -16,11 +16,11 @@ const year = new Date().getFullYear();
           <li><a href={contact.tel}>{contact.phone}</a></li>
           <li><a href={contact.mailto}>{contact.email}</a></li>
         </ul>
-        <p style="margin-top:14px"><a class="link" href={contact.facebook}>Facebook</a> <span class="dot" aria-hidden="true">·</span> <a class="link" href={contact.instagram}>Instagram</a></p>
+        <p class="social" style="margin-top:14px"><a class="link" href={contact.facebook}>Facebook</a> <span class="dot" aria-hidden="true">·</span> <a class="link" href={contact.instagram}>Instagram</a></p>
       </div>
       <div><h2>Office</h2>{brokerage}<br />2630 Farm Bureau Rd, Suite A<br />Manhattan, KS 66502</div>
       <div><h2>Serving</h2>Manhattan · Junction City · Fort Riley · Wamego · Ogden · St. George · the Flint Hills</div>
-      <nav aria-label="Footer"><h2>Pages</h2><ul>{pages.map(([href, label]) => <li><a href={href}>{label}</a></li>)}<li><a href={searchHomes} target="_blank" rel="noopener">Search homes</a></li></ul></nav>
+      <nav aria-label="Footer"><h2 class="wide">Pages</h2><h2 class="narrow"><button class="fold" type="button" aria-expanded="false" aria-controls="foot-pages">Pages</button></h2><ul id="foot-pages">{pages.map(([href, label]) => <li><a href={href}>{label}</a></li>)}<li><a href={searchHomes} target="_blank" rel="noopener">Search homes</a></li></ul></nav>
     </div>
     <div class="legal">
       <svg viewBox="0 0 100 92" role="img" aria-label="Equal Housing Opportunity" fill="currentColor">
@@ -34,4 +34,26 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 <nav class="phonebar" aria-label="Call or text"><a href={contact.tel}>Call</a><a href={contact.sms}>Text</a></nav>
-<script>document.querySelectorAll('[data-year]').forEach((e) => (e.textContent = String(new Date().getFullYear())));</script>
+<script>
+  document.querySelectorAll('[data-year]').forEach((e) => (e.textContent = String(new Date().getFullYear())));
+
+  // Phones: the page list opens from its heading.
+  const fold = document.querySelector<HTMLButtonElement>('.fold')!;
+  fold.addEventListener('click', () => {
+    const open = document.getElementById('foot-pages')!.classList.toggle('open');
+    fold.setAttribute('aria-expanded', String(open));
+  });
+
+  // Call / Text bar: shows once the opening has scrolled off the top. Away while the menu is open or a form field is in use.
+  const bar = document.querySelector<HTMLElement>('.phonebar')!;
+  const menu = document.getElementById('site-nav')!;
+  const opening = document.querySelector('[data-opening]') ?? document.querySelector('main > :first-child');
+  let past = !opening;
+  const typing = () => !!document.activeElement?.matches('input,select,textarea');
+  const sync = () => bar.classList.toggle('show', past && !typing() && !menu.classList.contains('open'));
+  if (opening) new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }, { rootMargin: '-64px 0px 0px' }).observe(opening);
+  document.addEventListener('focusin', sync);
+  document.addEventListener('focusout', () => setTimeout(sync, 120));
+  new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
+  sync();
+</script>

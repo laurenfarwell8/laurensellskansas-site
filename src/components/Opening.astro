@@ -36,4 +36,10 @@ const { src, alt, pos = '50% 27%', phonePos = '50% 30%', sizes = '(max-width:100
   .words{margin-top:-21vh;margin-top:-21svh}
   .words :global(h1){font-size:clamp(34px,10vw,72px)}
 }
+@media (max-width:699px){
+  .opening{padding-bottom:28px}
+  .opening :global(.hero-media){height:var(--phoneH,50svh)}
+  .words{gap:12px;margin-top:-15vh;margin-top:-15svh}
+  .words :global(h1){font-size:clamp(29px,8.4vw,38px);line-height:1.08}
+}
 </style>
