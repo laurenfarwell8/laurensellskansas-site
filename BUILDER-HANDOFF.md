@@ -66,7 +66,7 @@ npm run film -- "/path/to/film.mov"   # remakes the full Sell film files; needs 
 - Avi doesn't like: beige or faded color, white bands holding only a headline, walls of review text, single-word headline lines, empty text tiles, and rows of look-alike garage photos.
 
 **Claims**
-- Approved stats only: 500+ homes sold; #5 of 466 agents by sales volume (FHAR MLS, 2026); 5.0 across 87 Zillow reviews; licensed since 2015; 2025 "20 Under 40".
+- Approved stats only: 500+ homes sold; #5 of 466 agents by sales volume (FHAR MLS, 2026); 5.0 across 87 Zillow reviews; licensed since 2015; 2025 "20 Under 40"; top 5% of Keller Williams military agents, 2024 (also in Lauren's bio).
 - **Never** claim her listings sell faster than average.
 - Promise only what the truth table in `LF-HANDOFF.md` allows. For example, keys are handed over at closing; she doesn't meet buyers on arrival. The newest copy adds promises that Lauren still has to confirm (checklist, section 4).
 
@@ -88,6 +88,7 @@ npm run film -- "/path/to/film.mov"   # remakes the full Sell film files; needs 
 - Captions on town photos are plain place names. Never caption the Manhattan photo on the Fort Riley page as Fort Riley.
 
 **Copy**
+- Say each thing once (copy consolidation, 2026-12-18). Teaching kindergarten: Fort Riley's opening and the About bio. Lux Group Property Management: Fort Riley "New orders" and K-State "Rent it out". Attending the inspection in person: Fort Riley step 03. "No pressure" and "usually the same day": Contact only. Don't add them anywhere else.
 - Use the approved copy exactly. Change words only when Avi or the coach says so.
 - Reviews stay word for word. The Fort Riley and Reviews pages call them "full, unedited".
 - Every page ends with exactly **one** closing call to action. Home, K-State, First-time buyers and Contact end with their form; the other five end with `ClosingCta`.
