@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Opening from '../components/Opening.astro';
 import Proof from '../components/Proof.astro';
 import Photo from '../components/Photo.astro';
+import Dots from '../components/Dots.astro';
 import Featured from '../components/Featured.astro';
 import HomeValueForm from '../components/HomeValueForm.astro';
 import TalkForm from '../components/TalkForm.astro';
@@ -27,8 +28,8 @@ const paths = [
 const album = [closings.dogs, closings.sign, closings.tan, closings.long];
 ---
 <Base title="Lauren Farwell, REALTOR® | Keller Williams One Legacy Partners, Manhattan & Fort Riley, KS" description="Manhattan native & former Fort Riley teacher helping buyers, sellers, and military families in the Flint Hills. 500+ homes sold; 5.0 on 87 Zillow reviews." over>
-  <Opening src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen">
-      <p class="eyebrow">Manhattan · Fort Riley · <span class="keep">Junction City ·</span> <span class="keep">Ogden ·</span> <span class="keep">Riley ·</span> <span class="keep">St. George ·</span> <span class="keep">Wamego</span></p>
+  <Opening src={kitchen} alt="Lauren Farwell smiling in a bright new kitchen" phonePos="50% 22%" phoneH="50svh">
+      <p class="eyebrow places"><span class="wide">Manhattan · Fort Riley · <span class="keep">Junction City ·</span> <span class="keep">Ogden ·</span> <span class="keep">Riley ·</span> <span class="keep">St. George ·</span> <span class="keep">Wamego</span></span><span class="narrow">Manhattan · Fort Riley · Junction City · and nearby</span></p>
       <h1 class="lines"><span>Manhattan native.</span> <span>Former Fort <span class="keep">Riley teacher.</span></span> <span><span class="keep">500+ homes sold</span> <span class="keep">across the</span> <span class="keep">Flint Hills.</span></span></h1>
       <p class="lead">Buying your first home, PCS’ing to Fort Riley, looking near <span style="white-space:nowrap">K-State</span>, or ready to sell—I’ll walk you through every step, tell you exactly what I see, and keep the deal on track. Whether you’re searching for your perfect home or looking to sell with confidence, I provide expert guidance, local market knowledge, and a commitment to making <span class="keep">the process stress-free.</span></p>
       <div class="ctas"><a class="btn" href="#contact">Let’s talk</a><a class="btn ghost" href="#home-value">What’s my home worth?</a></div>
@@ -56,9 +57,10 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
       </div>
       <div class="moves" data-moves>
         <div class="frame">{paths.map((x, i) => <figure class:list={[{ on: i === 0 }]} style={x.pos && `--pos:${x.pos}`}><Photo src={x.src} alt={x.alt} sizes="(max-width:1000px) 1px, 90vw" widths={[480, 800, 1200, 1600]} />{x.cap && <figcaption>{x.cap}</figcaption>}</figure>)}</div>
-        <div class="list">
+        <div class="list swipe">
           {paths.map((x, i) => <a class:list={[{ on: i === 0 }]} href={x.href}><div class="own" style={x.pos && `--pos:${x.pos}`}><Photo src={x.src} alt="" sizes="(max-width:1000px) 115vw, 1px" widths={[480, 800, 1200]} /></div><h3>{x.h}</h3><p>{x.p}</p><span class="go">{x.go} <span aria-hidden="true">→</span></span></a>)}
         </div>
+        <Dots n={paths.length} label="Where are you starting from?" />
       </div>
     </div>
   </section>
@@ -71,7 +73,7 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
           <h2>I taught kindergarten on post for five years. I know what a PCS asks of a family.</h2>
         </div>
         <div class="rv-in stack">
-          <p class="lead">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives. That only works when the person holding the camera tells you the truth about the street, the basement, and the drive to your gate. When you can’t be in Kansas yet, I’ll attend the inspection in person if you’d like, and walk you through what turns up.</p>
+          <p class="lead">Nearly half my clients are military families. Many choose their home on a live video tour and close before their moving truck arrives.<span class="brk"></span> That only works when the person holding the camera tells you the truth about the street, the basement, and the drive to your gate.<span class="brk"></span> When you can’t be in Kansas yet, I’ll attend the inspection in person if you’d like, and walk you through what turns up.</p>
           <p class="soft">Reassigned in a few years? You don’t have to rush a sale. I also own Lux Group Property Management, so we can lease and care for your home while you’re stationed elsewhere.</p>
           <p style="margin-top:32px"><a class="btn" href="/fort-riley/#pcs-guide">Get the free Fort Riley PCS guide</a></p>
         </div>
@@ -119,16 +121,18 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
         <h2>500+ homes sold across the Flint Hills. Here are a few recent ones.</h2>
         <p class="lead">Starter homes, resales, and new builds from Manhattan to Junction City.</p>
       </div>
-      <div class="people">
+      <div class="people swipe">
         {album.map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[400, 640, 900, 1200]} sizes="(max-width:1000px) 100vw, 700px" /><figcaption>{x.cap}</figcaption></figure>)}
       </div>
-      <div class="strip">
+      <Dots n={album.length} label="Closing day photos" />
+      <div class="strip swipe homes">
         {recent.map((x) => <figure class="shot rv-in"><Photo src={x.src} alt={x.alt} widths={[320, 480, 640]} sizes="(max-width:1000px) 50vw, 300px" /><figcaption>{x.cap}</figcaption></figure>)}
       </div>
+      <Dots n={recent.length} label="Recently sold homes" />
     </div>
   </section>
 
-  <section class="talk island" id="contact">
+  <section class="talk island alt" id="contact">
     <Photo src={phone} alt="Lauren Farwell smiling on a phone call, sitting on a kitchen island" sizes="(max-width:1000px) 100vw, 46vw" />
     <div class="txt rv-in">
       <TalkForm>
@@ -245,6 +249,49 @@ const album = [closings.dogs, closings.sign, closings.tan, closings.long];
   .people figure:nth-child(2){grid-column:4/-1}
   .people figure:nth-child(3){grid-column:1/10}
   .sold .strip{margin-top:44px}
+}
+/* below 1000px the four moves are cards in a swipe row */
+@media (max-width:999px){
+  .list a,.list a:last-child{padding:0}
+  .own{margin-bottom:14px}
+  .own :global(img){aspect-ratio:4/3}
+  .list h3{font-size:25px}
+  .list p{margin:6px 0 4px;font-size:16px;line-height:1.5}
+  .list .go{display:inline-block;font-size:15px;line-height:44px}
+  .moves :global(.dots){margin-top:4px}
+  .people figure.shot.shot{grid-column:auto}
+}
+@media (max-width:699px){
+  .places{font-size:min(16px,calc((100vw - 2*var(--pad)) / 22.6));white-space:nowrap}
+  /* four lines: each one fits across the screen */
+  .lines.lines{font-size:min(44px,calc((100vw - 2*var(--pad)) / 11.95));line-height:1.1}
+  .lines>span{white-space:nowrap;max-width:none!important}
+  .lines>span:last-child>.keep:first-child{display:block}
+  .opening .lead,.places~.lead{font-size:16px;line-height:1.5}
+  .meet>:global(picture img){height:64vw;object-position:50% 42%}
+  .meet .txt{padding:8px var(--pad) var(--gap)}
+  .meet h2{font-size:clamp(29px,8.4vw,38px);margin-bottom:10px}
+  .meet p:not(.eyebrow),.post .lead,.post .soft,.voices .soft{font-size:16px;line-height:1.5}
+  .meet .btn{margin-top:18px}
+  .acres .big :global(img){height:auto;aspect-ratio:1.85}
+  .paths{padding-top:var(--gap)}
+  .paths .intro .lead{margin-top:8px}
+  .moves{margin-top:18px}
+  .post h2,.selling h2{font-size:clamp(26px,7.2vw,33px);max-width:none}
+  .lead-in{gap:12px}
+  .post .btn{width:100%}
+  .post .stack>p:last-child{margin-top:14px!important}
+  .said{margin-top:20px}
+  .house{margin-top:14px}
+  .house :global(img){aspect-ratio:16/9}
+  .under{margin-top:14px;gap:22px}
+  .under .dash li{padding:6px 0;font-size:16px;line-height:1.45}
+  .say .lead{margin-top:8px}
+  .people{margin-top:18px}
+  .sold .strip{margin-top:14px}
+  .people.people.people.people{--card:72%}
+  .homes.homes.homes.homes{--card:46%}
+  .talk.island :global(picture img){height:50vw;object-position:50% 14%}
 }
 @media (prefers-reduced-motion:reduce){.frame>figure{transition:none}}
 </style>
